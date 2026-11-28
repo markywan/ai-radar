@@ -1,0 +1,278 @@
+{
+ "date": "2026-11-29",
+ "generated_at": "2026-11-29T03:30:00+08:00",
+ "track": "对标",
+ "headline": [
+  "今天周日对标，没有够分的新机会；池子里没有在验证的项目，排队待验证的有 7 个。",
+  "建议先点开始验证「外贸开发信名单清洗工具」，今天用 30 分钟做它的第 1 天。"
+ ],
+ "today": {
+  "text": "打开 seed-cold-list-cleaner 的深挖报告（2026-11-07-B01），按「7 天实验」第 1 天，拿一份你自己的 200 条外贸名单，跑一遍邮箱验证，记下无效比例；做完点「开始验证」。",
+  "minutes": 30,
+  "ref": "seed-cold-list-cleaner",
+  "why": "今天没有 75 分的新机会；这个和本周要装的 Skill 对得上，验证前先知道名单脏到什么程度。"
+ },
+ "stats": {
+  "scanned": 330,
+  "selected": 6,
+  "chars": 1147,
+  "read_minutes": 3
+ },
+ "opportunities": [],
+ "leads": [
+  {
+   "name": "SEO 页面 AI 代写托管版",
+   "url": "https://github.com/gbessoni/seobuild-onpage/issues/2",
+   "why_not": "issue 里只有 2 个赞要托管版，需求太薄；卡在直接需求证据，估计不到 60 分"
+  },
+  {
+   "name": "Google Maps 找客户加自动成交（garimpo 类）",
+   "url": "https://github.com/matheusmongarde/garimpo",
+   "why_not": "面向巴西 Pix 收款和 WhatsApp，抓地图数据加 WhatsApp 群聊合规过不了，渠道也够不着"
+  },
+  {
+   "name": "开源邮件平台托管版（MillionSend 类）",
+   "url": "https://github.com/MillionSend/millionsend",
+   "why_not": "AGPL 托管要公开改动，没有 issue 要托管版，发信合规分低，估计不到 60 分"
+  }
+ ],
+ "tools": [
+  {
+   "repo": "Canonry/canonry",
+   "url": "https://github.com/Canonry/canonry",
+   "from": "主线话题",
+   "stage": "监控",
+   "pairs_with": "无",
+   "why_today": "219 星，近 7 天 +5",
+   "stars_today": null,
+   "stars_7d": 5,
+   "stars_total": 219,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "tags": [
+    "SEO",
+    "宣传"
+   ],
+   "brief": "命令行的 AI 搜索可见度监控",
+   "what": "面向 AI 代理的 AEO/GEO 运营平台，监控品牌在 ChatGPT 等 AI 搜索里被不被提到，带命令行。",
+   "business": "给外贸工厂做 AI 推荐体检的内部工具",
+   "uses": [
+    {
+     "area": "SEO",
+     "how": "定期查工厂品类词在 AI 搜索里谁被推荐"
+    },
+    {
+     "area": "外贸",
+     "how": "生成体检报告给客户看"
+    }
+   ],
+   "demand": [],
+   "setup": "Node 命令行，配 AI 搜索的 API Key，约 20 分钟",
+   "safety": "绿",
+   "safety_note": "",
+   "risk_brief": "",
+   "id": "G01",
+   "images": [
+    "https://raw.githubusercontent.com/Canonry/canonry/main/docs/images/readme/hero.png",
+    "https://raw.githubusercontent.com/Canonry/canonry/main/docs/images/readme/ai-visibility.png",
+    "https://raw.githubusercontent.com/Canonry/canonry/main/docs/images/readme/traffic.png",
+    "https://raw.githubusercontent.com/Canonry/canonry/main/docs/images/readme/site-health.png"
+   ]
+  },
+  {
+   "repo": "matheusmongarde/garimpo",
+   "url": "https://github.com/matheusmongarde/garimpo",
+   "from": "主线话题",
+   "stage": "找客户",
+   "pairs_with": "无",
+   "why_today": "245 星，3 天涨 245",
+   "stars_today": null,
+   "stars_7d": 245,
+   "stars_total": 245,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "tags": [
+    "外贸",
+    "宣传"
+   ],
+   "brief": "Google Maps 找商家到成交的流程",
+   "what": "从 Google Maps 找商家，生成预览站，WhatsApp 联系，Pix 收款。葡语为主，带 API 给代理调用。",
+   "business": "只借它的 Maps 抓取思路给海外本地商家找名单",
+   "uses": [
+    {
+     "area": "外贸",
+     "how": "按品类和城市抓海外经销商名单"
+    },
+    {
+     "area": "宣传",
+     "how": "给每个商家生成带店名的预览页当开发信钩子"
+    }
+   ],
+   "demand": [],
+   "setup": "本地或 VPS 部署，配 Maps 和收款 Key，约 1 小时",
+   "safety": "黄",
+   "safety_note": "建仓才 5 天，涨星集中在前两天，可能是营销。要抓数据、连 WhatsApp、接收款账号。防范：只在隔离环境用测试账号跑，先不接 WhatsApp 和收款，看完源码再接真实凭证。",
+   "risk_brief": "建仓 5 天，要 WhatsApp 和收款凭证",
+   "id": "G02"
+  },
+  {
+   "repo": "devlikeapro/waha",
+   "url": "https://github.com/devlikeapro/waha",
+   "from": "主线话题",
+   "stage": "收款客服",
+   "pairs_with": "无",
+   "why_today": "7949 星，近 7 天 +62",
+   "stars_today": null,
+   "stars_7d": 62,
+   "stars_total": 7949,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "tags": [
+    "外贸",
+    "供需"
+   ],
+   "brief": "WhatsApp 的 HTTP 接口，带 MCP",
+   "what": "把 WhatsApp 包成 REST API，多种引擎，带 MCP 服务，可让 AI 代理收发消息。",
+   "business": "自己外贸询盘进 WhatsApp 后让 AI 先回复",
+   "uses": [
+    {
+     "area": "外贸",
+     "how": "海外客户 WhatsApp 询盘自动回复首条"
+    },
+    {
+     "area": "供需",
+     "how": "把求购消息转进表格"
+    }
+   ],
+   "demand": [],
+   "setup": "Docker 一条命令，扫码登录，约 15 分钟",
+   "safety": "黄",
+   "safety_note": "需要登录你的 WhatsApp 账号，非官方接口有封号风险。防范：用专门的新号，不要做群发，只回复主动来问的客户。",
+   "risk_brief": "非官方 WhatsApp 接口，封号风险",
+   "id": "G03"
+  },
+  {
+   "repo": "MillionSend/millionsend",
+   "url": "https://github.com/MillionSend/millionsend",
+   "from": "主线话题",
+   "stage": "发布",
+   "pairs_with": "无",
+   "why_today": "300 星，近 7 天 +13",
+   "stars_today": null,
+   "stars_7d": 13,
+   "stars_total": 300,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "tags": [
+    "宣传",
+    "自媒体"
+   ],
+   "brief": "接自己 AWS SES 的开源邮件平台",
+   "what": "开源邮件平台，自己的 AWS SES 发信，接口兼容 Resend，可发通讯和事务邮件。",
+   "business": "自己的英文通讯和客户跟进邮件，省月费",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "给英文订阅者发周刊"
+    },
+    {
+     "area": "宣传",
+     "how": "新品上线通知老客户"
+    }
+   ],
+   "demand": [],
+   "setup": "Docker 部署加 SES 开通，约 1 小时",
+   "safety": "绿",
+   "safety_note": "",
+   "risk_brief": "",
+   "id": "G04",
+   "images": [
+    "https://raw.githubusercontent.com/MillionSend/millionsend/HEAD/.github/screenshots/emails.png"
+   ]
+  }
+ ],
+ "trending_brief": [
+  {
+   "repo": "elementalsouls/Claude-BugHunter",
+   "url": "https://github.com/elementalsouls/Claude-BugHunter",
+   "line": "漏洞挖掘 Skill 包，今日 +1372 星"
+  },
+  {
+   "repo": "mjmirza/app-store-compliance",
+   "url": "https://github.com/mjmirza/app-store-compliance",
+   "line": "避开应用商店审核被拒，今日 +907 星"
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "line": "给代理用的网页抓取，今日 +717 星"
+  }
+ ],
+ "skills": [
+  {
+   "name": "beyondseo",
+   "url": "https://github.com/beyondtahir/beyondseo",
+   "repo": "beyondtahir/beyondseo",
+   "hot": "新晋热门",
+   "stars_total": 288,
+   "installs": null,
+   "popularity_note": "288 星，69 fork，近 7 天 +9",
+   "works_with": "两者",
+   "brief": "网站体检、内容、竞品和外链规划",
+   "what": "在 AI 助手里审计网站、写内容、比竞品、规划外链，自带爬虫，不用 API Key，结果存本地。",
+   "uses": [
+    {
+     "area": "SEO",
+     "how": "给外贸工厂英文站做体检和修改清单"
+    },
+    {
+     "area": "宣传",
+     "how": "规划外链和竞品对比"
+    }
+   ],
+   "stage": "写内容",
+   "install": "git clone https://github.com/beyondtahir/beyondseo.git && cd beyondseo && python3 scripts/setup.py && python3 scripts/install_skill.py --host codex --setup",
+   "why_now": "池子里英文站产品文章、AI 推荐体检两个待验证项目都要先给客户站做体检。",
+   "safety": "黄",
+   "safety_note": "会运行本地 Python 脚本、爬站并写文件，改网站前说会先备份。可选的 Google、SFTP 要你自己的凭证。防范：只授权爬自己的站，不填托管和 SFTP 凭证，改站前自己看 diff。",
+   "risk_brief": "跑本地脚本，可选要站点凭证",
+   "id": "S01",
+   "images": [
+    "https://raw.githubusercontent.com/beyondtahir/beyondseo/main/media/paperworks/hero.png",
+    "https://raw.githubusercontent.com/beyondtahir/beyondseo/main/media/paperworks/card-trust.png",
+    "https://raw.githubusercontent.com/beyondtahir/beyondseo/main/media/academy-search-console-20261030.jpg",
+    "https://raw.githubusercontent.com/beyondtahir/beyondseo/main/media/paperworks/explainer.gif"
+   ]
+  },
+  {
+   "name": "cold-email",
+   "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/cold-email/SKILL.md",
+   "repo": "coreyhaines31/marketingskills",
+   "hot": "长期热门",
+   "stars_total": 63166,
+   "installs": null,
+   "popularity_note": "63166 星，前天已写过整包，今天只看这一个",
+   "works_with": "两者",
+   "brief": "写 B2B 开发信和跟进序列",
+   "what": "纯提示词，教 AI 写像真人的开发信、选发信域名、验名单、关打开追踪；我读过 SKILL.md，没有脚本和外发。",
+   "uses": [
+    {
+     "area": "外贸",
+     "how": "写英文开发信和 3 封跟进"
+    },
+    {
+     "area": "宣传",
+     "how": "LinkedIn 触达话术"
+    }
+   ],
+   "stage": "找客户",
+   "install": "npx skills add coreyhaines31/marketingskills --skill cold-email",
+   "why_now": "",
+   "safety": "绿",
+   "safety_note": "",
+   "risk_brief": "",
+   "id": "S02"
+  }
+ ],
+ "format": 3
+}
