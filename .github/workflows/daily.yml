@@ -8,6 +8,9 @@ on:
   # 2026-11-26 起日报的目标是把机会池往前推一步：今天只做一件事、今日机会 0–1 个（75 分以上且池子里没有在验证的才深挖）、GitHub 3–5 个、Skills 2–4 个。
   # 2026-11-27：GitHub 定时晚得越来越多（11-23 到 11-26 晚 6 到 8 小时，11-27 的 1:23 到北京时间 8:30 一次都没开始），
   # 所以改由 Cloudflare Worker 的定时器（准点）在北京时间 1:23、3:23、5:23 发 repository_dispatch「daily_tick」来启动，下面的 GitHub 定时留着兜底。
+  # 2026-11-29 起（format 4）日报只抓 GitHub 榜单和 Skills 榜单：留下对他生活、工作、创业、宣传有帮助的，每条初步分析，
+  # 对上他项目的最多 5 个写完整介绍卡（prompts/daily.md）。机会池、今日机会和每天的 opus 深挖都停了。
+  # 项目清单放仓库变量 MY_PROJECTS（仓库公开，不进仓库），抓取时写进 data/raw（不提交）给写日报的模型看。
   # 主令牌（CLAUDE_CODE_OAUTH_TOKEN）失败时，配了 ANTHROPIC_API_KEY 就自动用它重写一次（11-08 到 11-25 令牌被吊销，日报停了 18 天）。
   schedule:
     - cron: "23 17 * * *"   # 北京时间 1:23
@@ -62,9 +65,8 @@ jobs:
           HAS_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
           HAS_API_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
           OR_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          HAS_SAM: ${{ secrets.SAM_GOV_API_KEY != '' }}
           HAS_X: ${{ secrets.TWITTERAPI_IO_KEY != '' }}
-          HAS_TRUSTMRR: ${{ secrets.TRUSTMRR_API_KEY != '' }}
+          HAS_PROJECTS: ${{ vars.MY_PROJECTS != '' }}
           HAS_FEISHU: ${{ secrets.FEISHU_WEBHOOK != '' }}
           HAS_KEY: ${{ secrets.ACTION_KEY != '' }}
           WORKER_URL: ${{ vars.WORKER_URL }}
@@ -84,9 +86,8 @@ jobs:
             else echo "- ⚠️ 缺少 CLAUDE_CODE_OAUTH_TOKEN（或 ANTHROPIC_API_KEY、OPENROUTER_API_KEY）：日报写不出来"; fi
             if [ -n "$T_CLAUDE" ] && [ "$HAS_API_KEY" = "true" ]; then echo "- ✅ 备用密钥 ANTHROPIC_API_KEY：主令牌失效时自动改用它"
             elif [ -n "$T_CLAUDE" ]; then echo "- ⚠️ 没有备用密钥 ANTHROPIC_API_KEY：主令牌失效时日报会停（11-08 到 11-25 就这样停了 18 天）"; fi
-            ok "$HAS_SAM" "SAM.gov 密钥" "缺少 SAM_GOV_API_KEY（可选）：全球贸易那天不抓美国政府招标"
             ok "$HAS_X" "X 抓取密钥" "缺少 TWITTERAPI_IO_KEY：今天不抓 X，其他来源照常"
-            ok "$HAS_TRUSTMRR" "TrustMRR 密钥" "缺少 TRUSTMRR_API_KEY（可选）：机会候选的收入证据由模型自己打开页面找"
+            ok "$HAS_PROJECTS" "项目清单 MY_PROJECTS" "没有项目清单（仓库变量 MY_PROJECTS，可选）：按 prompts/daily.md 里的默认清单对项目"
             ok "$HAS_FEISHU" "飞书机器人" "缺少 FEISHU_WEBHOOK：不推送飞书"
             ok "$HAS_KEY" "收藏口令" "缺少 ACTION_KEY：飞书卡片上没有收藏按钮"
             w="${WORKER_URL:-$(python3 -c 'import json;print(json.load(open("config/site.json")).get("worker_url",""))')}"
@@ -104,14 +105,11 @@ jobs:
 
       - name: 抓取原始素材
         if: steps.day.outputs.skip != 'true'
-        run: |
-          python3 scripts/pool.py seed   # 种子（config/opportunity_seeds.json）里还没进池子的放进去
-          python3 scripts/fetch.py --date "${{ steps.day.outputs.date }}"
+        run: python3 scripts/fetch.py --date "${{ steps.day.outputs.date }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
-          TRUSTMRR_API_KEY: ${{ secrets.TRUSTMRR_API_KEY }}
-          SAM_GOV_API_KEY: ${{ secrets.SAM_GOV_API_KEY }}
+          MY_PROJECTS: ${{ vars.MY_PROJECTS }}
 
       # 有主令牌时只用主令牌；没有主令牌才用 ANTHROPIC_API_KEY 或 OpenRouter。失败了不马上停，下一步看能不能用备用密钥
       - name: Claude 写日报
@@ -129,7 +127,7 @@ jobs:
             输出文件：data/daily/${{ steps.day.outputs.date }}.json
           claude_args: >-
             --model ${{ vars.DAILY_MODEL || 'sonnet' }}
-            --max-turns 120
+            --max-turns 150
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(python3 scripts/validate.py:*)"
 
       - name: 查 Claude 出错原因
@@ -151,7 +149,7 @@ jobs:
             输出文件：data/daily/${{ steps.day.outputs.date }}.json
           claude_args: >-
             --model ${{ vars.DAILY_MODEL || 'sonnet' }}
-            --max-turns 120
+            --max-turns 150
             --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(python3 scripts/validate.py:*)"
 
       - name: 日报没写出来就停
@@ -169,73 +167,16 @@ jobs:
         if: steps.day.outputs.skip != 'true'
         run: python3 scripts/validate.py "data/daily/${{ steps.day.outputs.date }}.json"
 
-      - name: 今日机会进池子
-        if: steps.day.outputs.skip != 'true'
-        run: python3 scripts/pool.py add-daily "${{ steps.day.outputs.date }}"
-
       - name: 提交
         if: steps.day.outputs.skip != 'true'
         run: |
           git config user.name "ai-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/daily data/opportunities
+          git add data/daily
           [ -d data/trending ] && git add data/trending
           git commit -m "日报 ${{ steps.day.outputs.date }}" || exit 0
           for i in 1 2 3 4; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
-            sleep $((i * 5))
-          done
-          exit 1
-
-      # 今日机会：75 分以上的那个（validate.py 记在 pick 字段），池子里没有在验证的项目时，用更强的模型按 prompts/deepdive.md 做验证设计。
-      # 日报已经先提交了；深挖失败或超时不影响日报发布和推送，飞书卡片上会写「深挖没写出来」。
-      - name: 找今日机会
-        id: pick
-        if: steps.day.outputs.skip != 'true'
-        run: python3 scripts/today_pick.py "${{ steps.day.outputs.date }}" >> "$GITHUB_OUTPUT" || echo "::warning::找今日机会出错，今天不深挖"
-
-      - name: Claude 深挖今日机会
-        id: deep
-        if: steps.pick.outputs.id != ''
-        continue-on-error: true
-        timeout-minutes: 40
-        uses: anthropics/claude-code-action@v1
-        with:
-          # 今天主令牌已经失败、靠备用密钥写的日报，深挖也直接用备用密钥
-          claude_code_oauth_token: ${{ steps.claude2.outcome != 'success' && env.CLAUDE_TOKEN || '' }}
-          anthropic_api_key: ${{ (steps.claude2.outcome == 'success' || env.CLAUDE_TOKEN == '') && (secrets.ANTHROPIC_API_KEY || (env.ANTHROPIC_BASE_URL != '' && secrets.OPENROUTER_API_KEY)) || '' }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          prompt: |
-            今天是 ${{ steps.day.outputs.date }}（北京时间）。请按 prompts/deepdive.md 深挖今天日报的今日机会 ${{ steps.pick.outputs.pick }}。
-            条目在 data/daily/${{ steps.day.outputs.date }}.json 的 opportunities 里（id 是 ${{ steps.pick.outputs.pick }} 的那条），结果写到 data/deepdive/${{ steps.pick.outputs.id }}.md。
-          claude_args: >-
-            --model ${{ vars.DEEPDIVE_MODEL || 'opus' }}
-            --max-turns 80
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch"
-
-      - name: 查深挖出错原因
-        if: steps.deep.outcome == 'failure'
-        run: python3 scripts/claude_error.py "${{ steps.deep.outputs.execution_file }}" || true
-
-      - name: 提交深挖
-        if: steps.pick.outputs.id != ''
-        continue-on-error: true  # 推不上去也不挡日报发布；网站上今日机会会显示「深挖没写出来」
-        run: |
-          f="data/deepdive/${{ steps.pick.outputs.id }}.md"
-          if [ ! -s "$f" ]; then
-            echo "::warning::今天的深挖没写出来，日报照常发布"
-            echo "今日机会 ${{ steps.pick.outputs.id }} 的深挖没写出来，日报照常发布。" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          # 深挖末尾的「池子卡片」写回机会池（下一步、到期日、过关指标；深挖说不做的直接淘汰）
-          [ -s "$f" ] && python3 scripts/pool.py card "${{ steps.pick.outputs.id }}" || true
-          # 只提交这一个文件和池子；重跑时删掉的旧深挖（today_pick.py 删的）也一起提交
-          git add -A -- "$f" data/opportunities 2>/dev/null || true
-          if git diff --cached --quiet; then exit 0; fi
-          if [ -s "$f" ]; then msg="深挖 ${{ steps.pick.outputs.id }}"; else msg="删掉 ${{ steps.pick.outputs.id }} 的旧深挖（第一个候选换了）"; fi
-          git commit -m "$msg"
-          for i in 1 2 3 4; do
-            # --autostash：深挖只该写这一个文件，万一改了别的也不挡住提交（别的改动不提交）
-            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep $((i * 5))
           done
           exit 1

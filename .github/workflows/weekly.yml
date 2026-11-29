@@ -2,6 +2,8 @@ name: 周六周报
 
 # 2026-11-26 起每周六一份：这周验证的项目过没过、池子的变化、下周只做哪个实验、工具链缺哪一环、各主线和信源的出货。
 # 先用脚本算信源转化（scripts/metrics.py），再让 Claude 按 prompts/weekly.md 写 data/weekly/<日期>.md，发布网站后推飞书。
+# 2026-11-29 起日报只看 GitHub 和 Skills 榜单，周报改成：这周反复上榜的、收藏夹还有哪些待试、下周先试哪一个、各来源的出货。
+# 机会池停了，不再算信源转化（scripts/metrics.py 留着不删）。
 on:
   schedule:
     - cron: "0 0 * * 6"   # 北京时间周六 8:00（GitHub 定时常晚到两三个小时）
@@ -31,8 +33,6 @@ jobs:
           python-version: "3.12"
       - id: day
         run: echo "date=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
-      - name: 算信源转化
-        run: python3 scripts/metrics.py --days 30 >> "$GITHUB_STEP_SUMMARY"
       - name: 准备 Claude 令牌
         env:
           T_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -81,7 +81,7 @@ jobs:
           test -s "$f" || { echo "::error::周报没写出来"; exit 1; }
           git config user.name "ai-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$f" data/metrics.json
+          git add "$f"
           git commit -m "周报 ${{ steps.day.outputs.date }}" || exit 0
           for i in 1 2 3 4; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

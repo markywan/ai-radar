@@ -1,4 +1,4 @@
-/* AI 机会雷达 前端。数据来自 data/*.json（GitHub Pages），或预览版里内嵌的 window.__RADAR__。
+/* AI 机会雷达 前端（2026-11-29 起只看 GitHub 和 Skills 榜单，format 4）。数据来自 data/*.json（GitHub Pages），或预览版里内嵌的 window.__RADAR__。
    每条先露出一行能做判断的信息（名字、一句话、热度、安全），点开才看细节和配图。 */
 (function () {
   "use strict";
@@ -603,6 +603,7 @@
   }
 
   function renderToday(d) {
+    if (d.format === 4) return renderTodayV4(d);
     state.gallery = {};
     var v3 = d.format === 3, isNew = v3 || !!d.pick, leadKeys = v3 ? ["pick", "pick"] : isNew ? LEAD_NEW : LEAD_OLD;
     var isLatest = d.date === latest(), no = issueNo(d.date), st = d.stats || {};
@@ -650,10 +651,157 @@
     }
   }
 
+  /* ---------- 2026-11-29 起的新版（format 4）：只有 GitHub 榜单和 Skills 榜单 ----------
+     每条一行初步分析（是什么、对你、上手、数字、安全），点开看能干什么和完整介绍卡；按生活、工作、创业、宣传筛 */
+  var SEC_V4 = [
+    { key: "skills", title: "Skills 榜", short: "Skills", data: "skills" },
+    { key: "tools", title: "GitHub 榜", short: "GitHub", data: "tools" },
+    { key: "youtube", title: "博主这周在聊", short: "博主", data: "trends" },
+    { key: "nudge", title: "收藏夹待试", short: "待试", data: "todo" }
+  ];
+  var AREAS4 = ["生活", "工作", "创业", "宣传"];
+  function onLine(on) {
+    on = on || [];
+    return on.length > 3 ? on.slice(0, 3).join(" · ") + " 等 " + on.length + " 处" : on.join(" · ");
+  }
+  function cardHtml(c) {
+    var li = function (l) { return (l || []).map(function (x) { return "<li>" + rich(x) + "</li>"; }).join(""); };
+    var refs = function (l) {
+      return (l || []).map(function (e) {
+        return "<li>" + (e.kind ? '<span class="pf">' + esc(e.kind) + "</span>" : "") + '<span class="et">' + rich(e.text) + " " + link("↗", e.url) + "</span></li>";
+      }).join("");
+    };
+    var dep = c.deploy || {};
+    var depRows = [["难度", dep.level], ["要的工具", dep.tools], ["跑在哪", dep.where], ["每月花费", dep.cost]].filter(function (r) { return r[1]; });
+    return '<details class="card4" open><summary>完整介绍</summary><div class="c4">' +
+      ((c.uses || []).length ? '<div><p class="label">用在哪</p><ul class="c4l">' + li(c.uses) + "</ul></div>" : "") +
+      ((c.how || []).length || c.example ? '<div><p class="label">怎么用</p><ul class="c4l">' + li(c.how) + "</ul>" + (c.example ? '<p class="ex"><b>最小示例</b>' + rich(c.example) + "</p>" : "") + "</div>" : "") +
+      ((c.effect || []).length ? '<div><p class="label">效果</p><ul class="c4l">' + c.effect.map(function (e) { return "<li>" + rich(e.text) + " " + link("↗", e.url) + "</li>"; }).join("") + "</ul></div>" : "") +
+      '<div><p class="label">别人怎么说</p>' + ((c.reviews || []).length ? '<ul class="ev">' + refs(c.reviews) + "</ul>" : '<p class="empty-s">' + esc(c.reviews_note || "还没人评价") + "</p>") + "</div>" +
+      (depRows.length ? '<div><p class="label">部署</p><dl class="facts">' + depRows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + rich(r[1]) + "</dd>"; }).join("") + "</dl></div>" : "") +
+      ((c.steps || []).length ? '<div><p class="label">步骤</p><ol class="c4l">' + li(c.steps) + "</ol></div>" : "") +
+      (c.fit ? '<p class="forme"><b>跟你的项目</b>' + rich(c.fit) + "</p>" : "") +
+      "</div></details>";
+  }
+  function itemRowV4(kind, d, it) {
+    var gid = d.date + "-" + it.id, bid = "b-" + it.id, imgs = images(gid, it.images);
+    var parts = String(it.repo || "").split("/"), name = it.name || parts[1] || it.repo;
+    var sub = parts[0] && parts[0] !== name ? parts[0] : "";
+    var rep = it.repeat, meta = [];
+    if (it.area) meta.push('<span class="hot">' + esc(it.area) + "</span>");
+    if (it.project) meta.push('<span class="prj">对上：' + esc(it.project) + "</span>");
+    if (it.card) meta.push('<span class="stage">有介绍卡</span>');
+    if (it.stars_today != null) meta.push('<span class="up">今日 +' + num(it.stars_today) + "</span>");
+    if (it.stars_7d != null) meta.push("<span>7 天 +" + num(it.stars_7d) + "</span>");
+    if (it.stars_total != null) meta.push("<span>★ " + wan(it.stars_total) + "</span>");
+    if (it.installs != null) meta.push("<span>" + wan(it.installs) + " 安装</span>");
+    if (it.days_on_list > 1) meta.push("<span>在榜第 " + num(it.days_on_list) + " 天</span>");
+    if (it.setup_level) meta.push("<span>" + esc(it.setup_level) + "</span>");
+    meta.push(safeTag(it.safety));
+    var brief = rep ? "第一次写于 " + shortDate(rep.first) + "：" + plain(rep.change) : plain(it.what);
+    var head = '<button class="row-h" aria-expanded="false" aria-controls="' + bid + '">' + cover(gid, imgs) +
+      '<span class="t">' + esc(name) + (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</span>" +
+      '<span class="brief">' + esc(brief) + "</span>" +
+      (it.for_you ? '<span class="fy"><b>对你</b>' + esc(plain(it.for_you)) + "</span>" : "") +
+      '<span class="m">' + meta.join("") + "</span>" +
+      '<span class="areas"><span class="a">' + esc(onLine(it.on)) + '</span><span class="more-l">详情</span></span></button>';
+    var facts = [];
+    if (rep && it.what) facts.push(["是什么", rich(it.what)]);
+    if (it.setup_level || it.setup_needs) facts.push(["上手", esc([it.setup_level, it.setup_needs].filter(Boolean).join("，"))]);
+    if (it.install) facts.push(["安装", rich(it.install)]);
+    if (it.type) facts.push(["类型", esc(it.type)]);
+    if (it.license) facts.push(["许可证", esc(it.license)]);
+    if ((it.on || []).length) facts.push(["在哪出现", esc(it.on.join(" · "))]);
+    var factsHtml = facts.length ? '<dl class="facts">' + facts.map(function (f) { return "<dt>" + f[0] + "</dt><dd>" + f[1] + "</dd>"; }).join("") + "</dl>" : "";
+    var deep = hasDeep(gid) ? '<details data-deep="' + esc(gid) + '"><summary>深挖介绍</summary><div class="deep" id="deep-' + esc(gid) + '"><p class="empty">加载中……</p></div></details>' : "";
+    var red = it.safety === "红";
+    var body = '<div class="row-b" id="' + bid + '" hidden>' + (red ? riskBox(it) : "") +
+      (it.can ? '<p class="what"><b class="lbl">能干什么</b>' + rich(it.can) + "</p>" : "") + strip(gid, imgs) + factsHtml + (red ? "" : riskBox(it)) +
+      (it.card ? cardHtml(it.card) : "") + deep +
+      actBtns(gid, !hasDeep(gid) && !it.card, link(kind === "skills" && /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "GitHub ↗", it.url, "btn")) + FOLD + "</div>";
+    var risk = red ? '<p class="risk-line"><b>⚠ 风险高</b>' + esc(it.risk_brief || "点开看风险说明") + "</p>" : "";
+    return '<li class="row item' + (imgs.length ? " has-img" : "") + '" data-area="' + esc(it.area || "") + '">' + head + risk + body + "</li>";
+  }
+  function renderItemsV4(kind) {
+    return function (d) {
+      var list = d[kind] || [];
+      if (!list.length) return '<p class="empty">今天榜上没有对你有帮助的' + (kind === "tools" ? " GitHub 仓库" : " Skills") + "。</p>";
+      var fresh = list.filter(function (it) { return !it.repeat; }), again = list.filter(function (it) { return it.repeat; });
+      var rows = function (l) { return '<ul class="list">' + l.map(function (it) { return itemRowV4(kind, d, it); }).join("") + "</ul>"; };
+      return (fresh.length ? rows(fresh) : "") + (again.length ? '<p class="grp-l">连续在榜</p>' + rows(again) : "");
+    };
+  }
+  function renderYoutube(d) {
+    var yt = d.youtube || [];
+    if (!yt.length) return '<p class="empty">这几天博主没讲到和你相关的。</p>';
+    return '<ul class="list">' + yt.map(function (v) {
+      return '<li class="row"><div class="row-h" style="cursor:default"><span class="t">' + link(v.title, v.url) + '<span class="sub">' + esc(v.channel) + "</span></span>" +
+        '<span class="brief">' + rich(v.line) + "</span></div></li>";
+    }).join("") + "</ul>";
+  }
+  function renderNudge(d) {
+    var n = d.nudge;
+    if (!n) return '<p class="empty">收藏夹里没有待试的了。</p>';
+    var isLatest = d.date === latest(), pending = n.deepdive === "pending" || savedSet()[n.id] === "deep";
+    var btns = (n.url ? link("看原文 ↗", n.url, "btn") : "") + (n.deepdive === "done" || !isLatest ? "" :
+      pending ? '<button class="btn primary" disabled>深挖中</button>' : '<button class="btn primary" data-op="deep" data-id="' + esc(n.id) + '">深挖：写一份介绍卡</button>');
+    return '<div class="one-thing"><div class="ot-h"><span class="min">' + esc(shortDate(n.saved_at || d.date)) + ' 收藏</span><span class="ref">还有 ' + num(n.pending) + " 个待试</span></div>" +
+      "<p><b>" + esc(n.name) + "</b>" + (n.what ? "：" + rich(n.what) : "") + "</p>" + (n.install ? '<p class="why">' + rich(n.install) + "</p>" : "") +
+      (n.deepdive === "done" ? '<details data-deep="' + esc(n.id) + '"><summary>深挖报告</summary><div class="deep" id="deep-' + esc(n.id) + '"><p class="empty">加载中……</p></div></details>' : "") +
+      '<div class="acts">' + btns + "</div></div>";
+  }
+  function droppedHtml(d) {
+    var ls = d.dropped || [];
+    if (!ls.length && !d.dropped_note) return "";
+    return '<section class="sec" data-k="done"><details class="leads"><summary>今天过滤掉 ' + num((d.stats || {}).dropped != null ? d.stats.dropped : ls.length) + " 条<small>对你帮助不大，觉得漏了就告诉我</small></summary>" +
+      (d.dropped_note ? '<p class="dn">' + rich(d.dropped_note) + "</p>" : "") +
+      "<ul>" + ls.map(function (x) { return "<li>" + link(x.name, x.url) + "<span>" + esc((x.on || []).join(" · ")) + "</span></li>"; }).join("") + "</ul></details></section>";
+  }
+  function renderTodayV4(d) {
+    state.gallery = {};
+    var isLatest = d.date === latest(), no = issueNo(d.date), st = d.stats || {};
+    var count = function (k) { return k === "nudge" ? (d.nudge ? 1 : 0) : (d[k] || []).length; };
+    var secs = SEC_V4.filter(function (s) { return s.key !== "nudge" || d.nudge; });
+    var lead = (d.headline || []).map(function (h, i) { return '<li data-k="' + (i ? "tools" : "skills") + '"><span class="n">' + (i + 1) + "</span><p>" + rich(h) + "</p></li>"; }).join("");
+    var toc = secs.map(function (s) { return '<a href="#sec-' + s.key + '" data-k="' + s.data + '"><b>' + count(s.key) + "</b><small>" + s.short + "</small></a>"; }).join("");
+    var back = isLatest ? unreadPast() : [];
+    var backlog = back.length ? '<div class="backlog"><span>还有 ' + back.length + " 期没看</span>" + back.slice(0, 6).map(function (x) { return '<button data-date="' + esc(x.date) + '">' + shortDate(x.date) + "</button>"; }).join("") + "</div>" : "";
+    var used = AREAS4.filter(function (a) { return (d.skills || []).concat(d.tools || []).some(function (it) { return it.area === a; }); });
+    var filter = used.length > 1 ? '<div class="af" role="group" aria-label="按用途筛"><button data-af="" aria-pressed="true">全部</button>' +
+      used.map(function (a) { return '<button data-af="' + a + '" aria-pressed="false">' + a + "</button>"; }).join("") + "</div>" : "";
+    var fns = { skills: renderItemsV4("skills"), tools: renderItemsV4("tools"), youtube: renderYoutube, nudge: renderNudge };
+    var body = secs.map(function (s) {
+      var n = count(s.key), tool = (s.key === "skills" || s.key === "tools") && n ? expandTool(s.key) : "";
+      return '<section class="sec" id="sec-' + s.key + '" data-k="' + s.data + '">' + secHead(s, n, tool) + fns[s.key](d) + "</section>";
+    }).join("");
+    var mins = st.read_minutes ? " · 读完约 " + num(st.read_minutes) + " 分钟" : "";
+    var scan = st.scanned != null ? "扫描 " + num(st.scanned) + " 条，留下 " + num(st.kept) + " 条" : "留下 " + num(st.kept) + " 条";
+    app.innerHTML = '<div class="mast">' +
+      '<div class="kicker"><span>' + (no ? "第 " + no + " 期 · " : "") + scan + mins + '</span><span class="rs" id="read-' + esc(d.date) + '">' + readStateHtml(d.date) + "</span></div>" +
+      "<h1>" + longDate(d.date) + '</h1><p class="lead-l">GitHub 和 Skills 榜上对你有用的</p><ol class="lead">' + lead + "</ol>" + backlog +
+      '<nav class="toc" aria-label="栏目" style="--cols:' + secs.length + '">' + toc + "</nav>" + filter + "</div>" + body + droppedHtml(d) +
+      '<div class="foot" id="foot"><span>生成于 ' + esc((d.generated_at || "").replace("T", " ").slice(0, 16)) + "。</span><span>看到这里，这一期就算看过了。</span></div>";
+    watchFoot(d.date);
+    Array.prototype.forEach.call(app.querySelectorAll("details[data-deep]"), function (el) {
+      el.addEventListener("toggle", function () { if (el.open) loadDeep(el.getAttribute("data-deep")); });
+    });
+    if (state.focus) {
+      var fid = state.focus.slice(11), rowBtn = document.querySelector('[aria-controls="b-' + fid + '"]');
+      if (rowBtn) { toggleRow(rowBtn, true); var dd = rowBtn.parentNode.querySelector("details[data-deep]"); if (dd) dd.open = true; setTimeout(function () { rowBtn.scrollIntoView(); }, 0); }
+      state.focus = null;
+    }
+  }
+  function applyAreaFilter(btn) {
+    var a = btn.getAttribute("data-af");
+    Array.prototype.forEach.call(btn.parentNode.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    Array.prototype.forEach.call(app.querySelectorAll(".row[data-area]"), function (r) { r.hidden = !!a && r.getAttribute("data-area") !== a; });
+  }
+
   /* ---------- 历史：没看的和看过的分开 ---------- */
   function dayItem(x) {
     var c = x.counts || {}, r = isRead(x.date);
-    var parts = [["机会", c.opportunities || 0], ["Skills", c.skills || 0], ["工具", c.tools || 0]];
+    var parts = x.format === 4 ? [["Skills", c.skills || 0], ["GitHub", c.tools || 0]]
+      : [["机会", c.opportunities || 0], ["Skills", c.skills || 0], ["工具", c.tools || 0]];
     if (x.track) parts.unshift([x.track, x.score != null ? x.score + " 分" : ""]);
     if (c.news) parts.push(["资讯", c.news]);  /* 老日报才有 */
     if (c.trends) parts.push(["风向", c.trends]);
@@ -695,7 +843,7 @@
 
   /* ---------- 收藏 ---------- */
   function favName(f) { var it = f.item || {}; return it.name || it.repo || it.title || it.topic || f.id; }
-  var FAV_GROUPS = [["opportunities", "机会"], ["tools", "GitHub 仓库"], ["skills", "Skills"], ["trends", "玩法风向"], ["news", "资讯"]];
+  var FAV_GROUPS = [["skills", "Skills"], ["tools", "GitHub 仓库"], ["opportunities", "机会"], ["trends", "玩法风向"], ["news", "资讯"]];
   var FAV_TYPE = { B: "opportunities", G: "tools", S: "skills", P: "trends", N: "news" };
   function favType(f) { return f.type || FAV_TYPE[String(f.id).slice(11, 12)] || "news"; }
   function renderFav() {
@@ -754,6 +902,7 @@
     state.tab = tab;
     ["today", "pool", "history", "fav"].forEach(function (t) {
       var b = document.getElementById("tab-" + t);
+      if (!b) return;  /* 池子页 2026-11-29 起不在顶栏，老日报里的链接还能进 */
       if (t === tab && !(t === "today" && state.date && state.date !== latest())) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
   }
@@ -782,6 +931,7 @@
     if (g) { openLightbox(g.getAttribute("data-g"), +g.getAttribute("data-i")); return; }
     var t = e.target.closest("button");
     if (!t) return;
+    if (t.hasAttribute("data-af")) { applyAreaFilter(t); return; }
     if (t.hasAttribute("data-tab")) { state.tab = t.getAttribute("data-tab"); if (state.tab === "today") state.date = null; state.focus = null; render(); window.scrollTo(0, 0); }
     else if (t.hasAttribute("data-op")) doAction(t);
     else if (t.hasAttribute("data-date")) { state.tab = "today"; state.date = t.getAttribute("data-date"); render(); window.scrollTo(0, 0); }
