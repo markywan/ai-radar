@@ -1,0 +1,247 @@
+{
+ "date": "2026-11-30",
+ "generated_at": "2026-11-30T05:30:00+08:00",
+ "track": "全球贸易",
+ "headline": [
+  "今天没有合格的新机会：全球贸易线上找到的都卡在需求证据不是第一手。",
+  "今天推进池子里排队的「询盘表单 + AI 筛垃圾询盘」，先做需求调查，不用花钱。"
+ ],
+ "today": {
+  "text": "打开 seed-inquiry-filter 的深挖报告（2026-11-02-B01），做「7 天实验」第 1 天：在 wordpress.org 搜 inquiry、quote 标签下装机量最高的 5 个插件，把差评和支持帖里提到垃圾询盘的抄成一张表，抄够 10 条算完；做完点「开始验证」。",
+  "minutes": 30,
+  "ref": "seed-inquiry-filter",
+  "why": "它是排队里唯一属于今天「全球贸易」主线的，第 1 天只查需求、不花钱。"
+ },
+ "stats": {
+  "scanned": 330,
+  "selected": 5,
+  "chars": 1160,
+  "read_minutes": 3
+ },
+ "opportunities": [],
+ "leads": [
+  {
+   "name": "Alibaba / Made-in-China 数据 Actor 的外贸版包装",
+   "url": "https://apify.com/zen-studio/alibaba-scraper",
+   "why_not": "Alibaba Scraper 近 30 天 361 用户、总 1,392 用户，付费证据有；但同类有 8 个以上，没有找到「外贸人要买」的第一手需求，约 55 分。"
+  },
+  {
+   "name": "ImportYeti 海关提单数据按次收费 Actor",
+   "url": "https://apify.com/zen-studio/importyeti-scraper",
+   "why_not": "近 30 天 70 用户、总 696 用户，需求在；但数据来自第三方网站，抓取合规和渠道都不清，门槛 5、6 过不了。"
+  },
+  {
+   "name": "展会参展商名单抓取（10times、Messe 等）",
+   "url": "https://apify.com/zen-studio/10times-events-scraper",
+   "why_not": "10times Actor 近 30 天 84 用户；但同类已有 5 个以上，且收费方式是按量，没有找到外贸人直接要的话，约 50 分。"
+  },
+  {
+   "name": "欧盟 TED 招标中文周报",
+   "url": "https://ted.europa.eu/en/",
+   "why_not": "今天抓到 21 条，但全是波兰、德国本地工程和医院采购，没有中国工厂能投的，需求证据不够，已在池子里（seed-tender-digest）。"
+  }
+ ],
+ "tools": [
+  {
+   "repo": "melgarafael/DeskcommCRM",
+   "url": "https://github.com/melgarafael/DeskcommCRM",
+   "from": "主线话题",
+   "stage": "收款客服",
+   "pairs_with": "无",
+   "why_today": "WhatsApp 话题里 5,610 星，7 天 +95",
+   "stars_today": null,
+   "stars_7d": 95,
+   "stars_total": 5610,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "tags": [
+    "外贸",
+    "WhatsApp"
+   ],
+   "brief": "自托管 CRM，AI 接 WhatsApp 回客户",
+   "what": "自托管的销售 CRM，AI 助手通过 WhatsApp（WAHA 或官方 Cloud API）筛客户、跟进、转人工，可接 OpenRouter、Anthropic、OpenAI，支持 MCP。",
+   "business": "给自己的外贸询盘做 WhatsApp 自动跟进",
+   "uses": [
+    {
+     "area": "外贸",
+     "how": "询盘进来后 AI 先用英文问清数量和交期，再转给你"
+    },
+    {
+     "area": "做产品",
+     "how": "当自己项目的客服和线索台账"
+    }
+   ],
+   "demand": [],
+   "setup": "一台 4GB VPS 加 Docker、域名、Supabase 账号和 AI 密钥，一条命令安装",
+   "safety": "黄",
+   "safety_note": "要服务器 root、Supabase 密钥和 AI 密钥，WhatsApp 扫码连号。防范：用单独的 VPS 和 Supabase 项目，不要用主力号，先用小号测。",
+   "risk_brief": "要 root、数据库和 WhatsApp 凭证",
+   "id": "G01",
+   "images": [
+    "https://raw.githubusercontent.com/melgarafael/DeskcommCRM/HEAD/docs/assets/demo-deskcomm.gif"
+   ]
+  },
+  {
+   "repo": "ankurmans/caldrin-search-oss",
+   "url": "https://github.com/ankurmans/caldrin-search-oss",
+   "from": "主线话题",
+   "stage": "监控",
+   "pairs_with": "无",
+   "why_today": "新仓库 232 星，7 天 +232",
+   "stars_today": null,
+   "stars_7d": 232,
+   "stars_total": 232,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "tags": [
+    "SEO",
+    "GEO"
+   ],
+   "brief": "自托管 SEO 排名加 AI 回答监控",
+   "what": "跑在你自己 Cloudflare 账号上的 SEO 工作台：关键词排名、站点体检、反链、监控 ChatGPT 等 AI 回答怎么提你的品牌，带 MCP。只有 4 次提交，首次上榜。",
+   "business": "给外贸站做每周 AI 可见度监控（自用）",
+   "uses": [
+    {
+     "area": "SEO",
+     "how": "盯自己英文站在 AI 回答里被不被提到"
+    },
+    {
+     "area": "外贸",
+     "how": "给工厂做可见度体检的数据来源"
+    }
+   ],
+   "demand": [],
+   "setup": "pnpm 安装，Cloudflare 账号，另配搜索和 AI 数据商的密钥",
+   "safety": "黄",
+   "safety_note": "建仓不到 30 天，只有 4 次提交。页面自己写明内置聊天助手读了网页文字后可能不经确认改数据。防范：只自己用，别开放给别人，密钥用限额的。",
+   "risk_brief": "新仓库，助手会不经确认改数据",
+   "id": "G02",
+   "images": [
+    "https://raw.githubusercontent.com/ankurmans/caldrin-search-oss/HEAD/docs/screenshots/ai-visibility.png",
+    "https://raw.githubusercontent.com/ankurmans/caldrin-search-oss/HEAD/docs/screenshots/ai-trend.png",
+    "https://raw.githubusercontent.com/ankurmans/caldrin-search-oss/HEAD/docs/screenshots/perception.png",
+    "https://raw.githubusercontent.com/ankurmans/caldrin-search-oss/HEAD/docs/screenshots/rank-tracking.png"
+   ]
+  },
+  {
+   "repo": "wwebjs/whatsapp-web.js",
+   "url": "https://github.com/wwebjs/whatsapp-web.js",
+   "from": "主线话题",
+   "stage": "找客户",
+   "pairs_with": "无",
+   "why_today": "WhatsApp 话题 22,994 星，7 天 +51",
+   "stars_today": null,
+   "stars_7d": 51,
+   "stars_total": 22994,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "tags": [
+    "外贸",
+    "WhatsApp"
+   ],
+   "brief": "Node 版 WhatsApp Web 客户端库",
+   "what": "用 Puppeteer 驱动 WhatsApp Web，能收发消息、媒体。README 自己写明 WhatsApp 不允许机器人和非官方客户端，不保证不封号。",
+   "business": "只适合自用小量回复，别拿来做群发",
+   "uses": [
+    {
+     "area": "外贸",
+     "how": "给少量老客户自动回复常见问题"
+    }
+   ],
+   "demand": [],
+   "setup": "Node 18 以上，npm 安装，扫码登录",
+   "safety": "黄",
+   "safety_note": "用非官方方式连 WhatsApp，号有被封风险。防范：只用不重要的号，不群发，量大改走官方 Cloud API。",
+   "risk_brief": "非官方连接，号可能被封",
+   "id": "G03",
+   "images": [
+    "https://raw.githubusercontent.com/wwebjs/Assets/main/Collection/GitHub/whatsapp-web.js.png"
+   ]
+  }
+ ],
+ "trending_brief": [
+  {
+   "repo": "elementalsouls/Claude-BugHunter",
+   "url": "https://github.com/elementalsouls/Claude-BugHunter",
+   "line": "漏洞挖掘 Skill 包，今日 +1,219 星"
+  },
+  {
+   "repo": "HKUDS/CLI-Anything",
+   "url": "https://github.com/HKUDS/CLI-Anything",
+   "line": "让各种软件变成代理能用的命令行，+617 星"
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "line": "给代理的搜索抓取接口，+657 星，共 21 万星"
+  }
+ ],
+ "skills": [
+  {
+   "name": "google-maps-scraper",
+   "url": "https://github.com/gosom/google-maps-scraper",
+   "repo": "gosom/google-maps-scraper",
+   "hot": "长期热门",
+   "stars_total": 8498,
+   "installs": null,
+   "popularity_note": "仓库 8.5k 星，MIT，自带 skills/google-maps-scraper",
+   "works_with": "两者",
+   "brief": "从 Google 地图导出商家电话和网站",
+   "what": "把 Google 地图上的商家列表导出成 CSV 或 JSONL（电话、网站、评分），也能当 MCP 服务接 Claude Code。",
+   "uses": [
+    {
+     "area": "外贸",
+     "how": "按「国家加品类」导出海外进口商和分销商名单，喂给开发信"
+    },
+    {
+     "area": "供需",
+     "how": "给撮合项目做目标客户名单"
+    }
+   ],
+   "stage": "找客户",
+   "install": "npx skills add gosom/google-maps-scraper",
+   "why_now": "排队的名单清洗项目要一批真实名单，这个先抓 200 条给它测。",
+   "safety": "黄",
+   "safety_note": "会联网抓取，还带本地服务和 MCP；作者注明未经授权抓取可能违反网站条款。我没有逐行读完附带脚本，防范：先在容器里跑，只抓公开商家信息，别抓个人数据，发信前遵守目标国法规。",
+   "risk_brief": "抓取可能违反地图条款",
+   "id": "S01",
+   "images": [
+    "https://raw.githubusercontent.com/gosom/google-maps-scraper/HEAD/img/example.gif"
+   ]
+  },
+  {
+   "name": "seo-skills（Illyism）",
+   "url": "https://github.com/Illyism/seo-skills",
+   "repo": "Illyism/seo-skills",
+   "hot": "新晋热门",
+   "stars_total": 2242,
+   "installs": null,
+   "popularity_note": "2,242 星，7 天 +290，MIT；11-26 写过，本周增速仍在",
+   "works_with": "两者",
+   "brief": "30 个 SEO 和 GEO 技能，含 AI 搜索可见度",
+   "what": "SKILL.md 形式的 SEO 套件：技术体检、Ahrefs 和 DataForSEO 关键词流程、GEO（AI 搜索）报告、目录提交、博客刷新。",
+   "uses": [
+    {
+     "area": "SEO",
+     "how": "给外贸站做技术体检和博客刷新"
+    },
+    {
+     "area": "宣传",
+     "how": "用目录提交和外链技能做冷启动"
+    }
+   ],
+   "stage": "写内容",
+   "install": "npx skills add Illyism/seo-skills --skill seo-roast",
+   "why_now": "",
+   "safety": "黄",
+   "safety_note": "有脚本，会往仓库写文件并开 PR，预置了 3 个远程 MCP。防范：只装用得着的单个技能，别装全套，先看对应 SKILL.md。",
+   "risk_brief": "会写文件、开 PR、连远程 MCP",
+   "id": "S02",
+   "images": [
+    "https://raw.githubusercontent.com/Illyism/seo-skills/HEAD/assets/seo-skills-hero.jpg",
+    "https://raw.githubusercontent.com/Illyism/seo-skills/HEAD/assets/seo-skills-output-engine.webp"
+   ]
+  }
+ ],
+ "format": 3
+}
