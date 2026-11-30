@@ -26,7 +26,7 @@
 
 ## 格式契约
 
-- 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`area` 只能是生活/工作/创业/宣传，`type`、`on`、`setup_level`、`safety`、介绍卡的 `reviews.kind`）、链接、字数上限（全文 5000 字）。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
+- 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`uses.area` 只能是生活/工作/创业/宣传，`hot`、`on`、`safety`、介绍卡的 `reviews.kind`）、链接、字数上限（全文 9000 字）。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
 - 2026-11-29 起的日报带 `"format": 4`（`validate.py` 写）。11-26 到 11-28 是 `format: 3`（机会池版：`today`、`opportunities`、`trending_brief`），11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验；网站顶栏去掉了「池子」，老日报里的「看整个池子」链接还能进。
 - 栏目键沿用 `skills`（编号 S）和 `tools`（编号 G，现在放所有非 Skill 的 GitHub 仓库），收藏、深挖、Worker 都靠「日期-编号」找条目，不用改；已发布的日报不要重新编号。编号、`format`、`stats`、`dropped`、`nudge` 由 `validate.py` 补，AI 不写。
 - 连续在榜的条目写 `repeat`（`first` 第一次写它的日期、`change` 这几天的变化），不重复分析，网站和飞书单独放在「连续在榜」。
@@ -36,7 +36,8 @@
 改这些之前先问仓库主人。
 
 - **日报只抓 GitHub 榜单和 Skills 榜单**（2026-11-27 仓库主人提出，11-29 定：「机会池停，一键搭建不用了」；规划见 https://claude.ai/artifact/MiSRqyVizgdgWbGQiAj15t ）。原因：他收藏的 23 条里 20 条是 GitHub 和 Skills，而且全停在「待试」，瓶颈不在发现，在不知道值不值得试、怎么装。具体：
-  - 不精选几个：榜上对他生活、工作、创业、宣传有帮助的都列，每条初步分析（是什么、能干什么、对你、上手、数字、风险）；帮助不大或拿不准的不放（11-27 他嫌 80–120 条太多）。校验上限 35 条，预计每天 10–25 条。过滤掉的由脚本列在网站底部。
+  - 不精选几个：榜上对他生活、工作、创业、宣传有帮助的都列，每条初步分析；帮助不大或拿不准的不放（11-27 他嫌 80–120 条太多）。
+  - 每条照原来 Skills / GitHub 栏目的介绍格式写和显示（11-30 他定的：「格式按之前的 Skills 和 GitHub 仓库介绍的格式来」）：`brief` 一句、`what`、`uses`（area 换成生活/工作/创业/宣传）、Skills 的 `hot`/`installs`/`popularity_note`/`install`、GitHub 的 `why_today`/增星/`setup`、安全、README 配图；网站用同一个 `itemRow`。校验上限 35 条，预计每天 10–25 条。过滤掉的由脚本列在网站底部。
   - 默认不放：编程框架和底层库、只服务某种语言的开发工具、游戏、学术和模型训练、硬件、视频生意、没许可证或已归档的；对上他具体项目时例外。
   - 对上他项目的最多 5 个写完整介绍卡，「效果」「别人怎么说」每条带打开过的链接，找不到写「还没人评价」。项目清单放仓库变量 `MY_PROJECTS`（仓库公开，不进仓库），没填时用 `prompts/daily.md` 里的默认清单。
   - 固定来源（11-27 在他 Mac 上核实）：GitHub Trending（总榜、Python、TypeScript、中文区日榜和周榜）、增星历史接口、Trendshift（AI 打开）、HelloGitHub；skills.sh 总榜/趋势/Hot、GitHub Skills 话题、anthropics/skills、ClaudeMarketplaces；YouTube：Github Awesome、IT咖啡馆「Github 一周热点」、AI LABS（洛克船长备选）。评价：HN、GitHub issue、YouTube、skills.sh 审核、X。不用：SkillsMP、ClawHub、Forkcast、GitHub Trending Digest、TikHub。

@@ -210,19 +210,20 @@ def daily_card_v3(date, doc):
 
 
 def item_line(it):
-    """一条一行：名字（链接）、用途类、对你一句；有介绍卡的打星，连续在榜的写变化。"""
+    """一条一行：名字（链接）、用在哪几类、一句话（brief）；有介绍卡的打星，连续在榜的写变化。"""
     name = re.sub(r"[\[\]]", "", str(it.get("name") or it.get("repo") or ""))
     tag = "⭐ " if it.get("card") else ""
     if it.get("repeat"):
         return f"· {tag}[{name}]({it['url']})　<font color='grey'>在榜：{clean(it['repeat'].get('change'))}</font>"
     nums = "，".join(x for x in [f"今日 +{it['stars_today']:,}" if it.get("stars_today") is not None else "",
                                 f"{it['installs']:,} 安装" if it.get("installs") is not None else ""] if x)
-    return (f"· {tag}[{name}]({it['url']})　{it.get('area', '')}｜{clean(it.get('for_you') or it.get('what'))}"
+    areas = "·".join(dict.fromkeys(u.get("area", "") for u in it.get("uses") or [] if isinstance(u, dict))) or it.get("area", "")
+    return (f"· {tag}[{name}]({it['url']})　{areas}｜{clean(it.get('brief') or it.get('what'))}"
             + (f"　<font color='grey'>{nums}</font>" if nums else ""))
 
 
 def daily_card_v4(date, doc):
-    """2026-11-29 起：GitHub 和 Skills 榜单。留下的每条一行（名字、用途类、对你一句），有介绍卡的打星；
+    """2026-11-29 起：GitHub 和 Skills 榜单。留下的每条一行（名字、用途类、一句话），有介绍卡的打星；
     再是收藏夹待试的那一个，点进网站看分析。"""
     import datetime as dt  # noqa: PLC0415
     m, d = int(date[5:7]), int(date[8:10])
