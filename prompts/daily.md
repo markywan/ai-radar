@@ -8,7 +8,7 @@
 
 - 不精选几个，榜上有帮助的都列；**帮助不大、或拿不准有没有帮助的直接不放**（他 11 月 27 日定的）。预计每天留 10–25 条，宁少勿滥，校验上限 35 条。
 - 不写 AI 新闻，不找生意机会（机会池 11 月 29 日停了）。不做视频内容生意；好用的视频工具可以收，每期最多 1 个。
-- 他在手机上扫读：每条一眼能判断「要不要点开」，细节放进介绍卡。
+- 他在手机上扫读：列表里每条只露 `brief` 一句和热度，一眼能判断「要不要点开」；点开是 `what`、`uses`、安装和安全，再往下是介绍卡。
 
 ## 「有帮助」按这四类判断（`area` 只能是这四个）
 
@@ -49,29 +49,31 @@
 2. **分析留下的**：每条打开 GitHub 仓库页或 skills.sh 页面看一眼（README 开头、安装方式），写初步分析。Skills 要打开 SKILL.md 看安全（会不会执行 shell、读写本地文件、外发数据、要不要 API Key），读不到 SKILL.md 的不放。
 3. **写介绍卡**：对上他具体项目的（`project` 有值的），按来源多少挑最多 5 个写 `card`，要打开 README、文档、HN 帖、博主视频页去核实效果和评价。
 
-## 每条写什么（`skills` 和 `tools` 一样）
+## 每条写什么：照原来 Skills / GitHub 的介绍格式（他 2026-11-30 定的）
 
-`skills` 放 Skill、插件、MCP 这类装进 Claude Code 的东西；`tools` 放其余 GitHub 仓库。**同一个项目只放一边。** 每块里对上他具体项目的在前，再按出现在几个来源、增星排。
+`skills` 放 Skill、插件、MCP 这类装进 Claude Code 的东西；`tools` 放其余 GitHub 仓库。**同一个项目只放一边。** 每块里对上他具体项目的在前，再按出现在几个来源、增星排。字段和 2026-11 以前日报的 Skills、GitHub 栏目一样，只是 `uses.area` 换成这四类，另外多了 `on`、`project`、`card`、`repeat`。
+
+**两边都写：**
 
 | 字段 | 写什么 |
 |---|---|
-| `name` | Skill 名或仓库名（不带 owner） |
+| `name` | Skill 名或仓库名（不带 owner），可以括号带出品方，如「seo-skills（SE Ranking）」 |
 | `repo`、`url` | `owner/name`；`url` 是 GitHub 仓库或 skills.sh 页面 |
-| `type` | Skill / 插件 / MCP / 命令行 / 库 / 自托管 / 桌面应用 / 浏览器扩展 / 自动化 / 其他 |
 | `on` | 在哪几个榜或博主那里出现，只能用：skills.sh 趋势、skills.sh Hot、skills.sh 总榜、Skills 话题、GitHub 日榜、GitHub 周榜、中文日榜、Trendshift、HelloGitHub、Github Awesome、IT咖啡馆、AI LABS、洛克船长、HN、X、anthropics/skills、ClaudeMarketplaces |
-| `area` | 生活 / 工作 / 创业 / 宣传 |
-| `what` | 是什么，40 字以内，带「能替代什么」（如「开源版 beehiiv」） |
-| `can` | 能干什么，60 字以内，1–2 个具体场景 |
-| `for_you` | 对你，50 字以内：怎么帮到他；对得上他哪个项目就点名 |
+| `brief` | 一句话，26 字以内，列表里只露这一句，要让他一眼判断点不点开 |
+| `what` | 是什么，100 字以内：做什么的、怎么做到的、能替代什么（如「开源版 beehiiv」） |
+| `uses` | 1–2 条，每条 `area`（生活 / 工作 / 创业 / 宣传）和 `how`（60 字以内，具体到他手上的事；对得上他哪个项目就点名） |
 | `project` | 对上的项目名（照抄清单里的名字），对不上不写 |
-| `setup_level` | 一行装好 / 半小时 / 要服务器 |
-| `setup_needs` | 要什么工具或密钥，40 字以内（如「Node 20、一个 OpenAI Key」） |
-| `install` | 安装命令，Skills 必填（素材里 skills.sh 条目带好了），其余能一行装好的也写 |
-| 数字 | `stars_today`（只填榜上明确的今日数）、`stars_7d`、`stars_total`、`installs`、`days_on_list`：照抄素材的整数，没有就不写 |
 | `license` | 照抄素材 |
 | `safety` | 绿 / 黄 / 红。**会拿到权限或凭证的（浏览器自动化、MCP、要账号、爬虫、读写本地文件）或建仓不到 30 天的给黄**，其余绿；红只给热度很高（5000 星以上、今日 500 星以上或安装 5000 以上）且风险明确的。黄红写 `risk_brief`（30 字以内）和 `safety_note`（一句结论、最多两句依据、「防范：」一段，200 字以内）。skills.sh 审核是 suspicious 的给黄或不放 |
 
-**连续在榜的**：`seen_before` 或 `recent` 里前 7 天写过的，只写 `name`、`repo`、`url`、`area`、`on`、数字和 `repeat`：`{"first": "第一次写它的日期", "change": "这几天的变化，40 字以内"}`，不重复分析。
+**Skills 另写：** `hot`（新晋热门 / 长期热门）、`stars_total`、`installs`（照抄素材）、`popularity_note`（30 字以内带数字，如「近 7 天 +5 星，32 个技能」）、`works_with`（Claude Code / Claude.ai / 两者）、`install`（安装命令，必填，素材里 skills.sh 条目带好了）。
+
+**GitHub 另写：** `why_today`（20 字以内带数字，如「今日 +820 星，在榜第 3 天」）、`stars_today`（只填榜上明确的今日数）、`stars_7d`、`stars_total`、`days_on_list`（照抄素材的整数，没有就不写）、`license_tier`（照抄素材）、`setup`（上手，60 字以内：怎么装、要什么工具或密钥）、`install`（能一行装好的写命令）。
+
+配图（`images`）脚本会从 README 里补，不用写。
+
+**连续在榜的**：`seen_before` 或 `recent` 里前 7 天写过的，只写 `name`、`repo`、`url`、`area`（四类之一）、`on`、数字和 `repeat`：`{"first": "第一次写它的日期", "change": "这几天的变化，40 字以内"}`，不重复分析。
 
 ## 完整介绍卡（card，最多 5 张，只给有 `project` 的）
 
@@ -100,7 +102,7 @@
 
 ## 重点标记和红线
 
-- 每段最多 2 处 `**加粗**`，只包数字和结论；`what`、`can`、`for_you`、`risk_brief`、`line` 不加粗。命令和包名用反引号。
+- 每段最多 2 处 `**加粗**`，只包数字和结论；`brief`、`why_today`、`risk_brief`、`line` 不加粗。命令和包名用反引号。
 - 星数、安装量、价格只写页面上有的，推断写明「推断」。
 - 不写科普，不写「具有重要意义」「降本增效」「一站式」这类空话。
 
@@ -113,17 +115,19 @@
  "date": "2026-11-30",
  "generated_at": "2026-11-30T05:30:00+08:00",
  "headline": ["今天最值得看的", "可选第二句"],
- "skills": [{"name": "", "repo": "owner/name", "url": "", "type": "Skill", "on": ["skills.sh 趋势", "AI LABS"], "area": "工作",
-   "what": "", "can": "", "for_you": "", "project": "可选", "setup_level": "一行装好", "setup_needs": "Node 20",
-   "install": "`npx skills add owner/repo --skill x -a claude-code`", "installs": 12000, "stars_total": 3400, "license": "MIT",
+ "skills": [{"name": "", "repo": "owner/name", "url": "", "on": ["skills.sh 趋势", "AI LABS"],
+   "hot": "新晋热门", "stars_total": 3400, "installs": 12000, "popularity_note": "", "works_with": "两者",
+   "brief": "", "what": "", "uses": [{"area": "工作", "how": ""}], "project": "可选",
+   "install": "`npx skills add owner/repo --skill x -a claude-code`", "license": "MIT",
    "safety": "绿", "risk_brief": "", "safety_note": "",
    "card": {"uses": ["", ""], "how": [""], "example": "", "effect": [{"text": "", "url": ""}],
      "reviews": [{"kind": "好评", "text": "", "url": ""}], "deploy": {"level": "一行装好", "tools": "", "where": "", "cost": "免费"},
      "steps": ["", ""], "fit": ""}}],
- "tools": [{"name": "", "repo": "owner/name", "url": "", "type": "自托管", "on": ["GitHub 日榜", "Github Awesome"], "area": "宣传",
-   "what": "", "can": "", "for_you": "", "setup_level": "半小时", "setup_needs": "Docker",
-   "stars_today": 820, "stars_7d": 3100, "stars_total": 15000, "days_on_list": 3, "license": "AGPL-3.0", "safety": "黄",
-   "risk_brief": "", "safety_note": ""},
+ "tools": [{"name": "", "repo": "owner/name", "url": "", "on": ["GitHub 日榜", "Github Awesome"],
+   "why_today": "今日 +820 星", "stars_today": 820, "stars_7d": 3100, "stars_total": 15000, "days_on_list": 3,
+   "license": "AGPL-3.0", "license_tier": "托管要公开改动",
+   "brief": "", "what": "", "uses": [{"area": "宣传", "how": ""}, {"area": "创业", "how": ""}],
+   "setup": "Docker 一条命令起，要一个 OpenAI Key", "safety": "黄", "risk_brief": "", "safety_note": ""},
    {"name": "", "repo": "owner/name", "url": "", "area": "工作", "on": ["GitHub 日榜"], "stars_total": 0, "repeat": {"first": "2026-11-28", "change": ""}}],
  "youtube": [{"channel": "Github Awesome", "title": "", "url": "", "line": ""}],
  "dropped_note": ""

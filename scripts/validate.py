@@ -5,7 +5,8 @@
 有错误时退出码为 1，并打印要修的地方（Claude 在 Actions 里会据此改正）。
 
 2026-11-29 起（format 4）日报只有 GitHub 榜单和 Skills 榜单：
-  榜上对他生活、工作、创业、宣传有帮助的都列出来，每条一段初步分析（是什么、能干什么、对你、上手、数字、风险）；
+  榜上对他生活、工作、创业、宣传有帮助的都列出来，每条一段初步分析；
+  2026-11-30 起每条的字段照原来 Skills / GitHub 的介绍格式（brief、what、uses、install / setup、热度、安全），他定的；
   对上他具体项目的最多 5 个再写完整介绍卡（card）；还有博主这周在聊的视频（youtube）。
   过滤掉的名单（dropped）和收藏夹待试（nudge）由这个脚本从素材和收藏夹算出来，不用模型写。
 老格式（format 3 的机会池版和更早的）不再校验，网站照老样子显示。
@@ -23,8 +24,8 @@ SECTIONS = {"skills": ("S", 20), "tools": ("G", 25)}
 TOTAL = (3, 35)          # 两块加起来留多少条：宁少勿滥，超过 35 条说明没筛
 MAX_CARDS = 5            # 完整介绍卡每天最多几张
 AREAS = {"生活", "工作", "创业", "宣传"}
-SETUP = {"一行装好", "半小时", "要服务器"}
-TYPES = {"Skill", "插件", "MCP", "命令行", "库", "自托管", "桌面应用", "浏览器扩展", "自动化", "其他"}
+SETUP = {"一行装好", "半小时", "要服务器"}   # 介绍卡 deploy.level
+HOT = {"新晋热门", "长期热门"}
 ON = {"skills.sh 趋势", "skills.sh Hot", "skills.sh 总榜", "Skills 话题", "GitHub 日榜", "GitHub 周榜", "中文日榜",
       "Trendshift", "HelloGitHub", "Github Awesome", "IT咖啡馆", "AI LABS", "洛克船长", "HN", "X",
       "anthropics/skills", "ClaudeMarketplaces"}
@@ -32,12 +33,12 @@ REVIEW_KINDS = {"好评", "差评", "坑", "讨论"}
 SAFETY = {"绿", "黄", "红"}
 CLICHES = ("降本增效", "赋能", "具有重要意义", "一站式", "全方位", "助力企业", "颠覆")
 URL = re.compile(r"^https?://[^\s<>\"']+$")
-MAX_WIDTH = 5000         # 全文字数上限（中文算 1，英文数字算 0.5），介绍卡算在内
+MAX_WIDTH = 9000         # 全文字数上限（中文算 1，英文数字算 0.5），介绍卡算在内
 READ_SPEED = 500         # 每分钟读多少字，算「读完约 N 分钟」
 # 字数上限：(字段, 上限)
-LIMITS = {"what": 40, "can": 60, "for_you": 50, "setup_needs": 40, "risk_brief": 30, "safety_note": 200}
+LIMITS = {"brief": 26, "what": 100, "why_today": 20, "popularity_note": 30, "setup": 60, "risk_brief": 30, "safety_note": 200}
 # 不算进阅读量的字段：链接、编号、枚举值、数字
-SKIP_KEYS = {"url", "id", "repo", "published", "safety", "type", "on", "area", "setup_level", "license", "images",
+SKIP_KEYS = {"url", "id", "repo", "published", "safety", "hot", "works_with", "on", "area", "license", "license_tier", "images",
              "stars_total", "stars_today", "stars_7d", "installs", "days_on_list", "generated_at", "date", "name",
              "format", "stats", "dropped", "nudge", "install", "safety_note", "level", "kind", "channel", "first"}
 
@@ -120,7 +121,7 @@ def check_card(i, card, problems):
 def check_item(key, it, problems):
     i = it["id"]
     repeat = it.get("repeat")
-    required = ["name", "url", "area", "on"]
+    required = ["name", "url", "on"]
     if repeat:
         if not (isinstance(repeat, dict) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(repeat.get("first", "")))
                 and repeat.get("change")):
@@ -128,20 +129,29 @@ def check_item(key, it, problems):
         elif width(repeat["change"]) > 40:
             problems.append(f"{i} 的 repeat.change 要在 40 字以内：{short(repeat['change'], 20)}")
     else:
-        required += ["type", "what", "can", "for_you", "setup_level", "safety"]
-        if key == "skills":
-            required.append("install")
+        required += ["brief", "what", "uses", "safety"]
+        required += ["install", "hot"] if key == "skills" else ["repo", "why_today", "setup"]
     for f in required:
         if it.get(f) in (None, "", [], {}):
             problems.append(f"{i} 缺少 {f}")
     if it.get("url") and not URL.match(str(it["url"])):
         problems.append(f"{i} 的 url 不是合法链接：{it['url']}")
+    if repeat and not it.get("area"):
+        problems.append(f"{i} 连续在榜的也要写 area（{'/'.join(sorted(AREAS))}），网站按它筛")
     if it.get("area") and it["area"] not in AREAS:
         problems.append(f"{i} 的 area 只能是 {'/'.join(sorted(AREAS))}：对哪一类都没帮助的不放")
-    if it.get("type") and it["type"] not in TYPES:
-        problems.append(f"{i} 的 type 只能是 {'/'.join(sorted(TYPES))}")
-    if it.get("setup_level") and it["setup_level"] not in SETUP:
-        problems.append(f"{i} 的 setup_level 只能是 {'/'.join(sorted(SETUP))}")
+    uses = it.get("uses")
+    if uses is not None:
+        if not isinstance(uses, list) or not 1 <= len(uses) <= 2:
+            problems.append(f"{i} 的 uses 写 1–2 条，每条 area 和 how")
+        else:
+            for u in uses:
+                if not (isinstance(u, dict) and u.get("area") in AREAS and u.get("how")):
+                    problems.append(f"{i} 的 uses 每条要有 area（只能是 {'/'.join(sorted(AREAS))}）和 how：{u}")
+                elif width(u["how"]) > 60:
+                    problems.append(f"{i} 的 uses.how 要在 60 字以内：{short(u['how'], 24)}")
+    if it.get("hot") and it["hot"] not in HOT:
+        problems.append(f"{i} 的 hot 只能是 新晋热门/长期热门")
     on = it.get("on")
     if on is not None:
         if not isinstance(on, list):
@@ -153,7 +163,7 @@ def check_item(key, it, problems):
     for f, n in LIMITS.items():
         if it.get(f) and width(it[f]) > n:
             problems.append(f"{i} 的 {f} 要在 {n} 字以内：{short(it[f], 24)}")
-    for f in ("what", "can", "for_you", "risk_brief"):
+    for f in ("brief", "why_today", "risk_brief"):
         if "**" in str(it.get(f) or ""):
             problems.append(f"{i} 的 {f} 不加粗")
     for f in ("stars_total", "stars_today", "stars_7d", "installs", "days_on_list"):
@@ -333,7 +343,7 @@ def main(path):
     stats["chars"] = int(w)
     stats["read_minutes"] = max(1, math.ceil(w / READ_SPEED))
     if w > MAX_WIDTH:
-        problems.append(f"全文约 {int(w)} 字，超过 {MAX_WIDTH} 字：先压缩 can 和 for_you，再少写几张介绍卡")
+        problems.append(f"全文约 {int(w)} 字，超过 {MAX_WIDTH} 字：先压缩 what 和 uses，再少写几张介绍卡")
     p.write_text(json.dumps(doc, ensure_ascii=False, indent=1), "utf-8")
 
     if problems:
