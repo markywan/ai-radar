@@ -27,7 +27,7 @@ AREAS = {"生活", "工作", "创业", "宣传"}
 SETUP = {"一行装好", "半小时", "要服务器"}   # 介绍卡 deploy.level
 HOT = {"新晋热门", "长期热门"}
 ON = {"skills.sh 趋势", "skills.sh Hot", "skills.sh 总榜", "Skills 话题", "GitHub 日榜", "GitHub 周榜", "中文日榜",
-      "Trendshift", "HelloGitHub", "Github Awesome", "IT咖啡馆", "AI LABS", "洛克船长", "HN", "X",
+      "Trendshift", "HelloGitHub", "阮一峰周刊", "Github Awesome", "IT咖啡馆", "AI LABS", "洛克船长", "HN", "X",
       "anthropics/skills", "ClaudeMarketplaces"}
 REVIEW_KINDS = {"好评", "差评", "坑", "讨论"}
 SAFETY = {"绿", "黄", "红"}
@@ -130,7 +130,7 @@ def check_item(key, it, problems):
             problems.append(f"{i} 的 repeat.change 要在 40 字以内：{short(repeat['change'], 20)}")
     else:
         required += ["brief", "what", "uses", "safety"]
-        required += ["install", "hot"] if key == "skills" else ["repo", "why_today", "setup"]
+        required += ["install", "hot"] if key == "skills" else ["why_today", "setup"]
     for f in required:
         if it.get(f) in (None, "", [], {}):
             problems.append(f"{i} 缺少 {f}")
@@ -215,6 +215,8 @@ def candidates(raw):
             add(repo_key(r.get("url")) + "#" + str(r.get("name")), r.get("name"), r.get("url"), "skills.sh 总榜")
     for r in raw.get("youtube_repos") or []:
         add(repo_key(r.get("repo")), r.get("repo"), r.get("url"), "YouTube")
+    for r in raw.get("curated_repos") or []:
+        add(repo_key(r.get("repo")), r.get("repo"), r.get("url"), "阮一峰周刊")
     return out
 
 

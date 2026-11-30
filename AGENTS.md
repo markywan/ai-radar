@@ -43,6 +43,7 @@
   - 固定来源（11-27 在他 Mac 上核实）：GitHub Trending（总榜、Python、TypeScript、中文区日榜和周榜）、增星历史接口、Trendshift（AI 打开）、HelloGitHub；skills.sh 总榜/趋势/Hot、GitHub Skills 话题、anthropics/skills、ClaudeMarketplaces；YouTube：Github Awesome、IT咖啡馆「Github 一周热点」、AI LABS（洛克船长备选）。评价：HN、GitHub issue、YouTube、skills.sh 审核、X。不用：SkillsMP、ClawHub、Forkcast、GitHub Trending Digest、TikHub。
   - 停了：机会池、今日机会、7 条门槛和 100 分、按星期轮主线、每天的 opus 深挖、Product Hunt、V2EX、TrustMRR、TED、SAM.gov、Apify、issue 需求榜、行业话题搜索、新项目雷达。配置挪到 `config/sources.json` 的 `stopped`，脚本和 `data/opportunities/` 留着不删。
   - 一键搭建（复制给 Claude Code 的指令、Mac 上的 `/try`、云端试装）不做。
+  - 只从锚定源挑过的条目里选（2026-11-30 他提：「跟踪每天汇总 GitHub Trending 的信息源，不用再全部抓」）。查过：每天的热榜汇总帖（OpenGithubs 日榜、github.hot、掘金热榜日榜）都是照搬官方日榜，不跟；1elel1/githubdailytrending 的 AI 解读 11-18 起停更；GitTrending 订阅源落后网站六周、作者不明。锚定：Trendshift、Github Awesome、IT咖啡馆、阮一峰周刊（新加，读 ruanyf/weekly 仓库的 markdown）、HelloGitHub、skills.sh 趋势和 Hot、AI LABS。官方日榜和 Skills 话题只当底数，`fetch.py` 的 `gate()` 按 `config/sources.json` 的 `github.gate` 过滤（涨星、周榜、在榜天数、被锚定源或 HN 提到），筛掉的个数在 raw 的 `cut`。
 - 下面到「主令牌失效」之前是 2026-11-26 到 11-28 机会池版的规则，已被上一条取代，留作历史：
 
 - **日报改成「每天把机会池往前推一步」**（2026-11-26 仓库主人在综合策划上选了「四步一起做」，策划见 https://claude.ai/artifact/QkcH5KJYLvEzipkkhLsD6N ）。原因：11-01 到 11-25 每天 3–5 个候选 100% 来自 TrustMRR 上别人做大的 SaaS，6 篇深挖全是「照抄不做、收窄到外贸版」；目标函数奖励的是别人的收入，不是他够不够得着渠道、收不收得到钱、有没有直接需求。具体：

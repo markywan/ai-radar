@@ -325,7 +325,7 @@
     if (it.card) meta.push('<span class="stage">有介绍卡</span>');
     if (kind === "tools") {
       var parts = String(it.repo || "").split("/");
-      name = parts[1] || it.repo; sub = parts[1] ? parts[0] : "";
+      name = parts[1] || it.name || it.repo; sub = parts[1] ? parts[0] : "";
       if (it.why_today) meta.push('<span class="why">' + esc(it.why_today) + "</span>");
       meta.push("<span>★ " + wan(it.stars_total) + "</span>");
       if (it.stars_today != null && !/今日/.test(it.why_today || "")) meta.push('<span class="up">今日 +' + num(it.stars_today) + "</span>");
