@@ -2,24 +2,28 @@
 """抓取日报的原始素材，写到 data/raw/<日期>.json。
 
 只用标准库。每个来源单独 try，抓不到就记进 errors，不影响其他来源。
-2026-11-01 起只抓三样东西的素材：GitHub 热门仓库、Skills、一人公司出海机会的线索。
-AI 资讯（厂商官网、媒体、政策页、Hugging Face、X 新闻号）和 TikHub 平台搜索都停了。
+2026-11-29 起（format 4）日报只抓两样：GitHub 榜单和 Skills 榜单，外加 YouTube 上讲榜单的博主。
+机会池、今日机会、按星期轮主线和它们的来源（Product Hunt、V2EX、TrustMRR、TED、SAM.gov、Apify、issue 需求榜、
+行业话题搜索、新项目雷达）都停了，函数留着不删，main() 不再调用。
+
+素材：
+  github_trending   GitHub 日榜（总榜、Python、TypeScript、中文区）和周榜，补许可证、上榜天数、7 天增星、预筛标记
+  skill_repos       GitHub 上 Skills 话题里最近有提交的仓库
+  skills_sh         skills.sh 的总榜、近 24 小时趋势、Hot，标出新进总榜的和连续几天在趋势榜上
+  youtube           几个固定博主最近 7 天的视频和描述里的仓库；youtube_repos 是只在视频里出现、不在榜上的仓库
+  hn                候选仓库在 Hacker News 上的讨论（点数最高的一帖），写「别人怎么说」用
+  open_pages        要写日报的模型自己用 WebFetch 打开的页面（Trendshift 要脚本渲染，脚本抓不到）
+  projects          他的项目清单（Actions 变量 MY_PROJECTS，仓库公开所以不进仓库），对上项目的才写完整介绍卡
+  favorites_pending 收藏了还没试的 GitHub 和 Skills
 
 环境变量：
-  GITHUB_TOKEN       可选，提高 GitHub 搜索 API 的额度（Actions 里自动有）
-  TWITTERAPI_IO_KEY  可选，有它才抓 X（实践者账号和机会、Skills 相关的搜索）
-  TRUSTMRR_API_KEY   可选，有它才抓 TrustMRR 的收入榜（机会候选的收入证据）
-  SAM_GOV_API_KEY    可选，有它才抓美国政府采购 SAM.gov 的新招标（全球贸易那天用）
+  GITHUB_TOKEN       可选，提高 GitHub API 的额度（Actions 里自动有）
+  TWITTERAPI_IO_KEY  可选，有它才抓 X 上的 Skills 讨论
+  MY_PROJECTS        可选，项目清单，一行一个：项目名｜在哪｜用什么｜想找什么样的工具
 
-2026-11-26 起每天轮一条主线（config/tracks.json 的 rotation，周一全球贸易……周六复盘、周日对标），
-raw.today_track 是今天这条，raw.track_pages 是这条线要打开看的页面，raw.track_data 是脚本替这条线抓好的
-（欧盟 TED 招标、SAM.gov 招标、Apify Store 的数据 Actor 排行）；raw.pool 是机会池现状（scripts/pool.py）。
-
-抓完会把前 7 天日报里出现过的仓库、Skills、机会标上 seen_before（哪天、哪条、当时的数字），
-前 7 天的条目清单放在 recent，深挖过的条目放在 deepdived。
-GitHub 日榜每天存一份快照到 data/trending/<日期>.json（随日报提交），用来算仓库前 7 天上榜几天。
-GitHub 候选仓库补许可证三档（能不能拿来做托管版卖）和最近 7 天每天的增星；
-issue 需求榜（raw.issue_demand）搜「要托管版」「愿意付钱」，再查收藏过的仓库里点赞最多的 issue。
+抓完会把前 7 天日报里出现过的仓库、Skills 标上 seen_before（哪天、哪条、当时的数字），前 7 天的条目清单放在 recent。
+GitHub 日榜每天存一份快照到 data/trending/<日期>.json，skills.sh 存到 data/trending/skills/<日期>.json（随日报提交），
+用来算前 7 天上榜几天、哪些是新进总榜的。
 """
 import argparse
 import base64
@@ -490,29 +494,212 @@ def fetch_issue_demand(cfg, date):
     return out
 
 
-def fetch_skills_sh(cfg):
-    """skills.sh 的总榜：接口要 Vercel 的令牌，所以直接解析首页，每行是一个指向 /owner/repo/skill 的链接，
-    链接文字末尾是安装量（3.9M、12K）。页面结构变了认不出来就记进 errors，由模型自己打开网页。"""
+
+SKILLS_PAGES = {"all-time": "https://skills.sh/", "trending": "https://skills.sh/trending", "hot": "https://skills.sh/hot"}
+
+
+def parse_skills_page(page):
+    """skills.sh 的榜单页：每行是一个指向 /owner/repo/skill 的链接，链接文字末尾是安装量（3.9M、12K）。"""
+    rows, seen = [], set()
+    for m in re.finditer(r'<a\b[^>]*href="(?:https?://(?:www\.)?skills\.sh)?/([^/"\s]+)/([^/"\s]+)/([^/"\s?#]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
+        owner, repo, slug, inner = m.groups()
+        if owner in ("docs", "api", "site", "_next", "static", "audits") or f"{owner}/{repo}/{slug}" in seen:
+            continue
+        seen.add(f"{owner}/{repo}/{slug}")
+        text = strip_tags(inner, 300)
+        n = re.search(r"(\d+(?:\.\d+)?)\s*([KkMm])?\s*$", text)
+        installs = int(float(n.group(1)) * {"k": 1e3, "m": 1e6}.get((n.group(2) or "").lower(), 1)) if n else None
+        rows.append({"rank": len(rows) + 1, "id": f"{owner}/{repo}/{slug}", "name": slug, "repo": f"{owner}/{repo}",
+                     "installs": installs, "url": f"https://skills.sh/{owner}/{repo}/{slug}",
+                     "install": f"npx skills add {owner}/{repo} --skill {slug} -a claude-code"})
+    return rows
+
+
+def fetch_skills_sh(cfg, date):
+    """skills.sh 的总榜、近 24 小时趋势、Hot（最近一小时对比昨天同一小时）。接口要 Vercel 的令牌，所以解析网页。
+    每天存一份快照，标出今天新进总榜的（new_on_all_time）和前 7 天在趋势榜上几天（days_trending）。
+    某一页认不出来就记进 errors，由模型自己打开网页。"""
     out = {}
-    try:
-        page = get("https://skills.sh/", {"Accept": "text/html"})
-        rows, seen = [], set()
-        for m in re.finditer(r'<a\b[^>]*href="(?:https?://(?:www\.)?skills\.sh)?/([^/"\s]+)/([^/"\s]+)/([^/"\s?#]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
-            owner, repo, slug, inner = m.groups()
-            if owner in ("docs", "api", "site", "_next", "static") or f"{owner}/{repo}/{slug}" in seen:
+    for name, url in (cfg.get("pages") or SKILLS_PAGES).items():
+        try:
+            rows = parse_skills_page(get(url, {"Accept": "text/html"}))
+            if not rows:
+                raise ValueError("页面里没认出榜单")
+            out[name] = rows[:cfg.get("limit", 40)]
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"skills.sh {name}: {e}（请用 WebFetch 打开 {url} 看榜单）")
+    snap_dir = ROOT / "data/trending/skills"
+    d0 = dt.date.fromisoformat(date)
+    past = []
+    for p in sorted(snap_dir.glob("*.json")):
+        try:
+            d = dt.date.fromisoformat(p.stem)
+        except ValueError:
+            continue
+        if d0 - dt.timedelta(days=7) <= d < d0:
+            try:
+                past.append(json.loads(p.read_text("utf-8")))
+            except ValueError:
                 continue
-            seen.add(f"{owner}/{repo}/{slug}")
-            text = strip_tags(inner, 300)
-            n = re.search(r"(\d+(?:\.\d+)?)\s*([KkMm])?\s*$", text)
-            installs = int(float(n.group(1)) * {"k": 1e3, "m": 1e6}.get((n.group(2) or "").lower(), 1)) if n else None
-            rows.append({"rank": len(rows) + 1, "id": f"{owner}/{repo}/{slug}", "name": slug, "source": f"{owner}/{repo}",
-                         "installs": installs, "url": f"https://skills.sh/{owner}/{repo}/{slug}"})
-        if not rows:
-            raise ValueError("首页里没认出榜单")
-        out["all-time"] = rows[:cfg.get("limit", 40)]
-    except Exception as e:  # noqa: BLE001
-        errors.append(f"skills.sh 榜: {e}（请用 WebFetch 打开 https://skills.sh 看榜单）")
+    if past and out.get("all-time"):
+        before = set(past[-1].get("all-time") or [])
+        if before:
+            for r in out["all-time"]:
+                if r["id"] not in before:
+                    r["new_on_all_time"] = True
+    for r in out.get("trending") or []:
+        r["days_trending"] = 1 + sum(r["id"] in (s.get("trending") or []) for s in past)
+    if out:
+        snap_dir.mkdir(parents=True, exist_ok=True)
+        (snap_dir / f"{date}.json").write_text(json.dumps({k: [r["id"] for r in v] for k, v in out.items()}, ensure_ascii=False), "utf-8")
     return out
+
+
+# 视频描述里的仓库链接：github.com/owner/repo；这些不是仓库
+GH_LINK = re.compile(r"github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9_.-]{1,100})", re.I)
+GH_NOT_REPO = {"sponsors", "orgs", "features", "topics", "trending", "settings", "marketplace", "apps", "login", "about",
+               "collections", "explore", "pricing", "enterprise", "readme", "site", "security", "customer-stories"}
+
+
+def repos_in(text):
+    out = []
+    for m in GH_LINK.finditer(text or ""):
+        owner, name = m.group(1).split("/", 1)
+        name = re.sub(r"(\.git|[.,;:)\]]+)$", "", name)
+        repo = f"{owner}/{name}"
+        if owner.lower() not in GH_NOT_REPO and name and repo.lower() not in (r.lower() for r in out):
+            out.append(repo)
+    return out
+
+
+def fetch_youtube(cfg):
+    """YouTube 榜单博主：频道 RSS（feeds/videos.xml?channel_id=，免费、不要密钥），只留最近 days 天的视频，
+    从描述里抽出 GitHub 仓库链接。title_must 是只收标题匹配的视频（混着发 AI 新闻的频道用）。"""
+    ns = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/"}
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=cfg.get("days", 7))
+    out = []
+    for ch in cfg.get("channels", []):
+        try:
+            root = ET.fromstring(get(f"https://www.youtube.com/feeds/videos.xml?channel_id={ch['id']}").encode("utf-8"))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"YouTube {ch['name']}: {e}")
+            continue
+        for e in root.findall("a:entry", ns):
+            title = e.findtext("a:title", default="", namespaces=ns)
+            pub = parse_date(e.findtext("a:published", default="", namespaces=ns))
+            if pub and pub < since:
+                continue
+            if ch.get("title_must") and not re.search(ch["title_must"], title, re.I):
+                continue
+            desc = e.findtext("m:group/m:description", default="", namespaces=ns)
+            link = e.find("a:link", ns)
+            stats = e.find("m:group/m:community/m:statistics", ns)
+            out.append({"channel": ch["name"], "focus": ch.get("focus"), "title": strip_tags(title, 200),
+                        "url": link.get("href") if link is not None else None,
+                        "published": pub.isoformat() if pub else None,
+                        "views": int(stats.get("views")) if stats is not None and (stats.get("views") or "").isdigit() else None,
+                        "repos": repos_in(desc)[:60], "description": strip_tags(desc, 500)})
+    return out
+
+
+def repo_brief(repo):
+    """只在视频里出现、不在榜上的仓库：补简介、星数、许可证和预筛标记，和日榜的字段对齐。"""
+    m = get_json(f"https://api.github.com/repos/{repo}", gh_headers())
+    now = dt.datetime.now(dt.timezone.utc)
+    pushed, created = parse_date(m.get("pushed_at")), parse_date(m.get("created_at"))
+    idle = (now - pushed).days if pushed else None
+    age = (now - created).days if created else None
+    lic = (m.get("license") or {}).get("spdx_id")
+    r = {"repo": m.get("full_name") or repo, "url": m.get("html_url") or f"https://github.com/{repo}",
+         "description": (m.get("description") or "")[:300], "language": m.get("language"),
+         "stars_total": m.get("stargazers_count"), "license": lic, "license_tier": license_tier(lic),
+         "created_at": m.get("created_at"), "pushed_at": m.get("pushed_at"), "age_days": age,
+         "homepage": m.get("homepage") or None, "topics": (m.get("topics") or [])[:8]}
+    flags = []
+    if m.get("archived"):
+        flags.append("已归档")
+    if not lic:
+        flags.append("没有许可证")
+    if idle is not None and idle > 60:
+        flags.append(f"{idle} 天没提交")
+    if age is not None and age < 30:
+        flags.append(f"建仓 {age} 天")
+    if flags:
+        r["screen"] = flags
+    r["skip"] = bool(m.get("archived") or (idle is not None and idle > 180))
+    return r
+
+
+def attach_youtube(videos, groups, limit):
+    """榜上的仓库标出哪些博主提过（youtube：频道和视频链接）；只在视频里出现的，前 limit 个补仓库信息放进 youtube_repos。"""
+    by_repo = {}
+    for v in videos:
+        for repo in v["repos"]:
+            by_repo.setdefault(repo.lower(), {"repo": repo, "videos": []})["videos"].append(
+                {"channel": v["channel"], "title": v["title"], "url": v["url"]})
+    on_list = set()
+    for g in groups:
+        for r in g:
+            hit = by_repo.get(str(r.get("repo") or "").lower())
+            if hit:
+                r["youtube"] = [{"channel": x["channel"], "url": x["url"]} for x in hit["videos"]]
+                on_list.add(r["repo"].lower())
+    rest = sorted((x for k, x in by_repo.items() if k not in on_list), key=lambda x: -len(x["videos"]))
+    out = []
+    for x in rest[:limit]:
+        try:
+            r = repo_brief(x["repo"])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"YouTube 提到的仓库 {x['repo']}: {e}")
+            continue
+        r["youtube"] = [{"channel": v["channel"], "url": v["url"]} for v in x["videos"]]
+        out.append(r)
+    return out
+
+
+def hn_lookup(groups, limit):
+    """候选仓库在 Hacker News 上的讨论：按仓库链接搜（Algolia 接口免费），取点数最高的一帖。只查前 limit 个。"""
+    done, n, fails = {}, 0, 0
+    for g in groups:
+        for r in g:
+            key = str(r.get("repo") or "").lower()
+            if not key or r.get("skip"):
+                continue
+            if key not in done:
+                if n >= limit or fails >= 5:  # 连续 5 次取不到就当接口用不了，不再试
+                    continue
+                n += 1
+                try:
+                    data = get_json("https://hn.algolia.com/api/v1/search?hitsPerPage=5&restrictSearchableAttributes=url&query="
+                                    + urllib.parse.quote(f"github.com/{r['repo']}"))
+                    hits = [h for h in data.get("hits", []) if (h.get("points") or 0) >= 5]
+                    best = max(hits, key=lambda h: h.get("points") or 0) if hits else None
+                    done[key] = {"title": best.get("title"), "points": best.get("points"), "comments": best.get("num_comments"),
+                                 "url": f"https://news.ycombinator.com/item?id={best['objectID']}",
+                                 "date": (best.get("created_at") or "")[:10]} if best else None
+                    fails = 0
+                except Exception as e:  # noqa: BLE001
+                    done[key], fails = None, fails + 1
+                    if fails == 5:
+                        errors.append(f"HN 讨论：连续 5 个仓库没取到，今天不查了（{e}）")
+            if done.get(key):
+                r["hn"] = done[key]
+
+
+def favorites_pending():
+    """收藏了、还停在「待试」的 GitHub 和 Skills，最早收藏的在前。"""
+    out = []
+    for p in sorted((ROOT / "data/favorites").glob("*.json")):
+        try:
+            f = json.loads(p.read_text("utf-8"))
+        except (OSError, ValueError):
+            continue
+        it = f.get("item") or {}
+        if f.get("type") in ("tools", "skills") and f.get("status") == "待试":
+            out.append({"id": f.get("id"), "type": f["type"], "name": it.get("name") or it.get("repo"), "repo": it.get("repo"),
+                        "url": it.get("url"), "saved_at": (f.get("saved_at") or "")[:10], "deepdive": f.get("deepdive")})
+    return sorted(out, key=lambda x: x["saved_at"])
+
 
 
 def fetch_trustmrr(cfg, key):
@@ -550,7 +737,7 @@ def recent_items(date, days=7):
         if not (d0 - dt.timedelta(days=days) <= d < d0):
             continue
         doc = json.loads(p.read_text("utf-8"))
-        for key in ("tools", "skills", "opportunities"):  # 资讯、玩法风向、跟进 2026-11-01 停了
+        for key in ("tools", "skills", "opportunities"):  # 资讯、玩法风向、跟进 2026-11-01 停了；机会 11-29 停，老日报里的还认
             for it in doc.get(key) or []:
                 base = {"date": p.stem, "id": it.get("id"), "section": key,
                         "title": it.get("title") or it.get("repo") or it.get("name") or it.get("topic") or ""}
@@ -723,12 +910,13 @@ def main():
     raw = {"date": args.date, "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()}
 
     raw["feeds"] = []
-    for f in cfg["feeds"]:
+    for f in cfg.get("feeds", []):
         try:
             raw["feeds"] += fetch_feed(f, since)
         except Exception as e:  # noqa: BLE001
             errors.append(f"RSS {f['name']}: {e}")
 
+    # GitHub 日榜、周榜
     raw["github_trending"] = []
     seen, zh = set(), set()
     for url in cfg["github"]["trending_pages"]:
@@ -764,77 +952,54 @@ def main():
         snap.write_text(json.dumps([{k: r.get(k) for k in ("repo", "stars_total", "stars_today", "stars_week", "on_page")}
                                     for r in raw["github_trending"]], ensure_ascii=False, indent=0), "utf-8")
 
-    d0 = (dt.date.fromisoformat(args.date) - dt.timedelta(days=cfg["github"]["new_repo_days"])).isoformat()
-    try:
-        raw["github_new"] = gh_search(f"created:>{d0} stars:>50 archived:false", per_page=cfg["github"].get("new_repo_limit", 100))
-    except Exception as e:  # noqa: BLE001
-        raw["github_new"] = []
-        errors.append(f"GitHub 新项目搜索: {e}")
+    # Skills：GitHub 话题里最近有提交的仓库、skills.sh 三个榜
+    d0 = (dt.date.fromisoformat(args.date) - dt.timedelta(days=cfg["github"].get("skill_days", 7))).isoformat()
     raw["skill_repos"] = []
+    got = set()
     for topic in cfg["github"]["skill_topics"]:
         try:
-            raw["skill_repos"] += gh_search(f"topic:{topic} pushed:>{d0}", per_page=15)
+            for r in gh_search(f"topic:{topic} pushed:>{d0} stars:>{cfg['github'].get('skill_min_stars', 20)}", per_page=15):
+                if r["repo"].lower() not in got:
+                    got.add(r["repo"].lower())
+                    r["topic"] = topic
+                    raw["skill_repos"].append(r)
         except Exception as e:  # noqa: BLE001
             errors.append(f"GitHub Skills 搜索 {topic}: {e}")
+    raw["skills_sh"] = fetch_skills_sh(cfg.get("skills_sh") or {}, args.date)
+
+    # YouTube 博主
+    raw["youtube"] = fetch_youtube(cfg["youtube"]) if cfg.get("youtube") else []
+    raw["youtube_repos"] = attach_youtube(raw["youtube"], [raw["github_trending"], raw["skill_repos"]],
+                                          (cfg.get("youtube") or {}).get("max_extra_repos", 40))
+    screen_more([raw["github_trending"], raw["youtube_repos"]], cfg["github"].get("star_history") or {})
+
+    # 别人怎么说：HN 首页和 Show HN 标 also_on，候选仓库再按链接搜 HN 讨论
     try:
-        raw["skill_repos"] += gh_search(f"SKILL.md in:readme pushed:>{d0} stars:>20", per_page=20)
+        hn_front, hn_show = fetch_hn(cfg["hackernews"])
     except Exception as e:  # noqa: BLE001
-        errors.append(f"GitHub SKILL.md 搜索: {e}")
-
-    raw["github_topics"] = fetch_topics(cfg["github"]["topic_searches"], d0) if cfg["github"].get("topic_searches") else []
-    screen_more([raw["github_trending"], raw["github_topics"], raw["github_new"]], cfg["github"].get("star_history") or {})
-    raw["issue_demand"] = fetch_issue_demand(cfg["github"]["issue_demand"], args.date) if cfg["github"].get("issue_demand") else None
-    raw["skills_sh"] = fetch_skills_sh(cfg["skills_sh"]) if cfg.get("skills_sh") else {}
-    tm = "".join(os.environ.get("TRUSTMRR_API_KEY", "").split())
-    if tm and cfg.get("trustmrr"):
-        raw["trustmrr"] = fetch_trustmrr(cfg["trustmrr"], tm)
-    else:
-        raw["trustmrr"] = None
-        errors.append("没有配置 TRUSTMRR_API_KEY，收入证据请打开 config/sources.json 里 evidence_pages 的页面找")
-    raw["evidence_pages"] = (cfg.get("evidence_pages") or {}).get("pages", [])
-
-    # 今天轮到的主线，和替这条线抓好的数据
-    raw["today_track"] = tr = today_track(args.date)
-    ts = (cfg.get("track_sources") or {}).get(tr["name"] or "") or {}
-    raw["track_pages"] = ts.get("pages", [])
-    raw["track_data"] = {}
-    if ts.get("ted") and cfg.get("ted"):
-        raw["track_data"]["ted"] = fetch_ted(cfg["ted"], args.date)
-    sam = "".join(os.environ.get("SAM_GOV_API_KEY", "").split())
-    if ts.get("sam") and cfg.get("sam_gov"):
-        if sam:
-            raw["track_data"]["sam_gov"] = fetch_sam(cfg["sam_gov"], sam, args.date)
-        else:
-            errors.append("没有配置 SAM_GOV_API_KEY，今天不抓美国政府招标（要看就用 WebFetch 打开 track_pages 里的 SAM.gov）")
-    if ts.get("apify") and cfg.get("apify"):
-        raw["track_data"]["apify"] = fetch_apify(cfg["apify"], ts["apify"])
-    raw["pool"] = pool_summary()
-
-    try:
-        hn_front, raw["hn_show"] = fetch_hn(cfg["hackernews"])  # 首页只用来标 also_on，不放进素材
-    except Exception as e:  # noqa: BLE001
-        hn_front, raw["hn_show"] = [], []
+        hn_front, hn_show = [], []
         errors.append(f"Hacker News: {e}")
-
+    raw["hn_show"] = hn_show
     key = "".join(os.environ.get("TWITTERAPI_IO_KEY", "").split())  # 复制时折行、多出的空格都去掉
-    if key:
-        raw["x"] = fetch_x(cfg["x"], key)
-    else:
-        raw["x"] = None
-        errors.append("没有配置 TWITTERAPI_IO_KEY，跳过 X")
+    raw["x"] = fetch_x(cfg["x"], key) if key and cfg.get("x") else None
+    for k in ("github_trending", "skill_repos", "youtube_repos"):
+        mark_also_on(raw[k], raw, hn_front)
+    hn_lookup([raw["github_trending"], raw["youtube_repos"], raw["skill_repos"]], (cfg.get("hackernews") or {}).get("lookup_limit", 80))
+    raw.pop("hn_show")  # 只用来标 also_on，日报不写新闻
 
-    for key in ("github_trending", "github_topics", "github_new"):
-        mark_also_on(raw[key], raw, hn_front)
+    raw["open_pages"] = cfg.get("open_pages", [])
+    raw["projects"] = os.environ.get("MY_PROJECTS", "").strip()[:4000] or None
+    if not raw["projects"]:
+        errors.append("没有配置项目清单（Actions 变量 MY_PROJECTS），按 prompts/daily.md 里的默认清单对项目")
+    raw["favorites_pending"] = favorites_pending()
+
     seen, raw["recent"] = recent_items(args.date)
     mark_seen(raw, seen)
-    raw["deepdived"] = deepdived()
     raw["errors"] = errors
     raw["counts"] = {k: len(v) for k, v in raw.items() if isinstance(v, list)}
-    for k, v in (raw.get("track_data") or {}).items():
-        raw["counts"][k] = len(v)
-    if raw["issue_demand"]:
-        raw["counts"]["issue_demand"] = (sum(map(len, raw["issue_demand"]["searches"].values()))
-                                         + sum(len(f["issues"]) for f in raw["issue_demand"]["favorites"]))
+    for k, v in (raw.get("skills_sh") or {}).items():
+        raw["counts"][f"skills_sh.{k}"] = len(v)
+    raw["counts"]["youtube_repo_links"] = sum(len(v["repos"]) for v in raw["youtube"])
     out = ROOT / "data/raw" / f"{args.date}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(raw, ensure_ascii=False, indent=1), "utf-8")

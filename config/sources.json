@@ -1,133 +1,32 @@
 {
-  "_说明": "日报的抓取来源。2026-11-01 起日报只做三样：GitHub 热门仓库、Skills、一人公司出海机会（几个候选，再每天深挖一个）；AI 资讯（厂商官网、媒体、政策页、Hugging Face、X 新闻号和 AI 热议）和 TikHub 平台搜索都停了（仓库主人定）。改这里就能增删信源，不用改代码。抓不到的来源会记进 errors，不会让整个任务失败。kind 的含义：机会＝一人公司项目线索，社区＝只用来发现线索。RSS 只留最近 48 小时的条目；keep_latest 是低频源（如月刊）不管多久以前都保留的最新几条。Reddit 2026-11-13 停 RSS，r/SideProject、r/microsaas 两个源 10-30 去掉了。 2026-11-26 起：Show HN、Product Hunt、V2EX、X 只当线索，不能单独当需求或付费证据；TrustMRR 每天最多出 1 个候选，也不能单独过门槛。每天按星期轮一条主线，track_sources 是每条线要看的页面和脚本替它抓的数据。",
+  "_说明": "日报的抓取来源。2026-11-29 起（format 4）只抓 GitHub 榜单和 Skills 榜单，外加讲榜单的 YouTube 博主；机会池、今日机会和它们的来源都停了（仓库主人定），停用的配置挪到最下面的 stopped 里，脚本不再读。改这里就能增删信源，不用改代码。抓不到的来源会记进 errors，不会让整个任务失败。不用 TikHub，不抓 AI 新闻。",
   "feeds": [
-    {"name": "Product Hunt", "url": "https://www.producthunt.com/feed", "kind": "机会"},
-    {"name": "V2EX 分享创造", "url": "https://www.v2ex.com/feed/create.xml", "kind": "机会"},
-    {"name": "HelloGitHub 月刊", "url": "https://hellogithub.com/rss", "kind": "社区", "keep_latest": 1}
-  ],
-  "evidence_pages": {
-    "_说明": "找机会候选的收入证据和竞品的地方，写日报时用 WebFetch 打开。每个候选至少要一条打开过的收入证据。配了 TRUSTMRR_API_KEY 时脚本会直接抓 TrustMRR 的榜单放进 raw.trustmrr。",
-    "pages": [
-      {"name": "TrustMRR 一人团队增长榜", "url": "https://trustmrr.com/?teamSize=1&sort=growth-desc"},
-      {"name": "TrustMRR 在售项目", "url": "https://trustmrr.com/?onSale=true"},
-      {"name": "acquire.com 在售项目", "url": "https://acquire.com/startups/"},
-      {"name": "Product Hunt 今日", "url": "https://www.producthunt.com/"}
-    ]
-  },
-  "trustmrr": {
-    "_说明": "TrustMRR 公开 API（https://trustmrr.com/docs/api），要在网站上免费申请一个密钥，填到仓库 secrets 的 TRUSTMRR_API_KEY。没配就跳过，由写日报的模型自己打开页面。 2026-11-26 起每天最多 1 个候选来自 TrustMRR，而且它只算付费基准，不能单独过门槛。",
-    "queries": [
-      {"name": "一人团队增长最快", "params": {"teamSize": "1", "sort": "growth-desc", "limit": "10"}},
-      {"name": "最近挂牌出售", "params": {"onSale": "true", "sort": "listed-desc", "limit": "10"}}
-    ]
-  },
-  "track_sources": {
-    "_说明": "每条主线那天要打开看的页面（pages，写日报的模型用 WebFetch 打开，打不开就用 WebSearch 找同一类页面），和脚本替它抓的数据：ted（欧盟招标，匿名）、sam（美国政府采购，要 SAM_GOV_API_KEY）、apify（Apify Store 里按这些词搜最受欢迎的数据 Actor）。改这里不用改代码。",
-    "全球贸易": {
-      "pages": [
-      {"name": "欧盟 TED 招标搜索", "url": "https://ted.europa.eu/en/"},
-      {"name": "美国 SAM.gov 采购机会", "url": "https://sam.gov/search/?index=opp"},
-      {"name": "联合国采购 UNGM 公告", "url": "https://www.ungm.org/Public/Notice"},
-      {"name": "美国联邦公报的关税变化", "url": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=tariff"},
-      {"name": "Apify Store 外贸类", "url": "https://apify.com/store/categories/ecommerce"}
-      ],
-      "ted": true, "sam": true, "apify": ["alibaba", "made-in-china", "trade show exhibitors", "customs import data"]
-    },
-    "SEO与GEO": {
-      "pages": [
-      {"name": "Chrome 应用商店 SEO 扩展", "url": "https://chromewebstore.google.com/search/seo"},
-      {"name": "WordPress SEO 插件", "url": "https://wordpress.org/plugins/tags/seo/"},
-      {"name": "Indie Hackers 产品收入榜", "url": "https://www.indiehackers.com/products?sorting=highest-revenue"},
-      {"name": "TrustMRR SEO 类", "url": "https://trustmrr.com/?category=seo"}
-      ],
-      "apify": ["seo", "serp", "ai search visibility"]
-    },
-    "供需撮合": {
-      "pages": [
-      {"name": "Apify Store 获客类", "url": "https://apify.com/store/categories/lead-generation"},
-      {"name": "Fiverr 获客服务", "url": "https://www.fiverr.com/search/gigs?query=b2b%20lead%20generation"},
-      {"name": "Upwork 获客类需求", "url": "https://www.upwork.com/freelance-jobs/lead-generation/"}
-      ],
-      "apify": ["lead generation", "b2b directory", "google maps", "email finder"]
-    },
-    "海外宣传": {
-      "pages": [
-      {"name": "Qwoted 价格（记者找信源）", "url": "https://www.qwoted.com/pricing/"},
-      {"name": "Featured（专家问答换外链）", "url": "https://featured.com/"},
-      {"name": "Otterly AI 搜索可见度价格", "url": "https://otterly.ai/pricing"},
-      {"name": "G2 新闻稿分发类评价", "url": "https://www.g2.com/categories/press-release-distribution"}
-      ],
-      "apify": ["press release", "journalist", "media contacts"]
-    },
-    "图文自媒体": {
-      "pages": [
-      {"name": "Substack 付费榜", "url": "https://substack.com/leaderboard"},
-      {"name": "beehiiv 案例", "url": "https://www.beehiiv.com/case-studies"},
-      {"name": "G2 LinkedIn 工具评价", "url": "https://www.g2.com/search?query=linkedin%20post"}
-      ],
-      "apify": ["linkedin posts", "newsletter", "substack"]
-    },
-    "复盘": {
-      "pages": []
-    },
-    "对标": {
-      "pages": [
-      {"name": "TrustMRR 一人团队增长榜", "url": "https://trustmrr.com/?teamSize=1&sort=growth-desc"},
-      {"name": "Microns 在售小项目", "url": "https://www.microns.io/"},
-      {"name": "Flippa 在售 SaaS", "url": "https://flippa.com/search?filter%5Bproperty_type%5D=saas"}
-      ]
+    {
+      "name": "HelloGitHub 月刊",
+      "url": "https://hellogithub.com/rss",
+      "kind": "榜单",
+      "keep_latest": 1
     }
-  },
-  "ted": {
-    "_说明": "欧盟 TED 公开招标 v3 搜索接口，匿名可用（https://docs.ted.europa.eu/api/latest/search.html）。query 是 TED 专家检索语法，{since} 换成 window_days 天前（YYYYMMDD），{kw} 换成关键词；keywords 先放几个中国出口常见品类，定下种子「某品类海外招标中文周报」做哪个品类后换成那个品类的词。",
-    "url": "https://api.ted.europa.eu/v3/notices/search",
-    "query": "FT~(\"{kw}\") AND PD>={since}",
-    "fields": ["publication-number", "notice-title", "buyer-country", "publication-date", "deadline-receipt-tender-date-lot"],
-    "keywords": ["LED lighting", "solar panels", "medical consumables", "packaging", "furniture"],
-    "window_days": 7,
-    "per_keyword": 5
-  },
-  "sam_gov": {
-    "_说明": "美国联邦采购 SAM.gov 公开接口（https://open.gsa.gov/api/get-opportunities-public-api/），要在 SAM.gov 免费注册后拿 API Key，存为仓库 Secrets 的 SAM_GOV_API_KEY；没有就跳过。",
-    "url": "https://api.sam.gov/opportunities/v2/search",
-    "keywords": ["LED", "solar", "medical supplies", "packaging", "furniture"],
-    "window_days": 7,
-    "per_keyword": 5
-  },
-  "apify": {
-    "_说明": "Apify Store 公开接口，不要密钥。看别人在 Apify 上卖什么数据 Actor、多少人用、怎么收费，是「外贸数据 API 挂 Apify Store」这类机会的需求和付费证据。",
-    "url": "https://api.apify.com/v2/store",
-    "per_query": 8
-  },
+  ],
   "github": {
-    "_说明": "trending_pages 里的中文区日榜（spoken_language_code=zh）放最后，上面也有的仓库标 zh_list，用来对照海外在火、中文圈还没写的。new_repo_limit 是新项目雷达一次取多少个（最近 new_repo_days 天新建、50 星以上、没归档，按星数排）。",
+    "_说明": "trending_pages 里的中文区日榜（spoken_language_code=zh）放最后，上面也有的仓库标 zh_list。skill_topics 是 Skills 话题，取最近 skill_days 天有提交、skill_min_stars 星以上的仓库。",
     "trending_pages": [
       "https://github.com/trending?since=daily",
       "https://github.com/trending/python?since=daily",
       "https://github.com/trending/typescript?since=daily",
       "https://github.com/trending?since=daily&spoken_language_code=zh"
     ],
-    "weekly_pages": ["https://github.com/trending?since=weekly"],
-    "new_repo_days": 7,
-    "new_repo_limit": 100,
-    "skill_topics": ["claude-skills", "agent-skills", "codex-skills", "claude-code-skills"],
-    "topic_searches": {
-      "_说明": "他五个方向里的话题：最近 7 天有提交、星数 200 以上的仓库，补总榜看不到的外贸、SEO、获客、邮件和 AI 可见度工具。2026-10-30 去掉要囤货的 dropshipping、amazon-seller，加了他收藏过的 whatsapp-api、ai-visibility。",
-      "topics": ["shopify", "seo-tools", "programmatic-seo", "cold-email", "newsletter", "lead-generation", "whatsapp-api", "ai-visibility"],
-      "min_stars": 200,
-      "per_topic": 8
-    },
-    "issue_demand": {
-      "_说明": "issue 需求榜：用户在 issue 里写的需求原话比星数更接近生意。queries 每天跑，{since} 换成 window_days 天前的日期，按点赞从高到低取 per_query 条；短语要配 in:title（只搜正文会混进大量无关结果），「愿意付钱」排除了 Claude Code、Codex 的额度抱怨。另外查收藏过的仓库（工具和 Skills，最近收藏的前 max_favorites 个）里还开着、点赞最多的 per_favorite 条。搜索接口每分钟最多 30 次，脚本每次搜索之间隔 2 秒。",
-      "window_days": 30,
-      "per_query": 10,
-      "queries": [
-        {"name": "要托管版", "q": "\"hosted version\" in:title is:issue created:>{since}"},
-        {"name": "愿意付钱", "q": "\"willing to pay\" in:title,body is:issue created:>{since} -repo:anthropics/claude-code -repo:openai/codex"}
-      ],
-      "per_favorite": 5,
-      "max_favorites": 20
-    },
+    "weekly_pages": [
+      "https://github.com/trending?since=weekly"
+    ],
+    "skill_topics": [
+      "claude-skills",
+      "agent-skills",
+      "codex-skills",
+      "claude-code-skills"
+    ],
+    "skill_days": 7,
+    "skill_min_stars": 20,
     "star_history": {
       "_说明": "用 GitHub 2026-09-04 新出的星数历史接口（/repos/{owner}/{repo}/stargazers/history，按天给增星）给候选仓库补最近 7 天每天的增星：日榜（skip 的不补）、行业话题、新项目，最多 max_repos 个。单日增星不少于 spike_min、又占 7 天总数 spike_share 以上的，在 screen 里标「单日暴涨」，要查是 HN、X 带起来的还是刷星。",
       "max_repos": 200,
@@ -136,35 +35,418 @@
     }
   },
   "skills_sh": {
-    "_说明": "每天解析 skills.sh 首页的总榜（接口要 Vercel 令牌，用不了），Skills 栏目的安装量从这里来；趋势榜由模型用 WebFetch 看。",
+    "_说明": "skills.sh（Vercel）的三个榜：总榜按安装量，trending 是近 24 小时，hot 是最近一小时对比昨天同一小时。接口要 Vercel 令牌，所以解析网页；每次安装都有自动安全审核，写 Skill 的介绍卡时打开它的页面看审核结果。",
+    "pages": {
+      "all-time": "https://skills.sh/",
+      "trending": "https://skills.sh/trending",
+      "hot": "https://skills.sh/hot"
+    },
     "limit": 40
   },
+  "youtube": {
+    "_说明": "讲 GitHub 和 Skills 榜单的博主，用频道 RSS（免费、不要密钥），取最近 days 天的视频和描述里的仓库链接。2026-11-27 在他 Mac 浏览器里核实过订阅数和更新频率。title_must 只收标题匹配的视频（洛克船长一半是 AI 新闻）。不用的：Forkcast（停更）、GitHub Trending Digest（只复述日榜）、GithubTrends（太小）。max_extra_repos 是只在视频里出现、不在榜上的仓库最多补几个。",
+    "days": 7,
+    "max_extra_repos": 40,
+    "channels": [
+      {
+        "name": "Github Awesome",
+        "id": "UC9Rrud-8CaHokDtK9FszvRg",
+        "focus": "GitHub 榜，每周两期，每期约 35 个仓库链接"
+      },
+      {
+        "name": "IT咖啡馆",
+        "id": "UCXLV-KfDQAFUJ_as9H1Lfbw",
+        "focus": "中文「Github 一周热点」，每期 5 个项目",
+        "title_must": "(?i)github"
+      },
+      {
+        "name": "AI LABS",
+        "id": "UCelfWQr9sXVMTvBzviPGlFw",
+        "focus": "Claude Code Skills 和新仓库的实测"
+      }
+    ],
+    "backup_channels": [
+      {
+        "name": "洛克船长",
+        "handle": "@likeGPT",
+        "focus": "中文 GitHub 本周 TOP 10",
+        "note": "频道 ID 还没查，要用时在频道页源码里找 channelId，加进 channels 并配 title_must"
+      }
+    ]
+  },
+  "open_pages": [
+    {
+      "name": "Trendshift 日榜",
+      "url": "https://trendshift.io/",
+      "why": "GitHub 动量榜，带每个仓库的上榜历史；页面要脚本渲染，脚本抓不到"
+    },
+    {
+      "name": "anthropics/skills 最近提交",
+      "url": "https://github.com/anthropics/skills/commits/main",
+      "why": "官方 Skills 的新增和更新"
+    },
+    {
+      "name": "ClaudeMarketplaces",
+      "url": "https://claudemarketplaces.com/",
+      "why": "新收录的 Claude Code 插件市场，辅助"
+    }
+  ],
   "hackernews": {
-    "_说明": "Show HN 是机会候选的来源（36 小时内、show_hn_min_points 分以上）。首页的 front_page_limit 条只用来标 GitHub 仓库是不是被 HN 带起来的（also_on），不放进素材，日报不写新闻。",
+    "_说明": "首页 front_page_limit 条和 36 小时内 show_hn_min_points 分以上的 Show HN，只用来标仓库是不是被 HN 带起来的（also_on），日报不写新闻。lookup_limit 是按仓库链接搜 HN 讨论最多查几个仓库（写「别人怎么说」）。",
     "front_page_limit": 30,
-    "show_hn_min_points": 40
+    "show_hn_min_points": 40,
+    "lookup_limit": 80
   },
   "x": {
-    "_说明": "用 twitterapi.io 抓，没配置 TWITTERAPI_IO_KEY 时自动跳过。2026-11-01 起只抓「实践者」组（晒做法、晒收入的人）和机会、Skills 相关的搜索，给机会候选和 Skills 用；AI 新闻号、AI 热议和 AI 玩法搜索停了。实践者组还缺中文外贸和跨境电商的人，想到了就加。max_tweets 是每天的上限，按每千条约 0.15 美元算。min_interval_s 是两次请求的最小间隔（免费额度约 5 秒一次，充值后可以调小）。",
-    "max_tweets": 600,
+    "_说明": "用 twitterapi.io 抓，没配置 TWITTERAPI_IO_KEY 时自动跳过。2026-11-29 起只搜 Skills 的讨论，当「别人怎么说」的补充；实践者账号组停了。",
+    "max_tweets": 100,
     "min_interval_s": 5.2,
     "account_window": "within_time:24h",
-    "accounts": {
-      "实践者": [
-        "rauchg", "karpathy", "simonw", "swyx", "mckaywrigley", "minchoi", "rileybrown_ai", "LinusEkenstam", "heyBarsee",
-        "levelsio", "marc_louvion", "dannypostmaa", "tdinh_me", "arvidkahl", "thepatwalls", "gregisenberg",
-        "IndieHackers", "ProductHunt", "dvassallo", "tibo_maker", "jackfriks",
-        "dotey", "op7418", "vista8", "lijigang", "Gorden_Sun", "oran_ge"
-      ]
-    },
+    "accounts": {},
     "accounts_per_query": 10,
     "hot_queries": [
-      {"name": "Skills", "query": "(\"agent skills\" OR \"SKILL.md\" OR \"Claude skills\" OR \"Codex skills\" OR \"skills.sh\") min_faves:100 -filter:replies within_time:48h", "type": "Top"},
-      {"name": "一人公司（英文）", "query": "(solopreneur OR \"one person business\" OR \"indie hacker\" OR \"solo founder\" OR \"side project\") (MRR OR revenue OR \"per month\") min_faves:200 lang:en -filter:replies within_time:48h", "type": "Top"},
-      {"name": "一人公司（中文）", "query": "(一人公司 OR 独立开发 OR 副业 OR 出海 OR 被动收入 OR 月入) min_faves:100 lang:zh -filter:replies within_time:48h", "type": "Top"},
-      {"name": "AI 小工具与插件", "query": "(\"micro SaaS\" OR \"Chrome extension\" OR \"AI wrapper\" OR \"directory site\" OR 工具站 OR 小工具 OR 浏览器插件) (MRR OR revenue OR users OR 收入 OR 用户) min_faves:200 -filter:replies within_time:48h", "type": "Top"},
-      {"name": "外贸与跨境 AI", "query": "(外贸 OR 跨境 OR 独立站 OR Shopify OR \"cold email\" OR \"lead gen\" OR Amazon FBA) (AI OR Claude OR ChatGPT OR 自动化 OR automation) min_faves:100 -filter:replies within_time:48h", "type": "Top"},
-      {"name": "出海自动化生意（英文）", "query": "(\"programmatic SEO\" OR \"directory site\" OR newsletter OR \"cold email\" OR \"lead gen\" OR B2B OR \"data API\" OR scraper OR \"press release\") (MRR OR revenue OR \"per month\" OR \"a month\") min_faves:100 lang:en -filter:replies within_time:48h", "type": "Top"}
+      {
+        "name": "Skills",
+        "query": "(\"agent skills\" OR \"SKILL.md\" OR \"Claude skills\" OR \"Codex skills\" OR \"skills.sh\") min_faves:100 -filter:replies within_time:48h",
+        "type": "Top"
+      }
+    ]
+  },
+  "stopped": {
+    "_说明": "2026-11-29 停用的来源（机会池方向），脚本不再读，留着备查。",
+    "feeds": [
+      {
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "kind": "机会"
+      },
+      {
+        "name": "V2EX 分享创造",
+        "url": "https://www.v2ex.com/feed/create.xml",
+        "kind": "机会"
+      }
+    ],
+    "evidence_pages": {
+      "_说明": "找机会候选的收入证据和竞品的地方，写日报时用 WebFetch 打开。每个候选至少要一条打开过的收入证据。配了 TRUSTMRR_API_KEY 时脚本会直接抓 TrustMRR 的榜单放进 raw.trustmrr。",
+      "pages": [
+        {
+          "name": "TrustMRR 一人团队增长榜",
+          "url": "https://trustmrr.com/?teamSize=1&sort=growth-desc"
+        },
+        {
+          "name": "TrustMRR 在售项目",
+          "url": "https://trustmrr.com/?onSale=true"
+        },
+        {
+          "name": "acquire.com 在售项目",
+          "url": "https://acquire.com/startups/"
+        },
+        {
+          "name": "Product Hunt 今日",
+          "url": "https://www.producthunt.com/"
+        }
+      ]
+    },
+    "trustmrr": {
+      "_说明": "TrustMRR 公开 API（https://trustmrr.com/docs/api），要在网站上免费申请一个密钥，填到仓库 secrets 的 TRUSTMRR_API_KEY。没配就跳过，由写日报的模型自己打开页面。 2026-11-26 起每天最多 1 个候选来自 TrustMRR，而且它只算付费基准，不能单独过门槛。",
+      "queries": [
+        {
+          "name": "一人团队增长最快",
+          "params": {
+            "teamSize": "1",
+            "sort": "growth-desc",
+            "limit": "10"
+          }
+        },
+        {
+          "name": "最近挂牌出售",
+          "params": {
+            "onSale": "true",
+            "sort": "listed-desc",
+            "limit": "10"
+          }
+        }
+      ]
+    },
+    "track_sources": {
+      "_说明": "每条主线那天要打开看的页面（pages，写日报的模型用 WebFetch 打开，打不开就用 WebSearch 找同一类页面），和脚本替它抓的数据：ted（欧盟招标，匿名）、sam（美国政府采购，要 SAM_GOV_API_KEY）、apify（Apify Store 里按这些词搜最受欢迎的数据 Actor）。改这里不用改代码。",
+      "全球贸易": {
+        "pages": [
+          {
+            "name": "欧盟 TED 招标搜索",
+            "url": "https://ted.europa.eu/en/"
+          },
+          {
+            "name": "美国 SAM.gov 采购机会",
+            "url": "https://sam.gov/search/?index=opp"
+          },
+          {
+            "name": "联合国采购 UNGM 公告",
+            "url": "https://www.ungm.org/Public/Notice"
+          },
+          {
+            "name": "美国联邦公报的关税变化",
+            "url": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=tariff"
+          },
+          {
+            "name": "Apify Store 外贸类",
+            "url": "https://apify.com/store/categories/ecommerce"
+          }
+        ],
+        "ted": true,
+        "sam": true,
+        "apify": [
+          "alibaba",
+          "made-in-china",
+          "trade show exhibitors",
+          "customs import data"
+        ]
+      },
+      "SEO与GEO": {
+        "pages": [
+          {
+            "name": "Chrome 应用商店 SEO 扩展",
+            "url": "https://chromewebstore.google.com/search/seo"
+          },
+          {
+            "name": "WordPress SEO 插件",
+            "url": "https://wordpress.org/plugins/tags/seo/"
+          },
+          {
+            "name": "Indie Hackers 产品收入榜",
+            "url": "https://www.indiehackers.com/products?sorting=highest-revenue"
+          },
+          {
+            "name": "TrustMRR SEO 类",
+            "url": "https://trustmrr.com/?category=seo"
+          }
+        ],
+        "apify": [
+          "seo",
+          "serp",
+          "ai search visibility"
+        ]
+      },
+      "供需撮合": {
+        "pages": [
+          {
+            "name": "Apify Store 获客类",
+            "url": "https://apify.com/store/categories/lead-generation"
+          },
+          {
+            "name": "Fiverr 获客服务",
+            "url": "https://www.fiverr.com/search/gigs?query=b2b%20lead%20generation"
+          },
+          {
+            "name": "Upwork 获客类需求",
+            "url": "https://www.upwork.com/freelance-jobs/lead-generation/"
+          }
+        ],
+        "apify": [
+          "lead generation",
+          "b2b directory",
+          "google maps",
+          "email finder"
+        ]
+      },
+      "海外宣传": {
+        "pages": [
+          {
+            "name": "Qwoted 价格（记者找信源）",
+            "url": "https://www.qwoted.com/pricing/"
+          },
+          {
+            "name": "Featured（专家问答换外链）",
+            "url": "https://featured.com/"
+          },
+          {
+            "name": "Otterly AI 搜索可见度价格",
+            "url": "https://otterly.ai/pricing"
+          },
+          {
+            "name": "G2 新闻稿分发类评价",
+            "url": "https://www.g2.com/categories/press-release-distribution"
+          }
+        ],
+        "apify": [
+          "press release",
+          "journalist",
+          "media contacts"
+        ]
+      },
+      "图文自媒体": {
+        "pages": [
+          {
+            "name": "Substack 付费榜",
+            "url": "https://substack.com/leaderboard"
+          },
+          {
+            "name": "beehiiv 案例",
+            "url": "https://www.beehiiv.com/case-studies"
+          },
+          {
+            "name": "G2 LinkedIn 工具评价",
+            "url": "https://www.g2.com/search?query=linkedin%20post"
+          }
+        ],
+        "apify": [
+          "linkedin posts",
+          "newsletter",
+          "substack"
+        ]
+      },
+      "复盘": {
+        "pages": []
+      },
+      "对标": {
+        "pages": [
+          {
+            "name": "TrustMRR 一人团队增长榜",
+            "url": "https://trustmrr.com/?teamSize=1&sort=growth-desc"
+          },
+          {
+            "name": "Microns 在售小项目",
+            "url": "https://www.microns.io/"
+          },
+          {
+            "name": "Flippa 在售 SaaS",
+            "url": "https://flippa.com/search?filter%5Bproperty_type%5D=saas"
+          }
+        ]
+      }
+    },
+    "ted": {
+      "_说明": "欧盟 TED 公开招标 v3 搜索接口，匿名可用（https://docs.ted.europa.eu/api/latest/search.html）。query 是 TED 专家检索语法，{since} 换成 window_days 天前（YYYYMMDD），{kw} 换成关键词；keywords 先放几个中国出口常见品类，定下种子「某品类海外招标中文周报」做哪个品类后换成那个品类的词。",
+      "url": "https://api.ted.europa.eu/v3/notices/search",
+      "query": "FT~(\"{kw}\") AND PD>={since}",
+      "fields": [
+        "publication-number",
+        "notice-title",
+        "buyer-country",
+        "publication-date",
+        "deadline-receipt-tender-date-lot"
+      ],
+      "keywords": [
+        "LED lighting",
+        "solar panels",
+        "medical consumables",
+        "packaging",
+        "furniture"
+      ],
+      "window_days": 7,
+      "per_keyword": 5
+    },
+    "sam_gov": {
+      "_说明": "美国联邦采购 SAM.gov 公开接口（https://open.gsa.gov/api/get-opportunities-public-api/），要在 SAM.gov 免费注册后拿 API Key，存为仓库 Secrets 的 SAM_GOV_API_KEY；没有就跳过。",
+      "url": "https://api.sam.gov/opportunities/v2/search",
+      "keywords": [
+        "LED",
+        "solar",
+        "medical supplies",
+        "packaging",
+        "furniture"
+      ],
+      "window_days": 7,
+      "per_keyword": 5
+    },
+    "apify": {
+      "_说明": "Apify Store 公开接口，不要密钥。看别人在 Apify 上卖什么数据 Actor、多少人用、怎么收费，是「外贸数据 API 挂 Apify Store」这类机会的需求和付费证据。",
+      "url": "https://api.apify.com/v2/store",
+      "per_query": 8
+    },
+    "github": {
+      "new_repo_days": 7,
+      "new_repo_limit": 100,
+      "topic_searches": {
+        "_说明": "他五个方向里的话题：最近 7 天有提交、星数 200 以上的仓库，补总榜看不到的外贸、SEO、获客、邮件和 AI 可见度工具。2026-10-30 去掉要囤货的 dropshipping、amazon-seller，加了他收藏过的 whatsapp-api、ai-visibility。",
+        "topics": [
+          "shopify",
+          "seo-tools",
+          "programmatic-seo",
+          "cold-email",
+          "newsletter",
+          "lead-generation",
+          "whatsapp-api",
+          "ai-visibility"
+        ],
+        "min_stars": 200,
+        "per_topic": 8
+      },
+      "issue_demand": {
+        "_说明": "issue 需求榜：用户在 issue 里写的需求原话比星数更接近生意。queries 每天跑，{since} 换成 window_days 天前的日期，按点赞从高到低取 per_query 条；短语要配 in:title（只搜正文会混进大量无关结果），「愿意付钱」排除了 Claude Code、Codex 的额度抱怨。另外查收藏过的仓库（工具和 Skills，最近收藏的前 max_favorites 个）里还开着、点赞最多的 per_favorite 条。搜索接口每分钟最多 30 次，脚本每次搜索之间隔 2 秒。",
+        "window_days": 30,
+        "per_query": 10,
+        "queries": [
+          {
+            "name": "要托管版",
+            "q": "\"hosted version\" in:title is:issue created:>{since}"
+          },
+          {
+            "name": "愿意付钱",
+            "q": "\"willing to pay\" in:title,body is:issue created:>{since} -repo:anthropics/claude-code -repo:openai/codex"
+          }
+        ],
+        "per_favorite": 5,
+        "max_favorites": 20
+      }
+    },
+    "x_accounts": {
+      "实践者": [
+        "rauchg",
+        "karpathy",
+        "simonw",
+        "swyx",
+        "mckaywrigley",
+        "minchoi",
+        "rileybrown_ai",
+        "LinusEkenstam",
+        "heyBarsee",
+        "levelsio",
+        "marc_louvion",
+        "dannypostmaa",
+        "tdinh_me",
+        "arvidkahl",
+        "thepatwalls",
+        "gregisenberg",
+        "IndieHackers",
+        "ProductHunt",
+        "dvassallo",
+        "tibo_maker",
+        "jackfriks",
+        "dotey",
+        "op7418",
+        "vista8",
+        "lijigang",
+        "Gorden_Sun",
+        "oran_ge"
+      ]
+    },
+    "x_hot_queries": [
+      {
+        "name": "一人公司（英文）",
+        "query": "(solopreneur OR \"one person business\" OR \"indie hacker\" OR \"solo founder\" OR \"side project\") (MRR OR revenue OR \"per month\") min_faves:200 lang:en -filter:replies within_time:48h",
+        "type": "Top"
+      },
+      {
+        "name": "一人公司（中文）",
+        "query": "(一人公司 OR 独立开发 OR 副业 OR 出海 OR 被动收入 OR 月入) min_faves:100 lang:zh -filter:replies within_time:48h",
+        "type": "Top"
+      },
+      {
+        "name": "AI 小工具与插件",
+        "query": "(\"micro SaaS\" OR \"Chrome extension\" OR \"AI wrapper\" OR \"directory site\" OR 工具站 OR 小工具 OR 浏览器插件) (MRR OR revenue OR users OR 收入 OR 用户) min_faves:200 -filter:replies within_time:48h",
+        "type": "Top"
+      },
+      {
+        "name": "外贸与跨境 AI",
+        "query": "(外贸 OR 跨境 OR 独立站 OR Shopify OR \"cold email\" OR \"lead gen\" OR Amazon FBA) (AI OR Claude OR ChatGPT OR 自动化 OR automation) min_faves:100 -filter:replies within_time:48h",
+        "type": "Top"
+      },
+      {
+        "name": "出海自动化生意（英文）",
+        "query": "(\"programmatic SEO\" OR \"directory site\" OR newsletter OR \"cold email\" OR \"lead gen\" OR B2B OR \"data API\" OR scraper OR \"press release\") (MRR OR revenue OR \"per month\" OR \"a month\") min_faves:100 lang:en -filter:replies within_time:48h",
+        "type": "Top"
+      }
     ]
   }
 }

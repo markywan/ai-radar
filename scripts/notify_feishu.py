@@ -209,8 +209,63 @@ def daily_card_v3(date, doc):
     return card(f"AI 机会雷达 · {m}月{d}日 · 星期{wd}" + (f" · {doc['track']}" if doc.get("track") else ""), "turquoise", els)
 
 
+def item_line(it):
+    """一条一行：名字（链接）、用途类、对你一句；有介绍卡的打星，连续在榜的写变化。"""
+    name = re.sub(r"[\[\]]", "", str(it.get("name") or it.get("repo") or ""))
+    tag = "⭐ " if it.get("card") else ""
+    if it.get("repeat"):
+        return f"· {tag}[{name}]({it['url']})　<font color='grey'>在榜：{clean(it['repeat'].get('change'))}</font>"
+    nums = "，".join(x for x in [f"今日 +{it['stars_today']:,}" if it.get("stars_today") is not None else "",
+                                f"{it['installs']:,} 安装" if it.get("installs") is not None else ""] if x)
+    return (f"· {tag}[{name}]({it['url']})　{it.get('area', '')}｜{clean(it.get('for_you') or it.get('what'))}"
+            + (f"　<font color='grey'>{nums}</font>" if nums else ""))
+
+
+def daily_card_v4(date, doc):
+    """2026-11-29 起：GitHub 和 Skills 榜单。留下的每条一行（名字、用途类、对你一句），有介绍卡的打星；
+    再是收藏夹待试的那一个，点进网站看分析。"""
+    import datetime as dt  # noqa: PLC0415
+    m, d = int(date[5:7]), int(date[8:10])
+    wd = WEEKDAY[dt.date.fromisoformat(date).weekday()]
+    st = doc.get("stats") or {}
+    skills, tools = doc.get("skills") or [], doc.get("tools") or []
+    els = []
+    if os.environ.get("FALLBACK") == "true":
+        els.append(md("⚠️ **主令牌失败了，今天这期是用备用密钥（按量付费）写的。**\n" + (os.environ.get("HINT") or "去运行记录看原因，换好令牌后备用密钥就不再用。")))
+    head = clean((doc.get("headline") or [""])[0])
+    els.append(md(f"**{head}**" if head else ""))
+    els.append(md("　".join(x for x in [
+        f"扫描 {st['scanned']} 条，留下 {st.get('kept', len(skills) + len(tools))} 条" if st.get("scanned") is not None else "",
+        f"介绍卡 {st['cards']} 张（⭐）" if st.get("cards") else "",
+        f"读完约 {st['read_minutes']} 分钟" if st.get("read_minutes") else ""] if x)))
+    for title, lst in (("Skills 榜", skills), ("GitHub 榜", tools)):
+        if lst:
+            els.append({"tag": "hr"})
+            els.append(md(f"**{title}**（{len(lst)}）\n" + "\n".join(item_line(it) for it in lst)))
+    yt = doc.get("youtube") or []
+    if yt:
+        els.append({"tag": "hr"})
+        rows = [(re.sub(r"[\[\]]", "", v["title"])[:40], v["url"], clean(v.get("line"))) for v in yt[:4]]
+        els.append(md("**博主这周在聊**\n" + "\n".join(f"· [{t}]({u})　{line}" for t, u, line in rows)))
+    n = doc.get("nudge")
+    if n:
+        els.append({"tag": "hr"})
+        els.append(md(f"**收藏夹待试**（还有 {n.get('pending')} 个）\n[{n.get('name')}]({n.get('url')})　{clean(n.get('what'))}"
+                      + (f"\n<font color='grey'>{clean(n.get('install'))}</font>" if n.get("install") else "")))
+        if n.get("deepdive") != "done":
+            els.append(buttons(("深挖：写一份介绍卡", action_link("deep", n["id"]), "default")))
+    els.append({"tag": "hr"})
+    backlog = unread_before(date)
+    if backlog:
+        els.append(md(f"🔴 还有 {len(backlog)} 期没看：" + "、".join(f"{int(x[5:7])}月{int(x[8:10])}日" for x in backlog)))
+    els.append(buttons(("打开今日日报", site_link(), "primary"), ("收藏夹", site_link(tab="fav"), "default")))
+    return card(f"GitHub + Skills 雷达 · {m}月{d}日 · 星期{wd}", "turquoise", els)
+
+
 def daily_card(date):
     doc = json.loads((ROOT / "data/daily" / f"{date}.json").read_text("utf-8"))
+    if doc.get("format") == 4:
+        return daily_card_v4(date, doc)
     if doc.get("format") == 3:
         return daily_card_v3(date, doc)
     return daily_card_v2(date, doc)
@@ -290,10 +345,9 @@ def weekly_card(date):
         if line and not line.startswith(("#", "|", ">", "---")):
             lead = clean(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line))[:240]
             break
-    summ = pool.summary(day=date)
-    return card(f"AI 机会雷达 · 周报 {int(date[5:7])}月{int(date[8:10])}日", "blue", [
-        md(lead or "这周的周报已经放到网站上。"), md(summ["line"]),
-        buttons(("看周报", site_link(tab="history", week=date), "primary"), ("看机会池", site_link(tab="pool"), "default"))])
+    return card(f"GitHub + Skills 雷达 · 周报 {int(date[5:7])}月{int(date[8:10])}日", "blue", [
+        md(lead or "这周的周报已经放到网站上。"),
+        buttons(("看周报", site_link(tab="history", week=date), "primary"), ("收藏夹", site_link(tab="fav"), "default"))])
 
 
 def stale_card(last, days=None):

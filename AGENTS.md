@@ -3,41 +3,46 @@
 > **如果你是被每日任务叫来写日报、深挖或周报的，只按 `prompts/daily.md`、`prompts/deepdive.md` 或 `prompts/weekly.md` 做，这份文件不用看。**
 > 这份文件给要维护、修改或迁移这个仓库的人和编程代理（Claude Code、Codex、Gemini CLI、Cursor 等）。
 
-这个仓库每天自动出一期「AI 机会雷达」日报，只有三样：一人公司出海机会、GitHub、Skills。2026-11-26 起日报的目标是**每天把机会池往前推一步**：今天只做一件事、今日机会 0–1 个（7 条门槛 + 100 分）、GitHub 3–5 个、Skills 2–4 个；机会池在 `data/opportunities/`。流程：GitHub Actions 抓素材 → 一个 AI 代理按写作标准写成 JSON → 脚本校验、配图、进池子 → 75 分以上且池子里没有在验证的，更强的模型写 7 天验证设计 → 发布到 GitHub Pages → 推送飞书。每周六另出周报。读者是仓库主人一个人（一人公司创业者，背景见 `prompts/daily.md` 第一段）。用户怎么用、栏目是什么见 `README.md`，后台要填什么见 `docs/setup.md`。
+这个仓库每天自动出一期「GitHub + Skills 雷达」日报（仓库和网站还叫 ai-radar、「AI 机会雷达」）。2026-11-29 起（format 4）**只抓 GitHub 榜单和 Skills 榜单**：把各个榜过一遍，只留对仓库主人生活、工作、创业、宣传有帮助的，每条一段初步分析；对上他具体项目的最多 5 个再写完整介绍卡（用在哪、怎么用、效果、别人怎么说、部署、步骤、跟他的项目）。机会池、今日机会、按星期轮主线、每天的 opus 深挖都停了（文件留着不删）。流程：GitHub Actions 抓素材 → 一个 AI 代理按写作标准写成 JSON → 脚本配图、校验、算过滤名单 → 发布到 GitHub Pages → 推送飞书。每周六另出周报。读者是仓库主人一个人。后台要填什么见 `docs/setup.md`。
 
 ## 每天怎么跑
 
 | 步骤 | 文件 | 要 AI 吗 | 要什么密钥 |
 |---|---|---|---|
 | 定时触发：Cloudflare Worker 定时器北京时间 1:23、3:23、5:23 发 `daily_tick`（准点），GitHub 定时 1:23 到 6:23 每小时一次兜底，当天已有日报就跳过 | `worker/wrangler.toml`、`worker/worker.js`、`.github/workflows/daily.yml` | 否 | Worker 的 `GITHUB_TOKEN` |
-| 补种子进机会池 | `scripts/pool.py seed`、`config/opportunity_seeds.json` | 否 | — |
-| 抓素材，写 `data/raw/<日期>.json`（不提交）和 GitHub 日榜快照 `data/trending/<日期>.json`（提交，用来算连续上榜天数）；按星期轮的主线、这条线的页面和数据（TED、SAM.gov、Apify Store）、机会池现状也放进素材 | `scripts/fetch.py`、`config/sources.json`、`config/tracks.json` | 否 | X、TrustMRR、SAM.gov 都可选，缺了只跳过那部分 |
-| **写日报，写 `data/daily/<日期>.json`** | `prompts/daily.md` | **是**，要能读写文件、上网搜索和打开网页、运行 `validate.py` 后按提示改 | Claude 令牌（见 `docs/setup.md` 第 3 步）；主令牌失败时自动改用备用 `ANTHROPIC_API_KEY` 重写一次 |
-| 从 README 配图 | `scripts/enrich.py` | 否 | — |
-| 校验和编号，算总分和 `verdict`，75 分以上在 `pick` 字段记下 B01 | `scripts/validate.py` | 否 | — |
-| 今日机会进池子（60 分以上；推进已有项目的写 `pool_ref`），把 `pool_id` 写回日报 | `scripts/pool.py add-daily` | 否 | — |
-| 提交日报和池子到 main | `daily.yml` 的「提交」步 | 否 | — |
-| 找今日机会：没有 `pick`、池子里有「验证中」、已深挖过的都跳过 | `scripts/today_pick.py` | 否 | — |
-| **写验证设计，写 `data/deepdive/<日期>-B01.md`，末尾「池子卡片」由 `pool.py card` 写回池子，一起提交**（失败或超时不挡发布） | `prompts/deepdive.md`、`daily.yml` 的「Claude 深挖今日机会」「提交深挖」步 | **是**，默认 `opus`（`DEEPDIVE_MODEL`），最多 40 分钟 | 同上 |
+| 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜/趋势/Hot、YouTube 博主频道 RSS 和描述里的仓库、候选仓库的 HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交，用来算连续上榜和新进总榜 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
+| **写日报，写 `data/daily/<日期>.json`**；Trendshift 要脚本渲染，由它用 WebFetch 打开 | `prompts/daily.md` | **是**，要能读写文件、上网搜索和打开网页、运行 `validate.py` 后按提示改 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
+| 从 README 配图（连续在榜的不配） | `scripts/enrich.py` | 否 | — |
+| 校验和编号；从素材算过滤掉的名单（`dropped`）、扫描条数，从收藏夹挑「待试」最早的一个（`nudge`） | `scripts/validate.py` | 否 | — |
+| 提交日报和快照到 main | `daily.yml` 的「提交」步 | 否 | — |
 | 建站 | `publish.yml`、`scripts/build_site.py`、`web/` | 否 | — |
-| 推飞书，定时任务等到 7 点再发 | `scripts/notify_feishu.py` | 否 | `FEISHU_WEBHOOK`、`FEISHU_SECRET` |
+| 推飞书，定时任务等到 7 点再发：留下的每条一行，有介绍卡的打星 | `scripts/notify_feishu.py` | 否 | `FEISHU_WEBHOOK`、`FEISHU_SECRET` |
 | 停更提醒：每天 9:30 查最新一期，前天或更早的就推飞书 | `.github/workflows/watchdog.yml` | 否 | 同上 |
-| 周六周报：`metrics.py` 算信源转化，AI 写 `data/weekly/<日期>.md`，发布后推飞书 | `weekly.yml`、`prompts/weekly.md`、`scripts/metrics.py` | **是**（`DAILY_MODEL`） | 同写日报 |
+| 周六周报：这周反复上榜的、收藏夹待试、下周先试哪个、各来源出货，AI 写 `data/weekly/<日期>.md` | `weekly.yml`、`prompts/weekly.md` | **是**（`DAILY_MODEL`） | 同写日报 |
 
-收藏和深挖：网站或飞书上的按钮 → Cloudflare Worker（`worker/worker.js`）核对 `ACTION_KEY` → 触发 `favorite.yml` → `favorite.py` 存进 `data/favorites/`；池子状态按钮（`op=status`，「开始验证」「继续观察」「淘汰」「已启动」等）走同一个 Worker 和 `favorite.yml`，由 `pool.py set` 改状态；深挖时 AI 按 `prompts/deepdive.md` 写 `data/deepdive/<编号>.md`。这条也要 AI。收藏今日机会时，`favorite.py` 看到当天已有深挖就直接标成已深挖，不再重挖。
+收藏和深挖：网站或飞书上的按钮 → Cloudflare Worker（`worker/worker.js`）核对 `ACTION_KEY` → 触发 `favorite.yml` → `favorite.py` 存进 `data/favorites/`；点「深挖」时 AI 按 `prompts/deepdive.md` 给这条写完整介绍卡，存 `data/deepdive/<编号>.md`。网站上当天日报的条目、收藏夹和「收藏夹待试」都能点深挖。池子状态按钮（`op=status`）和 `pool.py` 还在，只是新日报不再用。
 
-**只有「写日报」「深挖」（每天的今日机会、收藏后的深挖）和「周报」用 AI，其余全是 Python 标准库脚本，换 AI 不用动。**
+**只有「写日报」「深挖」和「周报」用 AI，其余全是 Python 标准库脚本，换 AI 不用动。**
 
 ## 格式契约
 
-- 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数范围、门槛和分数、枚举值（`area`、`stage`、`from`、`safety`、`license_tier`、证据 `type`）、链接、字数上限。网站（`web/app.js`）和飞书卡片（`notify_feishu.py`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
-- 2026-11-26 起的日报带 `"format": 3`（`validate.py` 写），网站和飞书按新版显示；没有这个字段的是老日报：11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验。
-- 编号（`B01`、`S02`、`G03`…）、`pick`、`score.total`、`verdict`、`track`、`format` 由 `validate.py` 补，`pool_id` 由 `pool.py add-daily` 补，AI 不写。收藏、深挖都靠「日期-编号」找条目，已发布的日报不要重新编号。
-- 机会池每个项目一个文件 `data/opportunities/<编号>.json`（种子 `seed-xxx`，日报来的 `日期-B01`），结构见 `scripts/pool.py` 开头。深挖报告末尾的「池子卡片」是一段 json 代码块，`pool.py card` 读它；网站显示深挖时会把这段去掉。
+- 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`area` 只能是生活/工作/创业/宣传，`type`、`on`、`setup_level`、`safety`、介绍卡的 `reviews.kind`）、链接、字数上限（全文 5000 字）。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
+- 2026-11-29 起的日报带 `"format": 4`（`validate.py` 写）。11-26 到 11-28 是 `format: 3`（机会池版：`today`、`opportunities`、`trending_brief`），11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验；网站顶栏去掉了「池子」，老日报里的「看整个池子」链接还能进。
+- 栏目键沿用 `skills`（编号 S）和 `tools`（编号 G，现在放所有非 Skill 的 GitHub 仓库），收藏、深挖、Worker 都靠「日期-编号」找条目，不用改；已发布的日报不要重新编号。编号、`format`、`stats`、`dropped`、`nudge` 由 `validate.py` 补，AI 不写。
+- 连续在榜的条目写 `repeat`（`first` 第一次写它的日期、`change` 这几天的变化），不重复分析，网站和飞书单独放在「连续在榜」。
 
 ## 已定的规则和原因
 
 改这些之前先问仓库主人。
+
+- **日报只抓 GitHub 榜单和 Skills 榜单**（2026-11-27 仓库主人提出，11-29 定：「机会池停，一键搭建不用了」；规划见 https://claude.ai/artifact/MiSRqyVizgdgWbGQiAj15t ）。原因：他收藏的 23 条里 20 条是 GitHub 和 Skills，而且全停在「待试」，瓶颈不在发现，在不知道值不值得试、怎么装。具体：
+  - 不精选几个：榜上对他生活、工作、创业、宣传有帮助的都列，每条初步分析（是什么、能干什么、对你、上手、数字、风险）；帮助不大或拿不准的不放（11-27 他嫌 80–120 条太多）。校验上限 35 条，预计每天 10–25 条。过滤掉的由脚本列在网站底部。
+  - 默认不放：编程框架和底层库、只服务某种语言的开发工具、游戏、学术和模型训练、硬件、视频生意、没许可证或已归档的；对上他具体项目时例外。
+  - 对上他项目的最多 5 个写完整介绍卡，「效果」「别人怎么说」每条带打开过的链接，找不到写「还没人评价」。项目清单放仓库变量 `MY_PROJECTS`（仓库公开，不进仓库），没填时用 `prompts/daily.md` 里的默认清单。
+  - 固定来源（11-27 在他 Mac 上核实）：GitHub Trending（总榜、Python、TypeScript、中文区日榜和周榜）、增星历史接口、Trendshift（AI 打开）、HelloGitHub；skills.sh 总榜/趋势/Hot、GitHub Skills 话题、anthropics/skills、ClaudeMarketplaces；YouTube：Github Awesome、IT咖啡馆「Github 一周热点」、AI LABS（洛克船长备选）。评价：HN、GitHub issue、YouTube、skills.sh 审核、X。不用：SkillsMP、ClawHub、Forkcast、GitHub Trending Digest、TikHub。
+  - 停了：机会池、今日机会、7 条门槛和 100 分、按星期轮主线、每天的 opus 深挖、Product Hunt、V2EX、TrustMRR、TED、SAM.gov、Apify、issue 需求榜、行业话题搜索、新项目雷达。配置挪到 `config/sources.json` 的 `stopped`，脚本和 `data/opportunities/` 留着不删。
+  - 一键搭建（复制给 Claude Code 的指令、Mac 上的 `/try`、云端试装）不做。
+- 下面到「主令牌失效」之前是 2026-11-26 到 11-28 机会池版的规则，已被上一条取代，留作历史：
 
 - **日报改成「每天把机会池往前推一步」**（2026-11-26 仓库主人在综合策划上选了「四步一起做」，策划见 https://claude.ai/artifact/QkcH5KJYLvEzipkkhLsD6N ）。原因：11-01 到 11-25 每天 3–5 个候选 100% 来自 TrustMRR 上别人做大的 SaaS，6 篇深挖全是「照抄不做、收窄到外贸版」；目标函数奖励的是别人的收入，不是他够不够得着渠道、收不收得到钱、有没有直接需求。具体：
   - 今日机会 0–1 个，先过 7 条硬门槛（MVP ≤14 天、起步 ≤$500、稳定后每周 ≤3 小时、不重销售不定制、有够得着的渠道、大陆个人收得到钱、至少一条直接需求证据），再按 100 分打分（需求和付费证据 25、获客渠道 25、经验匹配 20、自动化 15、7 天首单路径 10、收款合规 5）。75 分以上且池子里没有「验证中」才深挖，60–74 分进池子待研究，不到 60 分不进日报、写进 `leads`。没有合格的就写「今天没有合格的」，不凑数。
@@ -74,21 +79,20 @@
 
 ## 改代码时注意
 
-- 机器人每天往 main 提交 `data/daily/`、`data/favorites/`、`data/deepdive/`。改代码前先拉最新的 main。
+- 机器人每天往 main 提交 `data/daily/`、`data/trending/`、`data/favorites/`、`data/deepdive/`。改代码前先拉最新的 main。
 - 本地自测（不用任何密钥）：
   - `python3 scripts/validate.py data/daily/<某天>.json`：校验一期（会就地补编号，先复制一份再试）。
   - `python3 scripts/build_site.py --single preview.html --preview`：生成单页预览。
   - `python3 scripts/fetch.py --date <日期>`：抓素材，没有密钥时只抓公开来源。
-  - `python3 scripts/pool.py summary`：看机会池；`python3 scripts/metrics.py --no-write`：看信源转化。
   - `python3 scripts/notify_feishu.py daily <日期>`：不配 `FEISHU_WEBHOOK` 时只打印卡片 JSON。
-- 线上试跑：Actions → 每日日报 → Run workflow（手动运行总会重新生成当天这期并立刻推送；第一个候选没变就不重新深挖，变了且旧深挖没被收藏就删掉重挖）；只试飞书用「飞书推送测试」。
+- 线上试跑：Actions → 每日日报 → Run workflow（手动运行总会重新生成当天这期并立刻推送）；只试飞书用「飞书推送测试」。
 - 每次运行第一步「检查配置」把缺了哪些密钥写在运行摘要页。AI 那一步失败时，`scripts/claude_error.py` 把错误原因打在日志里。
 
 ## 换成别的 AI
 
 写作标准（`prompts/daily.md`、`prompts/deepdive.md`）是普通中文说明，任何能干活的代理都能照着做；里面的 `WebSearch`、`WebFetch` 指「上网搜索」「打开网页」。和 Claude 绑定的只有三处：
 
-1. `daily.yml` 的「Claude 写日报」（含备用密钥那步）「Claude 深挖今日机会」、`weekly.yml` 的「Claude 写周报」和 `favorite.yml` 的「Claude 深挖」用的是 `anthropics/claude-code-action@v1`，`--allowedTools` 里是 Claude Code 的工具名。
+1. `daily.yml` 的「Claude 写日报」（含备用密钥那步）、`weekly.yml` 的「Claude 写周报」和 `favorite.yml` 的「Claude 深挖」用的是 `anthropics/claude-code-action@v1`，`--allowedTools` 里是 Claude Code 的工具名。
 2. 两个工作流里「检查配置」「准备 Claude 令牌」两步只认 `CLAUDE_CODE_OAUTH_TOKEN`、`ANTHROPIC_API_KEY`、`OPENROUTER_API_KEY`，没有就停。
 3. `scripts/claude_error.py` 读的是 Claude Code 的运行记录格式。
 
@@ -100,18 +104,16 @@
 | Google Gemini | `google-github-actions/run-gemini-cli` | Gemini API Key | 自带网页搜索和打开网页工具；它默认读 `GEMINI.md`，可以配置成读 `AGENTS.md` |
 | 经 OpenRouter 用别家模型 | 不换 Action，只改 `DAILY_MODEL` 为 OpenRouter 的模型名 | `OPENROUTER_API_KEY` | Claude Code 配非 Claude 模型不保证能用，搜索等工具可能失效，不推荐 |
 
-换完先手动跑一期，确认三件事：`validate.py` 通过；机会候选的收入证据和 Skills 安全检查里的链接真的打开过；今日机会的深挖写出来了；字数和条数接近之前几期。写作质量取决于模型，`DAILY_MODEL` 默认 `sonnet`，深挖默认 `opus`。
+换完先手动跑一期，确认三件事：`validate.py` 通过；介绍卡里「效果」「别人怎么说」和 Skills 安全检查的链接真的打开过；字数和条数接近之前几期。写作质量取决于模型，`DAILY_MODEL` 默认 `sonnet`，深挖默认 `opus`。
 
-只想用不带工具的普通对话接口（一次请求出一份 JSON）也行，但要先把「打开网页核实链接、找收入证据、读 SKILL.md 做安全检查」这些事挪到脚本里做，再把核实结果放进素材，这是较大的改造。
+只想用不带工具的普通对话接口（一次请求出一份 JSON）也行，但要先把「打开网页核实链接、读 Trendshift、读 SKILL.md 做安全检查」这些事挪到脚本里做，再把核实结果放进素材，这是较大的改造。
 
-## 还没定的事（2026-11-26）
+## 还没定的事（2026-11-29）
 
-- **合并后要做**：Cloudflare Worker 要把新的 `worker/worker.js` 重新粘一次，池子状态按钮才能用；建议在 Secrets 加 `ANTHROPIC_API_KEY` 当备用。
-- 机会池以后搬到飞书多维表格（可以填客户和报价、不公开），还是一直放仓库（只存脱敏状态），还没定。
-- 招标种子做哪个品类还没定：`config/sources.json` 的 `ted.keywords`、`sam_gov.keywords` 先放了 LED、太阳能、医疗耗材、包装、家具，定了换成那个品类。`SAM_GOV_API_KEY` 还没申请。
-- TED 搜索接口的查询语法（`ted.query`）和 Apify Store 接口是按官方文档写的，写代码的环境连不上这两个站，第一次跑后看「errors」里有没有报错。
-- 跑满 30 天（约 2026-12-26）后按 `metrics.py` 的信源转化表删掉不出货的来源。
-- `TRUSTMRR_API_KEY`（可选）还没申请。
-- X「实践者」组还要加仓库主人常看的中文外贸、跨境电商账号（`config/sources.json` 的 `x.accounts`）。
-- Cloudflare Worker：2026-10-21 已部署并测通（`https://ai-radar-act.markyradar2.workers.dev`，写在 `config/site.json` 的 `worker_url`；仓库变量 `WORKER_URL` 填了则以它为准）。注意：`*.workers.dev` 在国内不开代理基本打不开，按钮要开着代理点；以后想不开代理也能点，备选是飞书多维表格工作流，见项目文件 `ai-radar-analysis/飞书一键收藏方案比较-2026-10-21.md`。可选的 KV（已读状态多设备同步）没配。
-- 每天用 `opus` 深挖一次比原来多花订阅额度；现在只有 75 分以上且没有在验证的项目时才深挖，次数会少很多。额度紧时把仓库变量 `DEEPDIVE_MODEL` 改成 `sonnet`。
+- **项目清单**：仓库主人还没填。在仓库 Settings → Secrets and variables → Actions → Variables 加 `MY_PROJECTS`，一行一个「项目名｜在哪｜用什么｜想找什么样的工具」；不填就按 `prompts/daily.md` 的默认清单。
+- skills.sh 的趋势和 Hot 页地址（`/trending`、`/hot`）和 YouTube 频道 RSS 是在仓库主人 Mac 的浏览器里看过的，写代码的环境连不上这几个站；第一次跑后看素材的 `errors`，解析不出来时写日报的 AI 会用 WebFetch 打开补上。
+- 新版跑两周（约 2026-12-13）后复盘：每天实际留多少条、他收藏了多少、试了哪些、哪个来源贡献了收藏；不出货的来源删掉，条数上限按实际调。
+- 收藏夹状态（待试、观察）网站上还改不了，试完要改得手动改 `data/favorites/` 里的 `status`；要不要加按钮没定。
+- 洛克船长频道的 channel_id 还没查（`config/sources.json` 的 `youtube.backup_channels`）。
+- Cloudflare Worker：2026-10-21 已部署并测通（`https://ai-radar-act.markyradar2.workers.dev`，写在 `config/site.json` 的 `worker_url`；仓库变量 `WORKER_URL` 填了则以它为准）。注意：`*.workers.dev` 在国内不开代理基本打不开，按钮要开着代理点；以后想不开代理也能点，备选是飞书多维表格工作流，见项目文件 `ai-radar-analysis/飞书一键收藏方案比较-2026-10-21.md`。可选的 KV（已读状态多设备同步）没配。Worker 定时器（PR #10）要用 wrangler 部署一次才生效。
+- 收藏后的深挖仍用 `opus`（`DEEPDIVE_MODEL`），只在他点的时候跑；额度紧时改成 `sonnet`。

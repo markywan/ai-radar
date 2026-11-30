@@ -462,3 +462,23 @@ code { font-family: var(--mono); font-size: .86em; background: var(--sunk); bord
 .hist summary { cursor: pointer; }
 .hist ul { margin: 6px 0 0; padding-left: 18px; }
 .tb .row-h .brief { white-space: normal; }
+
+/* 2026-11-29 起（format 4）：GitHub 和 Skills 榜单。每条露出「对你」一句，点开看能干什么和完整介绍卡 */
+.row[hidden] { display: none; }
+.row .fy { font-size: 14px; line-height: 1.6; color: var(--ink); }
+.row .fy b { color: var(--c); font-weight: 650; margin-right: 6px; }
+.row .m .prj { color: var(--c); font-weight: 650; }
+.row-b .what .lbl { color: var(--c); font-weight: 650; margin-right: 7px; }
+.af { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.af button { font: inherit; font-size: 13.5px; line-height: 28px; padding: 0 12px; border-radius: 999px; border: 0; cursor: pointer; color: var(--ink-2); background: var(--surface); box-shadow: 0 0 0 1px var(--card-line); }
+.af button[aria-pressed="true"] { color: var(--on-c); background: var(--ink); }
+.card4 { border-radius: 12px; background: var(--surface); box-shadow: inset 3px 0 0 var(--c), 0 0 0 1px var(--card-line); }
+.card4 > summary { list-style: none; cursor: pointer; padding: 10px 14px; font-size: 14.5px; font-weight: 650; color: var(--c); }
+.card4 > summary::-webkit-details-marker { display: none; }
+.card4 .c4 { display: grid; gap: 12px; padding: 0 14px 14px 17px; min-width: 0; }
+.c4 .label { margin: 0 0 4px; }
+.c4l { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: 14px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
+.c4 .ex { margin: 6px 0 0; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.c4 .ex b, .c4 .forme b { color: var(--c); font-weight: 650; margin-right: 7px; }
+.c4 .empty-s { margin: 0; font-size: 13.5px; color: var(--muted); }
+.leads .dn { margin: 0; padding: 0 14px 8px; font-size: 13.5px; color: var(--ink-2); }

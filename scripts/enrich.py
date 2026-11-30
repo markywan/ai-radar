@@ -170,7 +170,7 @@ def main(path, check=True):
     doc = json.loads(p.read_text("utf-8"))
     for key in ("tools", "skills"):
         for item in doc.get(key) or []:
-            if item.get("images"):
+            if item.get("images") or item.get("repeat"):  # 连续在榜的只有一行，不配图
                 continue
             repo = repo_of(item)
             if not repo:

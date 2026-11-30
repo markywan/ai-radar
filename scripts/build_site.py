@@ -25,6 +25,7 @@ def load():
         "date": d,
         "headline": (doc.get("headline") or [""])[0],
         "track": doc.get("track"),
+        "format": doc.get("format"),
         "score": ((doc.get("opportunities") or [{}])[0].get("score") or {}).get("total") if doc.get("format") == 3 else None,
         "counts": {k: len(doc.get(k) or []) for k in ("news", "tools", "skills", "opportunities", "trends")},
     } for d, doc in daily.items()]

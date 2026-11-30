@@ -12,8 +12,6 @@
 | `FEISHU_WEBHOOK` | GitHub 仓库 Secrets | 第 4 步，飞书自定义机器人 | 不填就不推送 |
 | `FEISHU_SECRET` | GitHub 仓库 Secrets | 第 4 步，签名校验密钥 | 建议 |
 | `TWITTERAPI_IO_KEY` | GitHub 仓库 Secrets | 第 5 步，twitterapi.io 后台 | 不填就不抓 X |
-| `TRUSTMRR_API_KEY` | GitHub 仓库 Secrets | 第 5 步，trustmrr.com 免费申请 | 可选 |
-| `SAM_GOV_API_KEY` | GitHub 仓库 Secrets | 第 5 步，sam.gov 免费注册后申请 | 可选 |
 | `ACTION_KEY` | GitHub 仓库 Secrets **和** Cloudflare Worker | 第 6 步，自己生成 | 要收藏按钮时必填 |
 | `GITHUB_TOKEN` | Cloudflare Worker | 第 7 步 | 要收藏按钮时必填 |
 | Worker 地址 | `config/site.json` 的 `worker_url`，或仓库变量 `WORKER_URL` | 第 8 步 | 要收藏按钮时必填 |
@@ -34,13 +32,13 @@ GitHub 密钥的填写页：仓库 → Settings → Secrets and variables → Ac
 
 三选一（都填了时优先用订阅，其次 Anthropic API，最后 OpenRouter）。**建议订阅令牌和 `ANTHROPIC_API_KEY` 都填**：平时只用订阅，令牌失效时日报、深挖、周报自动改用 API Key 按量付费，不会停（2026-11-08 到 11-25 令牌被吊销，日报停了 18 天）。用备用密钥写的那天，飞书卡片最上面会提醒去换令牌。
 
-- **用 Claude 订阅（Pro 或 Max）**：在自己电脑上装好 Claude Code，终端运行 `claude setup-token`，按提示在浏览器登录，得到一串以 `sk-ant-oat` 开头的令牌，存为 `CLAUDE_CODE_OAUTH_TOKEN`。写日报、每天深挖今日机会和收藏后的深挖都会占用订阅额度。从终端复制时被折成两行也没关系，工作流会去掉空白。
+- **用 Claude 订阅（Pro 或 Max）**：在自己电脑上装好 Claude Code，终端运行 `claude setup-token`，按提示在浏览器登录，得到一串以 `sk-ant-oat` 开头的令牌，存为 `CLAUDE_CODE_OAUTH_TOKEN`。写日报、周报和收藏后的深挖都会占用订阅额度。从终端复制时被折成两行也没关系，工作流会去掉空白。
 - **用 Anthropic API 按量付费**：console.anthropic.com → API Keys → Create Key，存为 `ANTHROPIC_API_KEY`。
 - **用 OpenRouter 按量付费**：OpenRouter 后台建一个 API Key，存为 `OPENROUTER_API_KEY`。按 OpenRouter 官方的 Claude Code 接法调用 Claude，花 OpenRouter 余额。
 
 想换成别家的 AI（Codex、Gemini 等）见 `AGENTS.md` 的「换成别的 AI」。
 
-可选的仓库变量（Settings → Secrets and variables → Actions → **Variables**）：`DAILY_MODEL`（写日报的模型，默认 `sonnet`）、`DEEPDIVE_MODEL`（每天深挖今日机会和收藏后深挖的模型，默认 `opus`；订阅额度紧时可以改成 `sonnet`）。
+可选的仓库变量（Settings → Secrets and variables → Actions → **Variables**）：`DAILY_MODEL`（写日报的模型，默认 `sonnet`）、`DEEPDIVE_MODEL`（收藏后深挖的模型，默认 `opus`；订阅额度紧时可以改成 `sonnet`）、`MY_PROJECTS`（你的项目清单，一行一个「项目名｜在哪｜用什么｜想找什么样的工具」，日报对上这些项目的才写完整介绍卡；不填就用 `prompts/daily.md` 里的默认清单。仓库是公开的，所以放变量里，不写进仓库）。
 
 ## 第 4 步：飞书机器人
 
@@ -52,9 +50,8 @@ GitHub 密钥的填写页：仓库 → Settings → Secrets and variables → Ac
 
 ## 第 5 步：抓取用的 API
 
-- **X（twitterapi.io）**：注册后后台首页有 API Key，充几美元，存为 `TWITTERAPI_IO_KEY`。只抓实践者账号和机会、Skills 相关的搜索，每天上限 600 条推文，实际约 250 条，约 1 美元/月；想更省调小 `config/sources.json` 的 `x.max_tweets`。
-- **SAM.gov（可选）**：sam.gov 注册账号 → 头像 → Account Details → API Key，存为 `SAM_GOV_API_KEY`。周一（全球贸易）抓美国政府采购的新招标；没有就跳过，欧盟 TED 招标和 Apify Store 不要密钥。
-- **TrustMRR（可选）**：trustmrr.com 免费申请 API Key，存为 `TRUSTMRR_API_KEY`。有它时机会候选的收入证据由脚本抓；没有时 AI 自己去页面找。
+- **X（twitterapi.io）**：注册后后台首页有 API Key，充几美元，存为 `TWITTERAPI_IO_KEY`。2026-11-29 起只搜 Skills 的讨论，每天上限 100 条推文，不到 1 美元/月；想更省调小 `config/sources.json` 的 `x.max_tweets`。
+- GitHub 榜单、skills.sh、YouTube 频道 RSS、Hacker News 都不要密钥。
 - TikHub（抖音、小红书等平台）2026-11-01 起不用了，以前填过的 `TIKHUB_API_KEY` 可以删掉。
 
 ## 第 6 步：生成收藏口令
@@ -82,8 +79,8 @@ GitHub 密钥的填写页：仓库 → Settings → Secrets and variables → Ac
 
 1. Actions → **每日日报** → Run workflow。之后每天北京时间 1:23 起自动运行（Worker 定时器 1:23、3:23、5:23 准点启动；GitHub 自己的定时到 6:23 每小时一次兜底，它常晚到 6 到 8 小时），7 点推送飞书。第一步会检查密钥，缺什么写在那次运行的摘要页；没有 AI 密钥会直接停下。
 2. 飞书收到卡片后点 **打开今日日报**：这一下会把口令存进手机浏览器，之后网站上的收藏按钮就能用。换手机或浏览器时从飞书卡片再进一次。
-3. 今日机会打了 75 分以上、机会池里又没有在验证的项目时，日报写好后会接着做验证设计（深挖，约 10–30 分钟），飞书卡片和网站上能看到结论。网站「池子」页能看到 13 个种子和它们的状态。
-4. 点任一机会候选的 **收藏并深挖** 试一下：确认页显示「已收藏，开始深挖」，写完后飞书再推一张卡片，报告在网站的「收藏」页。
+3. 网站上每条可以按生活、工作、创业、宣传筛；对上你项目的条目带「完整介绍」。
+4. 点任一条的 **收藏并深挖** 试一下：确认页显示「已收藏，开始深挖」，写完后飞书再推一张卡片，介绍卡在网站的「收藏」页。
 
 ## 出问题时
 
