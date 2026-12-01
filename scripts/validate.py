@@ -288,6 +288,10 @@ def main(path):
         total += len(items)
     if not TOTAL[0] <= total <= TOTAL[1]:
         problems.append(f"Skills 和 GitHub 一共 {total} 条，要在 {TOTAL[0]}–{TOTAL[1]} 条之间：只留对他生活、工作、创业、宣传有帮助的")
+    need = [it["id"] for k in SECTIONS for it in doc[k] if it.get("project") and not it.get("repeat") and it.get("card") is None]
+    if need and cards < MAX_CARDS:
+        problems.append(f"{'、'.join(need[:MAX_CARDS - cards])} 对上了他的项目，要写完整介绍卡 card（每天最多 {MAX_CARDS} 张）："
+                        "打开 README、文档、HN 帖、博主视频页核实效果和评价，找不到评价就写空数组")
     if cards > MAX_CARDS:
         problems.append(f"完整介绍卡写了 {cards} 张，最多 {MAX_CARDS} 张：只给对上他具体项目、来源最多的写")
 

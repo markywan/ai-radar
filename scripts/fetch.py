@@ -690,7 +690,7 @@ def fetch_ruanyf(cfg):
 
 def gate(raw, cfg):
     """只留锚定源挑过的：官方日榜和 Skills 话题当底数，够格的才进候选，其余只记个数。
-    够格：当天涨星 min_stars_today 以上、周榜 min_stars_week 以上、前 7 天在榜 min_days 天以上、
+    够格：当天涨星 min_stars_today 以上、周榜 min_stars_week 以上（min_days 默认不用：日榜上的仓库常挂好几天）、
     或者被博主、阮一峰周刊、HN、X 提到；Skills 话题的仓库另要总星 skill_min_keep_stars 以上。"""
     g = cfg.get("gate") or {}
     cut = {}
@@ -700,7 +700,7 @@ def gate(raw, cfg):
     keep = [r for r in raw["github_trending"] if mentioned(r)
             or (r.get("stars_today") or 0) >= g.get("min_stars_today", 100)
             or (r.get("stars_week") or 0) >= g.get("min_stars_week", 1000)
-            or (r.get("days_on_list") or 0) >= g.get("min_days", 3)]
+            or (r.get("days_on_list") or 0) >= g.get("min_days", 99)]
     cut["github_trending"] = len(raw["github_trending"]) - len(keep)
     raw["github_trending"] = keep
     keep = [r for r in raw["skill_repos"] if mentioned(r) or (r.get("stars_total") or 0) >= g.get("skill_min_keep_stars", 300)]
