@@ -6,8 +6,13 @@
 机会池、今日机会、按星期轮主线和它们的来源（Product Hunt、V2EX、TrustMRR、TED、SAM.gov、Apify、issue 需求榜、
 行业话题搜索、新项目雷达）都停了，函数留着不删，main() 不再调用。
 
+2026-11-30 起只从几个「锚定源」挑过的条目里选（仓库主人定：网上每天的热榜汇总帖大多是照搬官方日榜，
+真正有人挑过、有解读的是 Trendshift、Github Awesome、IT咖啡馆、阮一峰周刊、HelloGitHub、skills.sh）。
+官方日榜和 Skills 话题只当底数：当天涨星够猛、在榜够久、或被锚定源和 HN 提到的才进候选，其余只记个数（cut）。
+
 素材：
-  github_trending   GitHub 日榜（总榜、Python、TypeScript、中文区）和周榜，补许可证、上榜天数、7 天增星、预筛标记
+  github_trending   GitHub 日榜（总榜、Python、TypeScript、中文区）和周榜，补许可证、上榜天数、7 天增星、预筛标记；已按 gate 过滤
+  curated           锚定源里人工挑的条目（现在是阮一峰《科技爱好者周刊》最新一期的「工具」「资源」）；curated_repos 是只在这里出现的 GitHub 仓库
   skill_repos       GitHub 上 Skills 话题里最近有提交的仓库
   skills_sh         skills.sh 的总榜、近 24 小时趋势、Hot，标出新进总榜的和连续几天在趋势榜上
   youtube           几个固定博主最近 7 天的视频和描述里的仓库；youtube_repos 是只在视频里出现、不在榜上的仓库
@@ -630,7 +635,7 @@ def repo_brief(repo):
     return r
 
 
-def attach_youtube(videos, groups, limit):
+def attach_youtube(videos, groups, limit, field="youtube"):
     """榜上的仓库标出哪些博主提过（youtube：频道和视频链接）；只在视频里出现的，前 limit 个补仓库信息放进 youtube_repos。"""
     by_repo = {}
     for v in videos:
@@ -642,7 +647,7 @@ def attach_youtube(videos, groups, limit):
         for r in g:
             hit = by_repo.get(str(r.get("repo") or "").lower())
             if hit:
-                r["youtube"] = [{"channel": x["channel"], "url": x["url"]} for x in hit["videos"]]
+                r[field] = [{"channel": x["channel"], "url": x["url"]} for x in hit["videos"]]
                 on_list.add(r["repo"].lower())
     rest = sorted((x for k, x in by_repo.items() if k not in on_list), key=lambda x: -len(x["videos"]))
     out = []
@@ -650,11 +655,58 @@ def attach_youtube(videos, groups, limit):
         try:
             r = repo_brief(x["repo"])
         except Exception as e:  # noqa: BLE001
-            errors.append(f"YouTube 提到的仓库 {x['repo']}: {e}")
+            errors.append(f"{'YouTube' if field == 'youtube' else '阮一峰周刊'} 提到的仓库 {x['repo']}: {e}")
             continue
-        r["youtube"] = [{"channel": v["channel"], "url": v["url"]} for v in x["videos"]]
+        r[field] = [{"channel": v["channel"], "url": v["url"]} for v in x["videos"]]
         out.append(r)
     return out
+
+
+def fetch_ruanyf(cfg):
+    """阮一峰《科技爱好者周刊》（每周五）：从仓库 README 找最新一期，取「工具」「资源」两栏，每条标题、链接、介绍和里面的 GitHub 仓库。
+    仓库是公开的 markdown（raw.githubusercontent.com），不用解析网页。"""
+    base = cfg.get("base", "https://raw.githubusercontent.com/ruanyf/weekly/master/")
+    m = re.search(r"\[([^\]]+)\]\((docs/issue-(\d+)\.md)\)", get(base + "README.md"))
+    if not m:
+        raise ValueError("README 里没找到最新一期")
+    issue_url = f"https://github.com/ruanyf/weekly/blob/master/{m.group(2)}"
+    text = get(base + m.group(2))
+    out, want = [], cfg.get("sections", ["工具", "资源"])
+    for sec in re.split(r"\n## ", text)[1:]:
+        head, _, body = sec.partition("\n")
+        if head.strip() not in want:
+            continue
+        for part in re.split(r"\n(?=\d+、)", "\n" + body)[1:]:
+            t = re.match(r"\d+、\[([^\]]+)\]\(([^)]+)\)", part.strip())
+            if not t:
+                continue
+            desc = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", part.strip()[t.end():])
+            out.append({"channel": cfg.get("name", "阮一峰周刊"), "section": head.strip(), "issue": int(m.group(3)),
+                        "issue_url": issue_url, "title": t.group(1), "url": t.group(2),
+                        "description": strip_tags(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", desc), 300),
+                        "repos": [r for r in repos_in(t.group(2) + " " + desc) if r.lower() != "ruanyf/weekly"][:5]})
+    return out
+
+
+def gate(raw, cfg):
+    """只留锚定源挑过的：官方日榜和 Skills 话题当底数，够格的才进候选，其余只记个数。
+    够格：当天涨星 min_stars_today 以上、周榜 min_stars_week 以上、前 7 天在榜 min_days 天以上、
+    或者被博主、阮一峰周刊、HN、X 提到；Skills 话题的仓库另要总星 skill_min_keep_stars 以上。"""
+    g = cfg.get("gate") or {}
+    cut = {}
+
+    def mentioned(r):
+        return bool(r.get("youtube") or r.get("curated") or r.get("also_on"))
+    keep = [r for r in raw["github_trending"] if mentioned(r)
+            or (r.get("stars_today") or 0) >= g.get("min_stars_today", 100)
+            or (r.get("stars_week") or 0) >= g.get("min_stars_week", 1000)
+            or (r.get("days_on_list") or 0) >= g.get("min_days", 3)]
+    cut["github_trending"] = len(raw["github_trending"]) - len(keep)
+    raw["github_trending"] = keep
+    keep = [r for r in raw["skill_repos"] if mentioned(r) or (r.get("stars_total") or 0) >= g.get("skill_min_keep_stars", 300)]
+    cut["skill_repos"] = len(raw["skill_repos"]) - len(keep)
+    raw["skill_repos"] = keep
+    return cut
 
 
 def hn_lookup(groups, limit):
@@ -971,6 +1023,15 @@ def main():
     raw["youtube"] = fetch_youtube(cfg["youtube"]) if cfg.get("youtube") else []
     raw["youtube_repos"] = attach_youtube(raw["youtube"], [raw["github_trending"], raw["skill_repos"]],
                                           (cfg.get("youtube") or {}).get("max_extra_repos", 40))
+    # 锚定源：阮一峰周刊的「工具」「资源」（人工挑的），榜上的仓库标 curated，只在这里出现的补进 curated_repos
+    raw["curated"] = []
+    for c in cfg.get("curated", []):
+        try:
+            raw["curated"] += fetch_ruanyf(c)
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{c.get('name', '锚定源')}: {e}")
+    raw["curated_repos"] = attach_youtube(raw["curated"], [raw["github_trending"], raw["skill_repos"], raw["youtube_repos"]],
+                                          10, field="curated")
     screen_more([raw["github_trending"], raw["youtube_repos"]], cfg["github"].get("star_history") or {})
 
     # 别人怎么说：HN 首页和 Show HN 标 also_on，候选仓库再按链接搜 HN 讨论
@@ -982,9 +1043,11 @@ def main():
     raw["hn_show"] = hn_show
     key = "".join(os.environ.get("TWITTERAPI_IO_KEY", "").split())  # 复制时折行、多出的空格都去掉
     raw["x"] = fetch_x(cfg["x"], key) if key and cfg.get("x") else None
-    for k in ("github_trending", "skill_repos", "youtube_repos"):
+    for k in ("github_trending", "skill_repos", "youtube_repos", "curated_repos"):
         mark_also_on(raw[k], raw, hn_front)
-    hn_lookup([raw["github_trending"], raw["youtube_repos"], raw["skill_repos"]], (cfg.get("hackernews") or {}).get("lookup_limit", 80))
+    raw["cut"] = gate(raw, cfg["github"])
+    hn_lookup([raw["github_trending"], raw["youtube_repos"], raw["curated_repos"], raw["skill_repos"]],
+              (cfg.get("hackernews") or {}).get("lookup_limit", 80))
     raw.pop("hn_show")  # 只用来标 also_on，日报不写新闻
 
     raw["open_pages"] = cfg.get("open_pages", [])

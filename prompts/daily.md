@@ -32,11 +32,12 @@
 
 ## 输入
 
-`data/raw/<日期>.json`，脚本抓好的素材。`errors` 里是没抓到的来源：**抓不到的榜单用 WebFetch 打开 errors 里给的网址补上**（GitHub Trending、skills.sh 常见）。
+`data/raw/<日期>.json`，脚本抓好的素材。**2026-11-30 起只从「锚定源」挑过的条目里选**（他定的）：Trendshift、Github Awesome、IT咖啡馆、阮一峰周刊、HelloGitHub、skills.sh 趋势和 Hot、AI LABS。官方日榜和 Skills 话题只当底数，脚本已经按涨星、在榜天数、有没有被锚定源或 HN 提到筛过一遍（筛掉多少在 `cut`），剩下的才给你。`errors` 里是没抓到的来源：**抓不到的榜单用 WebFetch 打开 errors 里给的网址补上**（GitHub Trending、skills.sh 常见）。
 
 - **`skills_sh`**：skills.sh 的 `trending`（近 24 小时，`days_trending` 是前 7 天在趋势榜上几天）、`hot`（最近一小时）、`all-time`（总榜，`new_on_all_time` 是今天新进总榜的）。每条有 `installs`、`url`、`install`（安装命令）。
 - **`skill_repos`**：GitHub 上 Skills 话题里最近有提交的仓库（`topic` 标明）。
 - **`github_trending`**：日榜（总榜、Python、TypeScript、中文区，`zh_list` 是中文区也有）和周榜（`stars_week`）。脚本补了 `days_on_list`（前 7 天上日榜几天）、`stars_7d`、`stars_by_day`、`license`、`screen`（预筛标记：单日暴涨、建仓天数、许可证）、`skip`、`also_on`（HN、X 也在聊）。
+- **`curated`**：阮一峰《科技爱好者周刊》最新一期「工具」「资源」两栏（`title`、`url`、`description`、`repos`），是他亲手挑的。榜上的仓库被它提过的带 `curated`；**`curated_repos`**：只在周刊里出现的 GitHub 仓库，已补星数和许可证。不是 GitHub 仓库的工具也可以写（`url` 用它的官网，`repo` 不写），但只写对他有帮助的。
 - **`youtube`**：博主最近 7 天的视频（`channel`、`title`、`url`、`views`、`repos` 是描述里的仓库）。榜上的仓库被博主提过的带 `youtube`。**`youtube_repos`**：只在视频里出现、不在榜上的仓库，已补星数和许可证。
 - **`hn`**（挂在仓库上）：Hacker News 上点数最高的一帖，写「别人怎么说」用。`x`：Skills 相关讨论（没配密钥时是 null）。
 - **`open_pages`**：要你用 WebFetch 打开看的页面：**Trendshift 日榜**（GitHub 动量榜，脚本抓不到）、anthropics/skills 最近提交、ClaudeMarketplaces。打不开就跳过，不要反复试。
@@ -59,7 +60,7 @@
 |---|---|
 | `name` | Skill 名或仓库名（不带 owner），可以括号带出品方，如「seo-skills（SE Ranking）」 |
 | `repo`、`url` | `owner/name`；`url` 是 GitHub 仓库或 skills.sh 页面 |
-| `on` | 在哪几个榜或博主那里出现，只能用：skills.sh 趋势、skills.sh Hot、skills.sh 总榜、Skills 话题、GitHub 日榜、GitHub 周榜、中文日榜、Trendshift、HelloGitHub、Github Awesome、IT咖啡馆、AI LABS、洛克船长、HN、X、anthropics/skills、ClaudeMarketplaces |
+| `on` | 在哪几个榜或博主那里出现，只能用：skills.sh 趋势、skills.sh Hot、skills.sh 总榜、Skills 话题、GitHub 日榜、GitHub 周榜、中文日榜、Trendshift、HelloGitHub、阮一峰周刊、Github Awesome、IT咖啡馆、AI LABS、洛克船长、HN、X、anthropics/skills、ClaudeMarketplaces |
 | `brief` | 一句话，26 字以内，列表里只露这一句，要让他一眼判断点不点开 |
 | `what` | 是什么，100 字以内：做什么的、怎么做到的、能替代什么（如「开源版 beehiiv」） |
 | `uses` | 1–2 条，每条 `area`（生活 / 工作 / 创业 / 宣传）和 `how`（60 字以内，具体到他手上的事；对得上他哪个项目就点名） |
