@@ -1,0 +1,1378 @@
+{
+ "date": "2026-12-14",
+ "generated_at": "2026-12-14T07:30:00+08:00",
+ "headline": [
+  "今天对你最有用的是 openaeo 和 kostja94 的营销 Skills 包：前者给外贸官网做一次「AI 搜索里有没有被推荐」的体检，后者管 SEO 元信息和站点结构。",
+  "阮一峰周刊里的 weavon 是 Rust 写的 Pandoc 替代，一条命令把 Markdown 转 Word、PDF，投标方案可以试。"
+ ],
+ "skills": [
+  {
+   "name": "openaeo",
+   "repo": "wespreadjam/openaeo",
+   "url": "https://github.com/wespreadjam/openaeo",
+   "on": [
+    "AI LABS"
+   ],
+   "stars_total": 1358,
+   "popularity_note": "1.4k 星，31 次提交",
+   "works_with": "Claude Code",
+   "brief": "查你的网站在 ChatGPT、Claude 里有没有被推荐",
+   "what": "Claude Code 插件加知识库：列 20–30 个买家问题，收集各家 AI 的回答，统计你被提到、被引用的位置，再给一份按优先级排的修复清单。不要 API Key。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网跑一次 AI 搜索可见度审计，看竞品被推荐、你没有的问题。"
+    },
+    {
+     "area": "宣传",
+     "how": "按清单补买家问题页和对比页，写给海外买家看。"
+    }
+   ],
+   "project": "外贸官网",
+   "install": "`/plugin marketplace add wespreadjam/openaeo` 然后 `/plugin install openaeo@jam`",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "建仓不到 30 天，会联网查询并读你的站点",
+   "safety_note": "没有 API Key 和付费工具，辅助脚本只需 Python 3。建仓 2026-11-29，不满 30 天，且审计会联网。报告里带作者公司 Jam 的广告。防范：只对公开网站跑，先看一遍 SKILL.md 再装。",
+   "card": {
+    "uses": [
+     "外贸官网上线后跑一次 AI 搜索可见度审计",
+     "对比竞品被 AI 引用的页面，找出缺的内容",
+     "每月重跑一次，看改动有没有效果"
+    ],
+    "how": [
+     "生成 20–30 个买家问题并收集 AI 回答",
+     "统计提到、引用、推荐和份额",
+     "检查 AI 爬虫访问、schema、llms.txt、sitemap"
+    ],
+    "example": "对 Claude 说：「run an OpenAEO audit for example.com」",
+    "effect": [
+     {
+      "text": "README 称审计结束给出排好序的修复清单，并能起草买家问题页、对比页",
+      "url": "https://github.com/wespreadjam/openaeo"
+     },
+     {
+      "text": "AI LABS 本周视频把它列入值得用的新仓库（我没看完整视频，只看了描述）",
+      "url": "https://www.youtube.com/watch?v=qFO7XklwjQ4"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Claude Code、Python 3",
+     "where": "他 Mac",
+     "cost": "免费（用 Claude 额度）"
+    },
+    "steps": [
+     "在 Claude Code 里执行 `/plugin marketplace add wespreadjam/openaeo`",
+     "`/plugin install openaeo@jam`",
+     "对 Claude 说「run an OpenAEO audit for 你的官网域名」",
+     "按报告里的修复清单先改前三项"
+    ],
+    "fit": "接到外贸官网：先审计一次，补 AI 常被问到的买家问题页，省掉自己想问题和手测的时间。"
+   },
+   "id": "S01",
+   "hot": "新晋热门"
+  },
+  {
+   "name": "marketing-skills（kostja94）",
+   "repo": "kostja94/marketing-skills",
+   "url": "https://github.com/kostja94/marketing-skills",
+   "on": [
+    "skills.sh Hot"
+   ],
+   "stars_total": 1200,
+   "popularity_note": "1.2k 星，上百个营销 Skills",
+   "works_with": "两者",
+   "brief": "SEO、页面元信息、内链一整套营销 Skills",
+   "what": "一堆纯 Markdown 的 SKILL.md：技术 SEO、title 和 meta、schema、内链、sitemap、关键词和内容策略。建议每次只装两三个相关的。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网审 title、meta、schema 和内链。"
+    },
+    {
+     "area": "宣传",
+     "how": "做关键词调研和内容策略，写海外推广页。"
+    }
+   ],
+   "project": "外贸官网",
+   "install": "`npx skills add kostja94/marketing-skills --skill page-metadata`",
+   "license": "MIT",
+   "safety": "绿",
+   "card": {
+    "uses": [
+     "外贸官网的 title、meta、schema 审计",
+     "做关键词和内容策略表",
+     "新页面上线前过一遍内链和 sitemap"
+    ],
+    "how": [
+     "`page-metadata` 一次审完元信息",
+     "`title-tag`、`meta-description`、`schema-markup`、`internal-links` 分项处理",
+     "`keyword-research`、`content-strategy` 做选题"
+    ],
+    "example": "对 Claude 说：「用 page-metadata 审一下我官网首页和产品页」",
+    "effect": [
+     {
+      "text": "README 称 106 个活跃 Skills、全部是 Markdown（页面里条数前后不一致，以 README 正文为准）",
+      "url": "https://github.com/kostja94/marketing-skills"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "`npx skills add kostja94/marketing-skills --list` 先看清单",
+     "`npx skills add kostja94/marketing-skills --skill page-metadata seo-strategy`",
+     "在官网项目里对 Claude 说跑 page-metadata"
+    ],
+    "fit": "接到外贸官网：替换手写 SEO 检查表，先装 page-metadata 一个试，别一次装全。"
+   },
+   "id": "S02",
+   "hot": "新晋热门"
+  }
+ ],
+ "tools": [
+  {
+   "name": "weavon",
+   "repo": "weavon/weavon",
+   "url": "https://github.com/weavon/weavon",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why_today": "周刊 423 期推荐，1.3k 星",
+   "stars_total": 1300,
+   "license": "MIT OR Apache-2.0",
+   "license_tier": "能托管来卖",
+   "brief": "Rust 版 Pandoc，Markdown 一条命令出 Word、PDF",
+   "what": "单个可执行文件，兼容 Pandoc 3.14，读 56 种格式、写 83 种；自带 PDF 引擎不用装 TeX。当前 v0.3.1，自称 2231 项测试里 8 项失败，还比较新。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "把 Claude 写好的投标方案、会议纪要 Markdown 直接转成 docx 或 PDF。"
+    },
+    {
+     "area": "宣传",
+     "how": "一份 Markdown 同时出 Word 和 PDF 版给海外客户。"
+    }
+   ],
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "setup": "`brew install weavon/tap/weavon`，不需要密钥",
+   "install": "`brew install weavon/tap/weavon`",
+   "safety": "绿",
+   "card": {
+    "uses": [
+     "投标方案 Markdown 转 docx 交付",
+     "会议纪要转 PDF",
+     "ai-radar 周报转 PDF 备份"
+    ],
+    "how": [
+     "`weavon notes.md -o notes.docx`",
+     "`weavon notes.md -o notes.pdf`，内置 PDF 引擎",
+     "也可以改名当 `pandoc` 用"
+    ],
+    "example": "`weavon notes.md -o notes.docx`",
+    "effect": [
+     {
+      "text": "README 给出 Markdown 转 docx、pdf 命令，PDF 不依赖 TeX（TikZ 这类复杂排版仍要外部引擎）",
+      "url": "https://github.com/weavon/weavon"
+     },
+     {
+      "text": "阮一峰周刊第 423 期收录",
+      "url": "https://github.com/ruanyf/weekly/blob/master/docs/issue-423.md"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Homebrew",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "`brew install weavon/tap/weavon`",
+     "`weavon notes.md -o notes.docx` 试一份真实方案",
+     "中文排版和字体先试一页，再批量用"
+    ],
+    "fit": "替换投标方案流程里「Markdown 转 Word」那一步；中文 PDF 效果没人评价过，先拿一份旧稿试。"
+   },
+   "id": "G01"
+  },
+  {
+   "name": "ego-lite",
+   "repo": "citrolabs/ego-lite",
+   "url": "https://github.com/citrolabs/ego-lite",
+   "on": [
+    "AI LABS"
+   ],
+   "why_today": "AI LABS 本周视频提到，27.8k 星",
+   "stars_total": 27800,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "brief": "给 AI 代理用的浏览器，共享你的登录态",
+   "what": "一个给 Claude Code、Codex 用的浏览器，每个代理在自己的 Space 里干活，你照常上网。首次启动可迁移 Chrome 的登录、cookie 和扩展。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude 在已登录的后台里查数据、填表，不用再手动导 cookie。"
+    }
+   ],
+   "setup": "下载 Mac 应用，或 `npx skills add citrolabs/ego-lite`，不需要密钥",
+   "install": "`npx skills add citrolabs/ego-lite`",
+   "safety": "黄",
+   "risk_brief": "代理能用你的登录态和 cookie",
+   "safety_note": "迁移 Chrome 数据后，代理能访问你真实的登录和标签页。README 称数据留在本机，没有专门的安全章节，未核实。防范：别迁移银行、主账号，先用新建的空账号试。",
+   "id": "G02",
+   "images": [
+    "https://raw.githubusercontent.com/citrolabs/ego-lite/HEAD/docs/assets/real-world-bench.jpg"
+   ]
+  },
+  {
+   "name": "ezNTFS",
+   "repo": "ixiehao/ezNTFS",
+   "url": "https://github.com/ixiehao/ezNTFS",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why_today": "周刊 423 期推荐，363 星",
+   "stars_total": 363,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "brief": "Mac 免费读写 NTFS 移动硬盘",
+   "what": "基于 NTFS-3G 和 macFUSE，每块盘自动挂载，复制后用 SHA-256 校验，安全弹出。安装包未公证。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "Mac 上直接往 Windows 格式的移动硬盘存拷视频素材。"
+    }
+   ],
+   "setup": "下载 Setup ZIP 安装，要装 macFUSE 5.5.0，Apple 芯片需 macOS 14+",
+   "safety": "黄",
+   "risk_brief": "要装内核扩展，安装包未公证",
+   "safety_note": "要装 macFUSE 内核扩展，PKG 未签名未公证。防范：先备份硬盘数据，别在唯一一份数据的盘上第一次试。",
+   "id": "G03",
+   "images": [
+    "https://raw.githubusercontent.com/ixiehao/ezNTFS/HEAD/website/assets/ezntfs-en.webp",
+    "https://raw.githubusercontent.com/ixiehao/ezNTFS/HEAD/website/assets/guide/setup-en.webp",
+    "https://raw.githubusercontent.com/ixiehao/ezNTFS/HEAD/website/assets/guide/auto-mount-en.webp",
+    "https://raw.githubusercontent.com/ixiehao/ezNTFS/HEAD/website/assets/guide/copy-en.webp"
+   ]
+  },
+  {
+   "name": "context-mode",
+   "repo": "mksglu/context-mode",
+   "area": "工作",
+   "on": [
+    "GitHub 日榜",
+    "AI LABS"
+   ],
+   "stars_total": 36032,
+   "stars_today": 1059,
+   "stars_7d": 4509,
+   "days_on_list": 4,
+   "repeat": {
+    "first": "2026-12-11",
+    "change": "今日 +1059 星，AI LABS 本周视频也提到"
+   },
+   "id": "G04",
+   "url": "https://github.com/mksglu/context-mode"
+  }
+ ],
+ "youtube": [
+  {
+   "channel": "AI LABS",
+   "title": "Insane GitHub Repos You Need To Use Right Now",
+   "url": "https://www.youtube.com/watch?v=qFO7XklwjQ4",
+   "line": "12-13 一期讲 context-mode、humanizer、ego-lite、openaeo 等，openaeo 对外贸官网最实用"
+  },
+  {
+   "channel": "AI LABS",
+   "title": "Google's New Way Of Using Claude Code Is Actually Insane",
+   "url": "https://www.youtube.com/watch?v=X1M1ceOcGjs",
+   "line": "讲 Google 的 demolab、modern-web-guidance 这类给代理的网页最佳实践"
+  }
+ ],
+ "dropped_note": "过滤掉的多是推理引擎和本地模型 5 个、框架和底层库、成人内容、视频生成工具、安全攻防和游戏插件。",
+ "format": 4,
+ "stats": {
+  "scanned": 155,
+  "dropped": 150,
+  "kept": 6,
+  "selected": 6,
+  "cards": 3,
+  "chars": 2065,
+  "read_minutes": 5
+ },
+ "dropped": [
+  {
+   "name": "DietrichGebert/ponytail",
+   "url": "https://github.com/DietrichGebert/ponytail",
+   "on": [
+    "GitHub 日榜",
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "cloudflare/security-audit-skill",
+   "url": "https://github.com/cloudflare/security-audit-skill",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "twobirdsfly/Hentai-Park",
+   "url": "https://github.com/twobirdsfly/Hentai-Park",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "koala73/worldmonitor",
+   "url": "https://github.com/koala73/worldmonitor",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "AlexsJones/llmfit",
+   "url": "https://github.com/AlexsJones/llmfit",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "NousResearch/hermes-agent",
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "abhinavxd/libredesk",
+   "url": "https://github.com/abhinavxd/libredesk",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "langbot-app/LangBot",
+   "url": "https://github.com/langbot-app/LangBot",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "hindsightai/hindsight",
+   "url": "https://github.com/hindsightai/hindsight",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "Shubhamsaboo/awesome-llm-apps",
+   "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "Wan-Video/Wan2.2",
+   "url": "https://github.com/Wan-Video/Wan2.2",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "VectifyAI/PageIndex",
+   "url": "https://github.com/VectifyAI/PageIndex",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "CopilotKit/OpenBot",
+   "url": "https://github.com/CopilotKit/OpenBot",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "heygen-com/hyperframes",
+   "url": "https://github.com/heygen-com/hyperframes",
+   "on": [
+    "GitHub 日榜",
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "spin311/epic-free-games-claim",
+   "url": "https://github.com/spin311/epic-free-games-claim",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "bookorbit/bookorbit",
+   "url": "https://github.com/bookorbit/bookorbit",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "tashfeenahmed/freellmapi",
+   "url": "https://github.com/tashfeenahmed/freellmapi",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "AgnesAI-Labs/agnes-harness",
+   "url": "https://github.com/AgnesAI-Labs/agnes-harness",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "ruanyf/weekly",
+   "url": "https://github.com/ruanyf/weekly",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "521xueweihan/HelloGitHub",
+   "url": "https://github.com/521xueweihan/HelloGitHub",
+   "on": [
+    "GitHub 日榜"
+   ]
+  },
+  {
+   "name": "magnitudedev/magnitude",
+   "url": "https://github.com/magnitudedev/magnitude",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "RinDig/icm-architect",
+   "url": "https://github.com/RinDig/icm-architect",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "jesdga95/basalt",
+   "url": "https://github.com/jesdga95/basalt",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "thesysdev/openui",
+   "url": "https://github.com/thesysdev/openui",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "Niko1221/Strata",
+   "url": "https://github.com/Niko1221/Strata",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "stablyai/orca",
+   "url": "https://github.com/stablyai/orca",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "andrewyng/openworker",
+   "url": "https://github.com/andrewyng/openworker",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "PurpleDoubleD/locally-uncensored",
+   "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "Infisical/infisical",
+   "url": "https://github.com/Infisical/infisical",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "unslothai/unsloth",
+   "url": "https://github.com/unslothai/unsloth",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "jackwener/OpenCLI",
+   "url": "https://github.com/jackwener/OpenCLI",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "VoltAgent/awesome-design-md",
+   "url": "https://github.com/VoltAgent/awesome-design-md",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "jundot/omlx",
+   "url": "https://github.com/jundot/omlx",
+   "on": [
+    "GitHub 周榜"
+   ]
+  },
+  {
+   "name": "tt-a1i/archify",
+   "url": "https://github.com/tt-a1i/archify",
+   "on": [
+    "GitHub 周榜",
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "thedotmack/claude-mem",
+   "url": "https://github.com/thedotmack/claude-mem",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "paperclipai/paperclip",
+   "url": "https://github.com/paperclipai/paperclip",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "Egonex-AI/Understand-Anything",
+   "url": "https://github.com/Egonex-AI/Understand-Anything",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "code-yeongyu/oh-my-openagent",
+   "url": "https://github.com/code-yeongyu/oh-my-openagent",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "ayghri/i-have-adhd",
+   "url": "https://github.com/ayghri/i-have-adhd",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "coreyhaines31/marketingskills",
+   "url": "https://github.com/coreyhaines31/marketingskills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "wshobson/agents",
+   "url": "https://github.com/wshobson/agents",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "alchaincyf/nuwa-skill",
+   "url": "https://github.com/alchaincyf/nuwa-skill",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "elementalsouls/Claude-BugHunter",
+   "url": "https://github.com/elementalsouls/Claude-BugHunter",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "VoltAgent/claude-code-skills",
+   "url": "https://github.com/VoltAgent/claude-code-skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "alchaincyf/huashu-design",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "nanocoai/nanoclaw",
+   "url": "https://github.com/nanocoai/nanoclaw",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "OthmanAdi/planning-with-files",
+   "url": "https://github.com/OthmanAdi/planning-with-files",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "google/elephant-goldfish-model",
+   "url": "https://github.com/google/elephant-goldfish-model",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "morluto/rea",
+   "url": "https://github.com/morluto/rea",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "garrytan/gstack",
+   "url": "https://github.com/garrytan/gstack",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "Leonxlnx/taste-skill",
+   "url": "https://github.com/Leonxlnx/taste-skill",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "pbakaus/impeccable",
+   "url": "https://github.com/pbakaus/impeccable",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "nexu-io/open-design",
+   "url": "https://github.com/nexu-io/open-design",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "career-ops-hq/career-ops",
+   "url": "https://github.com/career-ops-hq/career-ops",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "mvanhorn/last30days-skill",
+   "url": "https://github.com/mvanhorn/last30days-skill",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "cathrynlavery/diagram-design",
+   "url": "https://github.com/cathrynlavery/diagram-design",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "blader/humanizer",
+   "url": "https://github.com/blader/humanizer",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "emilkowalski/skills",
+   "url": "https://github.com/emilkowalski/skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "Yuan1z0825/nature-skills",
+   "url": "https://github.com/Yuan1z0825/nature-skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "sickn33/agentic-awesome-skills",
+   "url": "https://github.com/sickn33/agentic-awesome-skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "yikart/AiToEarn",
+   "url": "https://github.com/yikart/AiToEarn",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "VoltAgent/awesome-codex-subagents",
+   "url": "https://github.com/VoltAgent/awesome-codex-subagents",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "michael-denyer/pstack-claude",
+   "url": "https://github.com/michael-denyer/pstack-claude",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "CCOSTAN/Home-AssistantConfig",
+   "url": "https://github.com/CCOSTAN/Home-AssistantConfig",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "tourmind-com/Tourmind-Booking-Skills",
+   "url": "https://github.com/tourmind-com/Tourmind-Booking-Skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "hashgraph-online/awesome-codex-plugins",
+   "url": "https://github.com/hashgraph-online/awesome-codex-plugins",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "matlab/matlab-agentic-toolkit",
+   "url": "https://github.com/matlab/matlab-agentic-toolkit",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "specstoryai/getspecstory",
+   "url": "https://github.com/specstoryai/getspecstory",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "sno-ai/sno-station",
+   "url": "https://github.com/sno-ai/sno-station",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "sno-ai/agent-skills",
+   "url": "https://github.com/sno-ai/agent-skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "LinklyAI/best-skills",
+   "url": "https://github.com/LinklyAI/best-skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "shanraisshan/claude-code-best-practice",
+   "url": "https://github.com/shanraisshan/claude-code-best-practice",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "Vincentwei1021/video-shotcraft",
+   "url": "https://github.com/Vincentwei1021/video-shotcraft",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+   "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "zenstory-ai/oh-story-claudecode",
+   "url": "https://github.com/zenstory-ai/oh-story-claudecode",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "alchaincyf/huashu-art-motion",
+   "url": "https://github.com/alchaincyf/huashu-art-motion",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "alchaincyf/darwin-skill",
+   "url": "https://github.com/alchaincyf/darwin-skill",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "zenstory-ai/drama-skills",
+   "url": "https://github.com/zenstory-ai/drama-skills",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "zebbern/claude-code-guide",
+   "url": "https://github.com/zebbern/claude-code-guide",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "jangviktor-web/nihaixia",
+   "url": "https://github.com/jangviktor-web/nihaixia",
+   "on": [
+    "Skills 话题"
+   ]
+  },
+  {
+   "name": "ai-video-generation",
+   "url": "https://skills.sh/beltsh/superpowers/ai-video-generation",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "design-mobile-apps",
+   "url": "https://skills.sh/designed-by-ai/skills/design-mobile-apps",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "find-skills",
+   "url": "https://skills.sh/vercel-labs/skills/find-skills",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "agent-browser",
+   "url": "https://skills.sh/vercel-labs/agent-browser/agent-browser",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "hyperframes",
+   "url": "https://skills.sh/heygen-com/hyperframes/hyperframes",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "remotion-best-practices",
+   "url": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "agent-browser",
+   "url": "https://skills.sh/beltsh/superpowers/agent-browser",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "grilling",
+   "url": "https://skills.sh/mattpocock/skills/grilling",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "grill-me",
+   "url": "https://skills.sh/mattpocock/skills/grill-me",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "microsoft-foundry",
+   "url": "https://skills.sh/microsoft/azure-skills/microsoft-foundry",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "cloud-sandbox",
+   "url": "https://skills.sh/whytryharder/superpowers/cloud-sandbox",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "remotion-to-hyperframes",
+   "url": "https://skills.sh/heygen-com/hyperframes/remotion-to-hyperframes",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "frontend-design",
+   "url": "https://skills.sh/anthropics/skills/frontend-design",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "slideshow",
+   "url": "https://skills.sh/heygen-com/hyperframes/slideshow",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "domain-modeling",
+   "url": "https://skills.sh/mattpocock/skills/domain-modeling",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "figma",
+   "url": "https://skills.sh/heygen-com/hyperframes/figma",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "grill-with-docs",
+   "url": "https://skills.sh/mattpocock/skills/grill-with-docs",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "codebase-design",
+   "url": "https://skills.sh/mattpocock/skills/codebase-design",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "web-design-guidelines",
+   "url": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "tdd",
+   "url": "https://skills.sh/mattpocock/skills/tdd",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "to-spec",
+   "url": "https://skills.sh/mattpocock/skills/to-spec",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "web-search",
+   "url": "https://skills.sh/beltsh/superpowers/web-search",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "code-review",
+   "url": "https://skills.sh/mattpocock/skills/code-review",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "design-taste-frontend",
+   "url": "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "triage",
+   "url": "https://skills.sh/mattpocock/skills/triage",
+   "on": [
+    "skills.sh 趋势"
+   ]
+  },
+  {
+   "name": "startup-design",
+   "url": "https://skills.sh/ferdinandobons/startup-skill/startup-design",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "claude-md-improver",
+   "url": "https://skills.sh/anthropics/claude-plugins-official/claude-md-improver",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "skill-inspector",
+   "url": "https://skills.sh/nvidia/skillspector/skill-inspector",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "useosint",
+   "url": "https://skills.sh/useosint/skills/useosint",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "configuring-topics",
+   "url": "https://skills.sh/celigo/ai/configuring-topics",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "template-page-generator",
+   "url": "https://skills.sh/kostja94/marketing-skills/template-page-generator",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "ctv-ads",
+   "url": "https://skills.sh/kostja94/marketing-skills/ctv-ads",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "breadcrumb-generator",
+   "url": "https://skills.sh/kostja94/marketing-skills/breadcrumb-generator",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "isometric-explainer",
+   "url": "https://skills.sh/rohitg00/ai-engineering-from-scratch/isometric-explainer",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "research-sources",
+   "url": "https://skills.sh/kostja94/marketing-skills/research-sources",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "story-review",
+   "url": "https://skills.sh/haowjy/creative-writing-skills/story-review",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "profile-dataset",
+   "url": "https://skills.sh/emmapbingham/agentic-newsroom/profile-dataset",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "where-was-this-taken",
+   "url": "https://skills.sh/useosint/skills/where-was-this-taken",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "docker-agent-deploy",
+   "url": "https://skills.sh/docker/skills/docker-agent-deploy",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "comment-mining",
+   "url": "https://skills.sh/scrapecreators/social-media-research-skills/comment-mining",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "verifying-before-done",
+   "url": "https://skills.sh/riekelt/principal-engineer/verifying-before-done",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "building-flows",
+   "url": "https://skills.sh/celigo/ai/building-flows",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "changelog-page-generator",
+   "url": "https://skills.sh/kostja94/marketing-skills/changelog-page-generator",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "executive-resume",
+   "url": "https://skills.sh/reactive-resume/skills/executive-resume",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "clean-copy",
+   "url": "https://skills.sh/tldraw/tldraw/clean-copy",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "page-metadata",
+   "url": "https://skills.sh/kostja94/marketing-skills/page-metadata",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "carousel",
+   "url": "https://skills.sh/kostja94/marketing-skills/carousel",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "rebranding-strategy",
+   "url": "https://skills.sh/kostja94/marketing-skills/rebranding-strategy",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "anime-animation-production",
+   "url": "https://skills.sh/calesthio/generative-media-skills/anime-animation-production",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "resume-writer",
+   "url": "https://skills.sh/reactive-resume/skills/resume-writer",
+   "on": [
+    "skills.sh Hot"
+   ]
+  },
+  {
+   "name": "implement",
+   "url": "https://skills.sh/mattpocock/skills/implement",
+   "on": [
+    "skills.sh 总榜"
+   ]
+  },
+  {
+   "name": "ai-avatar-video",
+   "url": "https://skills.sh/qu-skills/superpowers/ai-avatar-video",
+   "on": [
+    "skills.sh 总榜"
+   ]
+  },
+  {
+   "name": "ask-matt",
+   "url": "https://skills.sh/mattpocock/skills/ask-matt",
+   "on": [
+    "skills.sh 总榜"
+   ]
+  },
+  {
+   "name": "pierridotite/web-agent-testers",
+   "url": "https://github.com/pierridotite/web-agent-testers",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "haydenschmitty/floorplan",
+   "url": "https://github.com/haydenschmitty/floorplan",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "dmitribogatenkov/briefproof",
+   "url": "https://github.com/dmitribogatenkov/briefproof",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "google-gemini/demolab",
+   "url": "https://github.com/google-gemini/demolab",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "GoogleChrome/modern-web-guidance",
+   "url": "https://github.com/GoogleChrome/modern-web-guidance",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "ChromeDevTools/chrome-devtools-mcp",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "google-labs-code/stitch-skills",
+   "url": "https://github.com/google-labs-code/stitch-skills",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "google-labs-code/design.md",
+   "url": "https://github.com/google-labs-code/design.md",
+   "on": [
+    "YouTube"
+   ]
+  },
+  {
+   "name": "gitkb/meta",
+   "url": "https://github.com/gitkb/meta",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "moreSwift/swift-cross-ui",
+   "url": "https://github.com/moreSwift/swift-cross-ui",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "jordond/dfdu",
+   "url": "https://github.com/jordond/dfdu",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "ismoshushi/mocast",
+   "url": "https://github.com/ismoshushi/mocast",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "matthart1983/netwatch",
+   "url": "https://github.com/matthart1983/netwatch",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "topcss/SQLiteAnything",
+   "url": "https://github.com/topcss/SQLiteAnything",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "woodti/noda",
+   "url": "https://github.com/woodti/noda",
+   "on": [
+    "阮一峰周刊"
+   ]
+  },
+  {
+   "name": "Harrison-Yuan/Voxril",
+   "url": "https://github.com/Harrison-Yuan/Voxril",
+   "on": [
+    "阮一峰周刊"
+   ]
+  }
+ ],
+ "nudge": {
+  "id": "2026-10-21-G02",
+  "name": "rmyndharis/OpenWA",
+  "url": "https://github.com/rmyndharis/OpenWA",
+  "what": "自托管的 WhatsApp API 网关",
+  "install": "部署难度 中，需要 VPS 和一个 WhatsApp 账号",
+  "saved_at": "2026-10-21",
+  "deepdive": "done",
+  "pending": 20
+ }
+}
