@@ -1,0 +1,555 @@
+[
+{
+"repo": "NVIDIA/NOCA",
+"stars_total": 8490,
+"stars_today": 2494,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "google/GNM",
+"stars_total": 8138,
+"stars_today": 2300,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "deepseek-ai/3FS",
+"stars_total": 12089,
+"stars_today": 568,
+"stars_week": 830,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "kalil0321/reverse-api-engineer",
+"stars_total": 7671,
+"stars_today": 457,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "google/skills",
+"stars_total": 26687,
+"stars_today": 109,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "HKUDS/Vibe-Trading",
+"stars_total": 42360,
+"stars_today": 829,
+"stars_week": 1452,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "NVIDIA/garak",
+"stars_total": 12484,
+"stars_today": 1024,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "google-research/harness2",
+"stars_total": 32321,
+"stars_today": 516,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "alibaba/open-code-review",
+"stars_total": 59955,
+"stars_today": 55,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "openhackai/OpenHack",
+"stars_total": 4893,
+"stars_today": 1088,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "MengTo/Skills",
+"stars_total": 13104,
+"stars_today": 918,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "1jehuang/jcode",
+"stars_total": 23717,
+"stars_today": 336,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "twbs/bootstrap",
+"stars_total": 175362,
+"stars_today": 16,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+"stars_total": 167217,
+"stars_today": 415,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "fastrepl/anarlog",
+"stars_total": 13199,
+"stars_today": 803,
+"stars_week": 2079,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "earendil-works/pi",
+"stars_total": 128491,
+"stars_today": 310,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "Jakubantalik/transitions.dev",
+"stars_total": 7412,
+"stars_today": 110,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "vitejs/vite",
+"stars_total": 84757,
+"stars_today": 158,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "Leonxlnx/cinetic",
+"stars_total": 10350,
+"stars_today": 1932,
+"stars_week": 6203,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "hacksider/Deep-Live-Cam",
+"stars_total": 100596,
+"stars_today": 412,
+"stars_week": null,
+"on_page": "trending?since=daily"
+},
+{
+"repo": "sirkirby/unifi-mcp",
+"stars_total": 1452,
+"stars_today": 105,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "ZhuLinsen/daily_stock_analysis",
+"stars_total": 78542,
+"stars_today": 708,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "NVIDIA/TensorRT-LLM",
+"stars_total": 15341,
+"stars_today": 10,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "QwenLM/Qwen3-TTS",
+"stars_total": 15378,
+"stars_today": 79,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "lcy362/agnes-video-generator",
+"stars_total": 1314,
+"stars_today": 84,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "mvanhorn/last30days-skill",
+"stars_total": 86783,
+"stars_today": 336,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "MDX-Tom/gpt-instruct",
+"stars_total": 13056,
+"stars_today": 126,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "usestrix/strix",
+"stars_total": 81726,
+"stars_today": 206,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "K-Dense-AI/scientific-agent-skills",
+"stars_total": 61382,
+"stars_today": 154,
+"stars_week": null,
+"on_page": "trending/python?since=daily"
+},
+{
+"repo": "twobirdsfly/Hentai-Park",
+"stars_total": 24347,
+"stars_today": 1503,
+"stars_week": 9060,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "immich-app/immich",
+"stars_total": 123601,
+"stars_today": 213,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "tianma-if/edgeever",
+"stars_total": 4603,
+"stars_today": 50,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "elie222/rakazo",
+"stars_total": 12412,
+"stars_today": 102,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "chatfire-AI/huobao-drama",
+"stars_total": 18605,
+"stars_today": 28,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "vercel-labs/skills",
+"stars_total": 44702,
+"stars_today": 117,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "l0ng-ai/openidea",
+"stars_total": 16393,
+"stars_today": 227,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "sansan0/TrendRadar",
+"stars_total": 64658,
+"stars_today": 53,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "pascalorg/editor",
+"stars_total": 26718,
+"stars_today": 97,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "THU-MAIC/OpenMAIC",
+"stars_total": 48733,
+"stars_today": 302,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "anthropics/claude-code",
+"stars_total": 160134,
+"stars_today": 136,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "readest/readest",
+"stars_total": 27627,
+"stars_today": 53,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "ag-ui-protocol/ag-ui",
+"stars_total": 23764,
+"stars_today": 106,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "brijr/gui",
+"stars_total": 791,
+"stars_today": 81,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "colbymchenry/codegraph",
+"stars_total": 80858,
+"stars_today": 200,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "can1357/oh-my-pi",
+"stars_total": 41807,
+"stars_today": 136,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "stablyai/orca",
+"stars_total": 204751,
+"stars_today": 2978,
+"stars_week": null,
+"on_page": "trending/typescript?since=daily"
+},
+{
+"repo": "krahets/hello-algo",
+"stars_total": 133505,
+"stars_today": 38,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "sngyai/Sequoia-X",
+"stars_total": 9452,
+"stars_today": 62,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "maotoumao/MusicFree",
+"stars_total": 30235,
+"stars_today": 94,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "1c7/chinese-independent-developer",
+"stars_total": 62893,
+"stars_today": 23,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "xifangczy/cat-catch",
+"stars_total": 23792,
+"stars_today": 19,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "d2l-ai/d2l-zh",
+"stars_total": 83100,
+"stars_today": 26,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "ScottSloan/Bili23-Downloader",
+"stars_total": 10179,
+"stars_today": 46,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "Johnshall/Shadowrocket-ADBlock-Rules-Forever",
+"stars_total": 33143,
+"stars_today": 40,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "wangrongding/wechat-bot",
+"stars_total": 11640,
+"stars_today": 8,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "MaaAssistantArknights/MaaAssistantArknights",
+"stars_total": 25220,
+"stars_today": 14,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "ruanyf/weekly",
+"stars_total": 110927,
+"stars_today": 129,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "zizifn/edgetunnel",
+"stars_total": 9398,
+"stars_today": 9,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "Evil0ctal/Douyin_TikTok_Download_API",
+"stars_total": 22081,
+"stars_today": 26,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "higress-group/higress",
+"stars_total": 10024,
+"stars_today": 12,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "JoeanAmier/TikTokDownloader",
+"stars_total": 18272,
+"stars_today": 34,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "521xueweihan/GitHub520",
+"stars_total": 30791,
+"stars_today": 38,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "iDvel/rime-ice",
+"stars_total": 20845,
+"stars_today": 25,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "lizhipay/acg-faka",
+"stars_total": 6162,
+"stars_today": 8,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "AstrBotDevs/AstrBot",
+"stars_total": 48708,
+"stars_today": 49,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "RapidAI/RapidOCR",
+"stars_total": 8887,
+"stars_today": 9,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "521xueweihan/HelloGitHub",
+"stars_total": 197213,
+"stars_today": 311,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "ccfos/nightingale",
+"stars_total": 13597,
+"stars_today": 2,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "immersive-translate/immersive-translate",
+"stars_total": 20097,
+"stars_today": 19,
+"stars_week": null,
+"on_page": "trending?since=daily&spoken_language_code=zh"
+},
+{
+"repo": "openai/plugins",
+"stars_total": 12778,
+"stars_today": null,
+"stars_week": 3891,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "shanraisshan/claude-code-best-practice",
+"stars_total": 75164,
+"stars_today": null,
+"stars_week": 4857,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "BitterSecurity/Decepticon",
+"stars_total": 22579,
+"stars_today": null,
+"stars_week": 8514,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "danieldaeschle/rusty-teams",
+"stars_total": 3761,
+"stars_today": null,
+"stars_week": 2750,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "Ray-lea/Argus",
+"stars_total": 32793,
+"stars_today": null,
+"stars_week": 11237,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "google-gemini/gemini-skills",
+"stars_total": 7745,
+"stars_today": null,
+"stars_week": 2247,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "mattpocock/skills",
+"stars_total": 355401,
+"stars_today": null,
+"stars_week": 7815,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "commaai/openpilot",
+"stars_total": 66559,
+"stars_today": null,
+"stars_week": 2104,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "horizon-rust/horizon",
+"stars_total": 15747,
+"stars_today": null,
+"stars_week": 3261,
+"on_page": "trending?since=weekly"
+},
+{
+"repo": "0x4m4/hexstrike-ai",
+"stars_total": 16416,
+"stars_today": null,
+"stars_week": 1794,
+"on_page": "trending?since=weekly"
+}
+]
