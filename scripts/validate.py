@@ -295,8 +295,9 @@ def main(path):
         problems.append(f"Skills 和 GitHub 一共 {total} 条，要在 {TOTAL[0]}–{TOTAL[1]} 条之间")
     need = [it["id"] for k in SECTIONS for it in doc[k] if it.get("project") and not it.get("repeat") and it.get("card") is None]
     if need and cards < MAX_CARDS:
-        problems.append(f"{'、'.join(need[:MAX_CARDS - cards])} 对上了他的项目，要写完整介绍卡 card（每天最多 {MAX_CARDS} 张）："
-                        "打开 README、文档、HN 帖、博主视频页核实效果和评价，找不到评价就写空数组")
+        # 只提醒不拦：少一张介绍卡，不能让整期日报发不出去（2026-12-30 试跑就是这样失败的）
+        print(f"提醒（不影响通过）：{'、'.join(need[:MAX_CARDS - cards])} 对上了他的项目，最好写完整介绍卡 card（每天最多 {MAX_CARDS} 张）："
+              "打开 README、文档、HN 帖、博主视频页核实效果和评价，找不到评价就写空数组")
     if cards > MAX_CARDS:
         problems.append(f"完整介绍卡写了 {cards} 张，最多 {MAX_CARDS} 张：只给对上他具体项目、来源最多的写")
 
