@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-30-S01",
+ "date": "2026-12-30",
+ "type": "skills",
+ "library": "工具库",
+ "status": "待试",
+ "saved_at": "2026-12-30T09:01:49+00:00",
+ "item": {
+  "name": "impeccable",
+  "url": "https://skills.sh/pbakaus/impeccable/impeccable",
+  "on": [
+   "GitHub 日榜",
+   "Skills 话题",
+   "skills.sh 总榜"
+  ],
+  "repo": "pbakaus/impeccable",
+  "stars_total": 133346,
+  "license": "Apache-2.0",
+  "license_tier": "能托管来卖",
+  "installs": 519700,
+  "install": "npx skills add pbakaus/impeccable --skill impeccable -a claude-code",
+  "brief": "让 AI 做出不土的前端界面的设计技能包",
+  "what": "一套设计词汇技能：用 polish、bolder 调整界面，用 critique、audit 评审，专门抓 AI 生成界面那种千篇一律的味道。支持 Claude Code、Codex、Gemini CLI 等。skills.sh 总榜安装量约 52 万，非常高。做官网、落地页、仪表盘时直接说 /impeccable 即可。",
+  "uses": [
+   {
+    "area": "创业",
+    "how": "外贸官网和落地页出稿后用 critique 和 polish 过一遍，提升专业感"
+   },
+   {
+    "area": "工作",
+    "how": "ai-radar 网站页面的排版和细节检查"
+   }
+  ],
+  "project": "外贸官网",
+  "safety": "绿",
+  "setup": "项目根目录运行 `npx impeccable install`，重载后输入 /impeccable init",
+  "images": [
+   "https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/images/readme-without.webp",
+   "https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/images/readme-with.webp"
+  ],
+  "hot": "长期热门",
+  "works_with": "Claude Code",
+  "popularity_note": "★ 133,346，519,700 次安装",
+  "value": "高",
+  "id": "S01"
+ },
+ "deepdive": "pending"
+}
