@@ -87,11 +87,14 @@ class Skills(Case):
             self.assertIn(w, note)
         self.assertEqual((self.lib / "demo/完整介绍.md").read_text("utf-8"), "深挖")
         (self.lib / "demo/来源说明.md").write_text("旧名字")
+        rec = json.loads((self.lib / ".installed.json").read_text("utf-8"))
+        rec["demo"]["at"] = "2026-01-02T03:04:05"
+        (self.lib / ".installed.json").write_text(json.dumps(rec), "utf-8")
         self.assertTrue(self.said[-1][1].startswith("装好：demo"))
         radar.do_skill(self.item(), "2026-12-30-S01", ar)
         self.assertTrue(self.said[-1][1].startswith("已经是最新：demo"))
         self.assertFalse((self.lib / "demo/来源说明.md").exists())
-        self.assertTrue((self.lib / "demo/说明.txt").exists())
+        self.assertIn("2026-01-02 03:04 装的", (self.lib / "demo/说明.txt").read_text("utf-8-sig"))
 
     def test_update_keeps_old_and_prunes_dead_links(self):
         radar.do_skill(self.item(), "a", self.pack({"SKILL.md": SKILL.format("demo")}))

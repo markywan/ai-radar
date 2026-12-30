@@ -418,6 +418,8 @@ def write_note(folder, title, it, fid, how, extra=(), own=""):
 def install_one(ar, s, it, repo, fid, lib, dirs, safety, warn, multi):
     dest = lib / s["name"]
     now = dt.datetime.now()
+    rec_p = lib / ".installed.json"
+    rec = json.loads(rec_p.read_text("utf-8")) if rec_p.exists() else {}
     with tempfile.TemporaryDirectory(dir=lib, prefix=".new-") as t:
         new = Path(t) / s["name"]
         new.mkdir()
@@ -426,6 +428,7 @@ def install_one(ar, s, it, repo, fid, lib, dirs, safety, warn, multi):
         brief = s["description"][:120] if multi else it.get("brief") or s["description"][:120]
         if dest.exists() and same_tree(dest, new):
             state = "已经是最新"
+            now = dt.datetime.fromisoformat((rec.get(s["name"]) or {}).get("at") or now.isoformat())  # 没变就留着原来的安装时间
         else:
             state = "装好"
             if dest.exists():  # 旧版不删，挪到旁边
@@ -439,8 +442,6 @@ def install_one(ar, s, it, repo, fid, lib, dirs, safety, warn, multi):
         write_note(dest, s["name"], it, fid, [x for x in how if x],
                    [safety, *[f"提醒过：{w}" for w in warn], f"版本 {ar.commit or '未知'}" + (f"，在仓库的 {s['folder']}" if s["folder"] else ""), f"{now:%Y-%m-%d %H:%M} 装的"],
                    own=s["description"] if multi else "")
-    rec_p = lib / ".installed.json"
-    rec = json.loads(rec_p.read_text("utf-8")) if rec_p.exists() else {}
     rec[s["name"]] = {"name": s["name"], "brief": brief, "repo": repo, "folder": s["folder"], "commit": ar.commit, "id": fid,
                       "safety": safety, "at": now.isoformat(timespec="seconds")}
     rec_p.write_text(json.dumps(rec, ensure_ascii=False, indent=1), "utf-8")
