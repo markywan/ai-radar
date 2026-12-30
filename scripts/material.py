@@ -513,4 +513,4 @@ def main(path, only_shortlist=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[-1], "--shortlist" in sys.argv)
+    main(next(a for a in sys.argv[1:] if not a.startswith("--")), "--shortlist" in sys.argv)

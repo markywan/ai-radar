@@ -313,6 +313,30 @@ def favorite_nudge():
             "saved_at": (f.get("saved_at") or "")[:10], "deepdive": f.get("deepdive"), "pending": len(pending)}
 
 
+def saved(date):
+    """这一天的日报里已经收藏过的条目：{编号: 收藏时的那条}。同一天重跑日报时，收藏过的原样留在日报里、编号不变，
+    不然收藏和深挖报告会对到别的条目上（2026-12-30：重跑前他已经收藏了 3 条）。
+    data/raw/saved/ 是 daily.yml 在拼日报前取的最新收藏（写日报的十几分钟里可能又收藏了新的）。"""
+    out = {}
+    for root in (ROOT / "data/raw/saved", ROOT):
+        for p in sorted((root / "data/favorites").glob(f"{date}-[SG][0-9][0-9].json")):
+            try:
+                it = json.loads(p.read_text("utf-8")).get("item") or {}
+            except (OSError, ValueError):
+                continue
+            if it.get("name") and it.get("url"):
+                out.setdefault(p.stem[len(date) + 1:], it)
+    return out
+
+
+def number(items, prefix, kept):
+    """编号：收藏过的用原编号，其余从 01 往下排，跳过收藏占用的。"""
+    mine = {it["url"]: i for i, it in kept.items() if i.startswith(prefix)}
+    free = (i for i in (f"{prefix}{n:02d}" for n in range(1, 1000)) if i not in kept)
+    for it in items:
+        it["id"] = mine.pop(it.get("url"), None) or next(free)
+
+
 def main(path, final=False):
     p = Path(path)
     doc = json.loads(p.read_text("utf-8"))
@@ -331,20 +355,21 @@ def main(path, final=False):
             problems.append(f"{old} 栏目不用了（2026-11-29 起只写 GitHub 和 Skills 榜单），脚本已经删掉")
         doc.pop(old, None)
 
-    total, cards = 0, 0
+    total, cards, kept = 0, 0, saved(date)
     for key, (prefix, hi) in SECTIONS.items():
         items = doc.get(key) or []
         doc[key] = items
         if len(items) > hi:
             problems.append(f"{key} 有 {len(items)} 条，最多 {hi} 条")
-        for n, it in enumerate(items, 1):
-            it["id"] = f"{prefix}{n:02d}"
+        number(items, prefix, kept)
+        for it in items:
             check_item(key, it, problems)
             cards += it.get("card") is not None and not it.get("repeat")
         total += len(items)
     if not TOTAL[0] <= total <= TOTAL[1]:
         problems.append(f"Skills 和 GitHub 一共 {total} 条，要在 {TOTAL[0]}–{TOTAL[1]} 条之间")
-    need = [it["id"] for k in SECTIONS for it in doc[k] if it.get("project") and not it.get("repeat") and it.get("card") is None]
+    need = [it["id"] for k in SECTIONS for it in doc[k] if it.get("project") and not it.get("repeat") and it.get("card") is None
+            and it["id"] not in kept]
     if need and cards < MAX_CARDS:
         # 只提醒不拦：少一张介绍卡，不能让整期日报发不出去（2026-12-30 试跑就是这样失败的）
         print(f"提醒（不影响通过）：{'、'.join(need[:MAX_CARDS - cards])} 对上了他的项目，最好写完整介绍卡 card（每天最多 {MAX_CARDS} 张）："

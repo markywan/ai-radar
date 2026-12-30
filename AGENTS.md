@@ -31,6 +31,7 @@
 
 ## 格式契约
 
+- 同一天重跑日报：当天已经收藏的条目原样留下、编号不变，别的条目不占它的编号（`validate.py` 的 `saved`、`number`），收藏和深挖靠「日期-编号」对条目，乱了就会对错。
 - 2026-12-31 起多了 `needs_today`（今天重点找的方向）和每条的 `need`（方向名或「其他」，名单以 `config/sources.json` 为准）；网站看到 `needs_today` 就按方向分组，更早的日报照原样显示。
 - 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`uses.area` 只能是生活/工作/创业/宣传/科技，`hot`、`on`、`safety`、介绍卡的 `reviews.kind`）、链接、`what` 至少 40 字。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
 - 2026-11-29 起的日报带 `"format": 4`（`validate.py` 写）。11-26 到 11-28 是 `format: 3`（机会池版：`today`、`opportunities`、`trending_brief`），11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验；网站顶栏去掉了「池子」，老日报里的「看整个池子」链接还能进。
