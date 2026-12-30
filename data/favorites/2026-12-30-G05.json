@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-30-G05",
+ "date": "2026-12-30",
+ "type": "tools",
+ "library": "工具库",
+ "status": "待试",
+ "saved_at": "2026-12-30T15:18:55+00:00",
+ "item": {
+  "name": "Mole（Mac 清理工具）",
+  "url": "https://github.com/tw93/Mole",
+  "on": [
+   "按方向找",
+   "开源替代品清单"
+  ],
+  "repo": "tw93/Mole",
+  "stars_total": 79473,
+  "license": "GPL-3.0",
+  "license_tier": "能托管来卖",
+  "need": "个人效率",
+  "brief": "一条 mo 命令清理缓存、卸载应用、查看磁盘和系统状态",
+  "what": "开源 Mac 清理工具：深度清理系统缓存和日志、卸载应用并清掉残留、终端里分析磁盘大文件、系统优化、实时监控。把 CleanMyMac、AppCleaner、DaisyDisk 的日常功能放进一个命令，另有原生 Mac App。",
+  "uses": [
+   {
+    "area": "生活",
+    "how": "Mac 空间不够时一键找出大文件、清缓存"
+   },
+   {
+    "area": "科技",
+    "how": "开发缓存很多时定期清理"
+   }
+  ],
+  "safety": "黄",
+  "risk_brief": "会删除文件，需谨慎",
+  "safety_note": "结论：口碑好但有删除操作。依据：工具会清理系统缓存、卸载应用。防范：先用预览模式看清要删什么，重要数据先备份。",
+  "setup": "brew install mole，运行 mo",
+  "install": "brew install mole",
+  "images": [
+   "https://raw.githubusercontent.com/tw93/Mole/HEAD/docs/img/big-mole.png",
+   "https://raw.githubusercontent.com/tw93/Mole/HEAD/docs/img/mole-love.png"
+  ],
+  "why_today": "老牌项目，还在更新",
+  "id": "G05"
+ },
+ "deepdive": null
+}
