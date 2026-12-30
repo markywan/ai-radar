@@ -160,9 +160,69 @@
    "days_on_list": 3,
    "repeat": {
     "first": "2026-12-26",
-    "change": "今日又 +1295 星，7 天 +3413"
+    "change": "今日又 +1295 星，7 天 +3413",
+    "from": "2026-12-25-G01"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "自建 AI 新闻雷达，出中英文日报并推飞书",
+   "what": "多来源抓取（HN、RSS、Reddit、GitHub 等），AI 打分去重，生成中英文每日简报，可发布到 GitHub Pages，用 webhook 推飞书、钉钉。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "和 ai-radar 做同一件事，可参考它的打分去重和飞书推送写法"
+    },
+    {
+     "area": "创业",
+     "how": "给外贸客户做行业简报，当通讯内容来源"
+    }
+   ],
+   "setup": "Python 3.11+，`uv sync` 后 `uv run horizon-wizard`；要一个 AI 模型 Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要 AI Key，Twitter 要 Apify",
+   "safety_note": "只看了 README。需要模型 API Key，部分来源要第三方凭证。防范：Key 放环境变量，不提交仓库。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 的摘要和打分环节参考",
+     "ai-radar 的飞书 webhook 推送对照",
+     "给外贸客户出每日行业简报"
+    ],
+    "how": [
+     "按处理档（tech-news 等）设不同打分规则",
+     "分数阈值加话题去重和配额",
+     "输出 Markdown、Pages 站点、邮件和多种 webhook"
+    ],
+    "example": "`uv run horizon-wizard` 生成配置后 `uv run horizon --hours 24`",
+    "effect": [
+     {
+      "text": "README 列出的来源：HN、RSS、Reddit、Telegram、GitHub、GDELT、Google News，推送含飞书",
+      "url": "https://github.com/Thysrael/Horizon"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Python 3.11+、uv、AI 模型 Key",
+     "where": "GitHub Actions（README 提供工作流）",
+     "cost": "按模型用量，约几美元每月（推断）"
+    },
+    "steps": [
+     "克隆仓库，`uv sync`",
+     "`uv run horizon-wizard` 生成 data/config.json",
+     "在 .env 填模型 Key",
+     "`uv run horizon` 跑一次看输出",
+     "要定时就启用 Actions 工作流"
+    ],
+    "fit": "ai-radar 现在靠 Claude 一次写完，Horizon 的分档打分和话题去重可借来做抓取后的预筛；不建议整体替换。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/overview_en.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/one_news_en.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/terminal_log.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/feishu_en.png"
+   ]
   },
   {
    "name": "ui-ux-pro-max-skill",
@@ -178,9 +238,66 @@
    "days_on_list": 5,
    "repeat": {
     "first": "2026-12-25",
-    "change": "在榜第 5 天，今日 +1280 星"
+    "change": "在榜第 5 天，今日 +1280 星",
+    "from": "2026-12-24-S01"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "给网页出配色、字体、落地页版式的设计库",
+   "what": "把 194 套配色、74 组字体搭配、80 种界面风格、141 条 UX 规则做成可检索的技能，Claude 写页面前先查它，少出千篇一律的界面。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网的落地页、询盘表单版式，让 Claude 先按行业出一套设计方案"
+    },
+    {
+     "area": "宣传",
+     "how": "给汇报 PPT、社媒图配色和字体搭配"
+    }
+   ],
+   "install": "`/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要在本机跑 Python 脚本",
+   "safety_note": "会在 shell 里运行 `search.py`，README 称只用标准库、不联网、不要密钥。防范：装之前先读一遍 scripts 目录，只在项目目录里用。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网的首页和产品页版式",
+     "投标方案、汇报 PPT 的配色与字体",
+     "ai-radar 网站（web/）换一套更清爽的样式"
+    ],
+    "how": [
+     "按产品类型生成设计系统：风格、配色、字体、落地页结构",
+     "内置 UX 规则和反面案例，写页面时自动对照",
+     "覆盖 22 种技术栈的写法"
+    ],
+    "example": "对 Claude 说：「用 ui-ux-pro-max 给一个做工业阀门出口的外贸官网出设计方案，再写首页」",
+    "effect": [
+     {
+      "text": "README 给出的规模：194 套配色、74 组字体、141 条 UX 规则",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3、Claude Code",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Claude Code 里运行 `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`",
+     "再运行 `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`",
+     "对 Claude 说上面的示例，看它是否先调用技能再写页面"
+    ],
+    "fit": "接到外贸官网：先出设计方案再写页面，替换自己挑配色字体这一步，省来回改版式的时间。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/HEAD/screenshots/website.png",
+    "https://cdn.nextlevelbuilder.io/skills/3dviz/harness-village.gif"
+   ]
   },
   {
    "name": "reverse-api-engineer",
@@ -196,9 +313,31 @@
    "days_on_list": 6,
    "repeat": {
     "first": "2026-12-26",
-    "change": "在榜第 6 天，今日 +1377 星"
+    "change": "在榜第 6 天，今日 +1377 星",
+    "from": "2026-12-22-G03"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "浏览网站，自动生成它用的 API 客户端",
+   "what": "你给网址和目标，浏览器（人或 AI 驱动）访问时抓流量存成 HAR，再让模型读流量写出 Python 等语言的 API 客户端。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 ai-radar 抓没有官方接口的榜单页，省去手翻 DevTools"
+    },
+    {
+     "area": "创业",
+     "how": "外贸里抓公开的招标、供应商列表前先摸清它的接口"
+    }
+   ],
+   "setup": "`pip install reverse-api-engineer`，Python 3.11+，要配一个模型的 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "浏览器自动化，抓取要守站点条款",
+   "safety_note": "会驱动浏览器并读取网络流量，登录态的请求可能带出 Cookie。防范：不要在登录自己重要账号的浏览器里用；抓取前看目标站的服务条款。",
+   "images": [
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/HEAD/assets/rae-desktop-demo.gif"
+   ]
   },
   {
    "name": "cinetic",
@@ -214,9 +353,27 @@
    "days_on_list": 3,
    "repeat": {
     "first": "2026-12-26",
-    "change": "IT咖啡馆本周推荐，7 天 +7955 星"
+    "change": "IT咖啡馆本周推荐，7 天 +7955 星",
+    "from": "2026-12-26-S02"
    },
-   "id": "G07"
+   "id": "G07",
+   "brief": "让 Claude 用代码做产品发布短片",
+   "what": "动效设计 Skill：给一份发布、功能演示的简报，agent 写脚本、做动画、对音乐、检查导出，产出视频和可改的代码。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网和 ai-radar 做 30 秒产品演示片"
+    }
+   ],
+   "install": "`npx skills add Leonxlnx/cinetic --skill cinetic-studio`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "建仓不到 3 个月，会写文件渲染视频",
+   "safety_note": "未逐行读 SKILL.md，只看了 README。会在本地生成并渲染代码、写导出文件。防范：先在空目录试，不放凭证，看过脚本再跑渲染。",
+   "images": [
+    "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif"
+   ]
   },
   {
    "name": "anarlog",
@@ -232,9 +389,30 @@
    "days_on_list": 4,
    "repeat": {
     "first": "2026-12-22",
-    "change": "IT咖啡馆本周再推，7 天 +3435 星"
+    "change": "IT咖啡馆本周再推，7 天 +3435 星",
+    "from": "2026-12-22-G01"
    },
-   "id": "G08"
+   "id": "G08",
+   "brief": "不拉机器人进会的本地 AI 会议纪要",
+   "what": "开源版 Granola。听本机音频做转写，笔记存本地 SQLite，不往会议里派机器人；可以自带模型密钥（BYOK），桌面端 Rust 写成。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "开会时自动出纪要和待办，替代手写会议纪要，音频不用上传别人的服务器"
+    },
+    {
+     "area": "生活",
+     "how": "线上课程、英语听力当笔记用，转写后留本地"
+    }
+   ],
+   "setup": "官网下载桌面端安装；转写可在本机跑，要云端模型时自带 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要读系统音频和麦克风权限",
+   "safety_note": "桌面应用，需要系统音频和麦克风授权，笔记存本地。我只看了 README，没读源码。防范：先用本机转写，不填云端密钥；只在自己的会议上用，录音前告知对方。",
+   "images": [
+    "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/assets/readme/anarlog-2.0-demo.gif"
+   ]
   }
  ],
  "youtube": [

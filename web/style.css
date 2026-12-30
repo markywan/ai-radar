@@ -211,6 +211,13 @@ code { font-family: var(--mono); font-size: .86em; background: var(--sunk); bord
 /* 工具和 Skills：封面图靠右，名字和一句话绕着它排，热度和用途行在图下面通栏 */
 .item .row-h { display: block; }
 .item .row-h > .brief { margin-top: 3px; }
+.item .row-h > .intro { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.item.open .row-h > .intro { display: none; }
+/* 2026-12-30：新版条目的示意图放大。手机上是名字上方的通栏横图，宽屏上右侧加宽 */
+.item[data-area] .row-h > .thumb { float: none; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 10px; }
+@media (min-width: 640px) {
+  .item[data-area] .row-h > .thumb { float: right; width: 240px; margin: 3px 0 8px 16px; }
+}
 .item .row-h > .m { margin-top: 7px; }
 .item .row-h > .areas { margin-top: 6px; }
 .thumb {

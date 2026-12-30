@@ -214,12 +214,17 @@ def item_line(it):
     name = re.sub(r"[\[\]]", "", str(it.get("name") or it.get("repo") or ""))
     tag = "⭐ " if it.get("card") else ""
     if it.get("repeat"):
-        return f"· {tag}[{name}]({it['url']})　<font color='grey'>在榜：{clean(it['repeat'].get('change'))}</font>"
+        intro = clean(it.get("brief") or it.get("what"))  # carry_over.py 从第一次写它那天沿用的一句话
+        return (f"· {tag}[{name}]({it['url']})　" + (f"{intro}　" if intro else "")
+                + f"<font color='grey'>在榜：{clean(it['repeat'].get('change'))}</font>")
     nums = "，".join(x for x in [f"今日 +{it['stars_today']:,}" if it.get("stars_today") is not None else "",
                                 f"{it['installs']:,} 安装" if it.get("installs") is not None else ""] if x)
     areas = "·".join(dict.fromkeys(u.get("area", "") for u in it.get("uses") or [] if isinstance(u, dict))) or it.get("area", "")
     return (f"· {tag}[{name}]({it['url']})　{areas}｜{clean(it.get('brief') or it.get('what'))}"
             + (f"　<font color='grey'>{nums}</font>" if nums else ""))
+
+
+CARD_NEW, CARD_REPEAT = 15, 5
 
 
 def daily_card_v4(date, doc):
@@ -241,8 +246,15 @@ def daily_card_v4(date, doc):
         f"读完约 {st['read_minutes']} 分钟" if st.get("read_minutes") else ""] if x)))
     for title, lst in (("Skills 榜", skills), ("GitHub 榜", tools)):
         if lst:
+            # 2026-12-30 起一天可能上百条，飞书卡片有大小上限：新的最多列 CARD_NEW 条、连续在榜 CARD_REPEAT 条，其余在网站看
+            fresh = [it for it in lst if not it.get("repeat")]
+            again = [it for it in lst if it.get("repeat")]
+            rows = [item_line(it) for it in fresh[:CARD_NEW] + again[:CARD_REPEAT]]
+            rest = len(lst) - len(rows)
+            if rest:
+                rows.append(f"<font color='grey'>还有 {rest} 条，打开日报看</font>")
             els.append({"tag": "hr"})
-            els.append(md(f"**{title}**（{len(lst)}）\n" + "\n".join(item_line(it) for it in lst)))
+            els.append(md(f"**{title}**（新 {len(fresh)}，连续在榜 {len(again)}）\n" + "\n".join(rows)))
     yt = doc.get("youtube") or []
     if yt:
         els.append({"tag": "hr"})

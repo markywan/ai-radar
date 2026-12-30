@@ -20,27 +20,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FORMAT = 4
 # 栏目键: (编号前缀, 数量上限)。键名沿用 tools、skills，收藏和深挖（favorite.py、Worker）不用改
-SECTIONS = {"skills": ("S", 20), "tools": ("G", 25)}
-TOTAL = (3, 35)          # 两块加起来留多少条：宁少勿滥，超过 35 条说明没筛
+SECTIONS = {"skills": ("S", 99), "tools": ("G", 99)}   # 编号两位数，每块最多 99 条
+TOTAL = (3, 198)         # 2026-12-30 仓库主人：「需要精，多也没关系」，范围放宽，不再卡 35 条
 MAX_CARDS = 5            # 完整介绍卡每天最多几张
-AREAS = {"生活", "工作", "创业", "宣传"}
+AREAS = {"生活", "工作", "创业", "宣传", "科技"}
 SETUP = {"一行装好", "半小时", "要服务器"}   # 介绍卡 deploy.level
 HOT = {"新晋热门", "长期热门"}
-ON = {"skills.sh 趋势", "skills.sh Hot", "skills.sh 总榜", "Skills 话题", "GitHub 日榜", "GitHub 周榜", "中文日榜",
+ON = {"skills.sh 趋势", "skills.sh Hot", "skills.sh 总榜", "Skills 话题", "GitHub 日榜", "GitHub 周榜", "GitHub 月榜", "中文日榜",
       "Trendshift", "HelloGitHub", "阮一峰周刊", "Github Awesome", "IT咖啡馆", "AI LABS", "洛克船长", "HN", "X",
       "anthropics/skills", "ClaudeMarketplaces"}
 REVIEW_KINDS = {"好评", "差评", "坑", "讨论"}
 SAFETY = {"绿", "黄", "红"}
 CLICHES = ("降本增效", "赋能", "具有重要意义", "一站式", "全方位", "助力企业", "颠覆")
 URL = re.compile(r"^https?://[^\s<>\"']+$")
-MAX_WIDTH = 9000         # 全文字数上限（中文算 1，英文数字算 0.5），介绍卡算在内
+MAX_WIDTH = 60000        # 全文字数上限（中文算 1，英文数字算 0.5），只防写飞了
+MIN_WHAT = 40            # what 至少这么长：只看名字看不出是什么（2026-12-30 仓库主人）
 READ_SPEED = 500         # 每分钟读多少字，算「读完约 N 分钟」
 # 字数上限：(字段, 上限)
-LIMITS = {"brief": 26, "what": 100, "why_today": 20, "popularity_note": 30, "setup": 60, "risk_brief": 30, "safety_note": 200}
+LIMITS = {"brief": 26, "what": 160, "why_today": 20, "popularity_note": 30, "setup": 60, "risk_brief": 30, "safety_note": 200}
 # 不算进阅读量的字段：链接、编号、枚举值、数字
-SKIP_KEYS = {"url", "id", "repo", "published", "safety", "hot", "works_with", "on", "area", "license", "license_tier", "images",
+SKIP_KEYS = {"value", "why", "assembled", "url", "id", "repo", "published", "safety", "hot", "works_with", "on", "area", "license", "license_tier", "images",
              "stars_total", "stars_today", "stars_7d", "installs", "days_on_list", "generated_at", "date", "name",
-             "format", "stats", "dropped", "nudge", "install", "safety_note", "level", "kind", "channel", "first"}
+             "format", "stats", "dropped", "nudge", "install", "safety_note", "level", "kind", "channel", "first", "from"}
 
 
 def plain(s):
@@ -140,6 +141,8 @@ def check_item(key, it, problems):
         problems.append(f"{i} 连续在榜的也要写 area（{'/'.join(sorted(AREAS))}），网站按它筛")
     if it.get("area") and it["area"] not in AREAS:
         problems.append(f"{i} 的 area 只能是 {'/'.join(sorted(AREAS))}：对哪一类都没帮助的不放")
+    if repeat:
+        return  # 介绍是 carry_over.py 从第一次写它的那天抄来的，那天已经校验过
     uses = it.get("uses")
     if uses is not None:
         if not isinstance(uses, list) or not 1 <= len(uses) <= 2:
@@ -163,6 +166,8 @@ def check_item(key, it, problems):
     for f, n in LIMITS.items():
         if it.get(f) and width(it[f]) > n:
             problems.append(f"{i} 的 {f} 要在 {n} 字以内：{short(it[f], 24)}")
+    if not repeat and it.get("what") and width(it["what"]) < MIN_WHAT:
+        problems.append(f"{i} 的 what 太短（至少 {MIN_WHAT} 字）：写清它是做什么的、怎么用、和常见做法比好在哪")
     for f in ("brief", "why_today", "risk_brief"):
         if "**" in str(it.get(f) or ""):
             problems.append(f"{i} 的 {f} 不加粗")
@@ -280,14 +285,14 @@ def main(path):
         items = doc.get(key) or []
         doc[key] = items
         if len(items) > hi:
-            problems.append(f"{key} 有 {len(items)} 条，最多 {hi} 条：帮助不大、拿不准的删掉")
+            problems.append(f"{key} 有 {len(items)} 条，最多 {hi} 条")
         for n, it in enumerate(items, 1):
             it["id"] = f"{prefix}{n:02d}"
             check_item(key, it, problems)
-            cards += it.get("card") is not None
+            cards += it.get("card") is not None and not it.get("repeat")
         total += len(items)
     if not TOTAL[0] <= total <= TOTAL[1]:
-        problems.append(f"Skills 和 GitHub 一共 {total} 条，要在 {TOTAL[0]}–{TOTAL[1]} 条之间：只留对他生活、工作、创业、宣传有帮助的")
+        problems.append(f"Skills 和 GitHub 一共 {total} 条，要在 {TOTAL[0]}–{TOTAL[1]} 条之间")
     need = [it["id"] for k in SECTIONS for it in doc[k] if it.get("project") and not it.get("repeat") and it.get("card") is None]
     if need and cards < MAX_CARDS:
         problems.append(f"{'、'.join(need[:MAX_CARDS - cards])} 对上了他的项目，要写完整介绍卡 card（每天最多 {MAX_CARDS} 张）："
@@ -315,6 +320,8 @@ def main(path):
 
     for key in SECTIONS:
         for it in doc[key]:
+            if it.get("repeat"):
+                continue
             text = json.dumps({k: v for k, v in it.items() if k not in ("url", "repo", "card")}, ensure_ascii=False)
             hit = [c for c in CLICHES if c in text]
             if hit:
@@ -323,7 +330,10 @@ def main(path):
     # 过滤掉的：素材里的榜单条目减去留下的，脚本算，不用模型写
     stats = doc.setdefault("stats", {})
     raw_path = ROOT / "data/raw" / f"{date}.json"
-    if raw_path.is_file():
+    if doc.get("assembled"):  # merge.py 拼的：过滤名单（带原因）已经在里面
+        stats["dropped"] = len(doc.get("dropped") or [])
+        stats["scanned"] = total + stats["dropped"]
+    elif raw_path.is_file():
         raw = json.loads(raw_path.read_text("utf-8"))
         cand = candidates(raw)
         kept = kept_keys(doc)
@@ -342,7 +352,9 @@ def main(path):
     else:
         doc.pop("nudge", None)
 
-    w = text_width({k: doc.get(k) for k in ("headline", "skills", "tools", "youtube", "dropped_note")})
+    # 连续在榜的只算 repeat：介绍是从第一次那天抄来的，不算新写的字
+    fresh = {k: [{"repeat": it["repeat"]} if it.get("repeat") else it for it in doc[k]] for k in SECTIONS}
+    w = text_width({"headline": doc.get("headline"), **fresh, "youtube": doc.get("youtube"), "dropped_note": doc.get("dropped_note")})
     stats["kept"] = total
     stats["selected"] = total
     stats["cards"] = cards

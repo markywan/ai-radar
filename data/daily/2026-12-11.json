@@ -182,9 +182,30 @@
    "stars_total": 36032,
    "repeat": {
     "first": "2026-12-10",
-    "change": "星数 35.5k→36k，今日 +438"
+    "change": "星数 35.5k→36k，今日 +438",
+    "from": "2026-12-10-S02"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "把工具输出挡在上下文外，省 Claude Code 上下文",
+   "what": "本地插件，工具输出放进沙箱和 SQLite 索引，只把摘要给模型。README 称 36 项基准输出体积中位数降 **99.4%**（自测）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "长会话里跑抓取、日志类命令时少撑爆上下文，ai-radar 跑脚本调试时用得上。"
+    }
+   ],
+   "install": "`claude plugin marketplace add mksglu/context-mode` 再 `claude plugin install context-mode@context-mode`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION（README 为 Elastic License 2.0）",
+   "safety": "黄",
+   "risk_brief": "沙箱工具在本机以你的权限执行代码",
+   "safety_note": "数据留本地、README 称零遥测；但 `ctx_execute` 以你的用户权限跑代码。防范：保持 Claude Code 的权限确认不关，不开付费 Gateway。需要 Node 24.15+。",
+   "images": [
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/stargazers-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-saving-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-flow-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/gateway/live.webp"
+   ]
   },
   {
    "name": "marketingskills",
@@ -197,9 +218,61 @@
    "stars_total": 65701,
    "repeat": {
     "first": "2026-12-08",
-    "change": "仍在 Skills 话题，无明显变化"
+    "change": "仍在 Skills 话题，无明显变化",
+    "from": "2026-12-03-S01"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "53 个营销技能：SEO、文案、冷邮件、定价",
+   "what": "一组 Markdown 技能，教 Claude 做营销：`seo-audit`、`ai-seo`、`programmatic-seo`、`cold-email`、`copywriting`、`pricing` 等，MIT 许可，也支持 Codex、Cursor。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 `seo-audit`、`ai-seo` 查问题，`cold-email` 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "`social`、`copywriting` 给口播视频写多平台文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网做一次 SEO 和 AI 搜索可见度体检",
+     "外贸官网的多语言落地页文案",
+     "商务英语口播视频的多平台发布文案"
+    ],
+    "how": [
+     "`seo-audit`、`ai-seo`、`schema` 按清单检查页面",
+     "`cold-email`、`copywriting` 按框架写开发信和文案",
+     "`marketing-plan` 把以上串成计划"
+    ],
+    "example": "对 Claude 说：用 seo-audit 技能检查我的外贸官网首页，列出前 5 个要改的点",
+    "effect": [
+     {
+      "text": "README 列出 53 个技能，覆盖 SEO、文案、冷邮件、定价等，仓库 6.4 万星、1689 次提交",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac 的 Claude Code",
+     "cost": "免费"
+    },
+    "steps": [
+     "在项目目录运行 `npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+     "重开 Claude Code",
+     "说「用 seo-audit 检查 <官网网址>」",
+     "按输出改页面，再用 `cold-email` 写一封开发信"
+    ],
+    "fit": "接到外贸官网：先用 seo-audit 和 ai-seo 出一份体检单，再用 cold-email 补开发信，省掉自己搭检查清单。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "last30days-skill",
@@ -212,9 +285,31 @@
    "stars_total": 83352,
    "repeat": {
     "first": "2026-12-04",
-    "change": "仍在 Skills 话题，无明显变化"
+    "change": "仍在 Skills 话题，无明显变化",
+    "from": "2026-11-30-S02"
    },
-   "id": "S07"
+   "id": "S07",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "huashu-design",
@@ -227,9 +322,68 @@
    "stars_total": 32100,
    "repeat": {
     "first": "2026-12-08",
-    "change": "仍在 Skills 话题，无明显变化"
+    "change": "仍在 Skills 话题，无明显变化",
+    "from": "2026-12-08-S01"
    },
-   "id": "S08"
+   "id": "S08",
+   "brief": "一句话出网页、PPT、小红书图文",
+   "what": "HTML 原生设计 skill：输出单文件网页、可编辑 PPTX、小红书 3:4 图文、App Store 宣传图、MP4/GIF 动画。先给六个方向挑三个，再做 6 维度自评。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 用它出可编辑 PPTX，省掉排版"
+    },
+    {
+     "area": "宣传",
+     "how": "给外贸官网出落地页，给自媒体出小红书图文"
+    }
+   ],
+   "install": "`npx skills add alchaincyf/huashu-design`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会跑脚本和 Playwright，读写本地文件",
+   "safety_note": "没读 SKILL.md 全文，依据 README：含 scripts 目录、用 Playwright 点击测试、导出要 Chrome。防范：先在空目录试，不给云端生图 Key。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "汇报 PPT：一句话生成 HTML 幻灯片并导出可编辑 PPTX",
+     "投标方案的封面和信息图导出 PDF",
+     "外贸官网首页原型"
+    ],
+    "how": [
+     "单文件 HTML 网页和 App 原型",
+     "HTML 幻灯片导出保留文本框的 PPTX",
+     "92 种带样张的风格库"
+    ],
+    "example": "对 Claude 说：用 huashu-design 做 12 页英文产品汇报，导出 PPTX",
+    "effect": [
+     {
+      "text": "README 列出网页、PPTX、小红书、MP4/GIF 等输出类型，3.5 版加微信小程序设计",
+      "url": "https://github.com/alchaincyf/huashu-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node、Python 3、Playwright、Chrome（导出 PDF）；生图 Key 可选",
+     "where": "他 Mac",
+     "cost": "免费（云生图另算）"
+    },
+    "steps": [
+     "`npx skills add alchaincyf/huashu-design`",
+     "检查 ~/.claude/skills/huashu-design 是否有 references、assets、scripts、demos 四个目录，只有 SKILL.md 就 `npm i -g skills@latest` 重装",
+     "对 Claude 说「做一页 PPT，导出 PPTX」"
+    ],
+    "fit": "接投标方案和汇报 PPT 的出稿这一步；PPTX 能二次编辑，不用手动排版。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/alchaincyf/alchaincyf/main/assets/book-agent-skills-jd-c.jpg",
+    "https://img.youtube.com/vi/m-_BlUdcIvw/maxresdefault.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-east.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-app.jpg"
+   ]
   }
  ],
  "tools": [
@@ -339,9 +493,60 @@
    "stars_total": 14298,
    "repeat": {
     "first": "2026-12-10",
-    "change": "今日 +280，13.8k→14.3k 星"
+    "change": "今日 +280，13.8k→14.3k 星",
+    "from": "2026-12-10-G01"
    },
-   "id": "G03"
+   "id": "G03",
+   "brief": "开源 AI 办公套件，Claude Code 可直接改 docx/pptx",
+   "what": "桌面端 Docs、Sheets、Slides、PDF、Markdown 编辑器，直接读写 .docx/.xlsx/.pptx，自带 `genoffice` CLI 和技能让 Claude Code 本地改 Office 文件。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案、汇报 PPT 让 Claude Code 直接改 pptx，再用它预览。"
+    }
+   ],
+   "setup": "Mac 下载 Release 安装；技能 `npx skills add genspark-ai/genoffice`；AI 功能要自带 Claude 等密钥",
+   "license": "Apache-2.0",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案 docx 的批量修改",
+     "汇报 PPT 的 Claude 驱动修改",
+     "会议纪要整理成文档"
+    ],
+    "how": [
+     "本地编辑 docx/xlsx/pptx",
+     "`genoffice` CLI 给编码代理用"
+    ],
+    "example": "对 Claude 说：用 genoffice 技能把 bid.pptx 第 3 页改成三列对比",
+    "effect": [
+     {
+      "text": "README 称原生读写 .docx/.xlsx/.pptx，编辑本地运行",
+      "url": "https://github.com/genspark-ai/genoffice"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "桌面应用、Node（npx）、可选 API 密钥",
+     "where": "他 Mac",
+     "cost": "免费，AI 功能按自己密钥计费"
+    },
+    "steps": [
+     "从 Releases 下载 macOS 版安装",
+     "`npx skills add genspark-ai/genoffice`",
+     "让 Claude 打开一份旧 PPT 试改一页"
+    ],
+    "fit": "替换投标和 PPT 流程中手工改版式的一步；ee/ 目录另有企业许可，只用主体即可。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/genspark-ai/genoffice/HEAD/docs/assets/readme/hero.webp",
+    "https://raw.githubusercontent.com/genspark-ai/genoffice/HEAD/docs/assets/readme/docs-report.webp",
+    "https://raw.githubusercontent.com/genspark-ai/genoffice/HEAD/docs/assets/readme/docs-ai.webp",
+    "https://raw.githubusercontent.com/genspark-ai/genoffice/HEAD/docs/assets/readme/sheets-ai.webp"
+   ]
   },
   {
    "name": "awesome-design-md",
@@ -354,9 +559,57 @@
    "stars_total": 138899,
    "repeat": {
     "first": "2026-12-09",
-    "change": "星数 138.3k→138.9k"
+    "change": "星数 138.3k→138.9k",
+    "from": "2026-12-09-G02"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "把名牌站点设计规范做成 DESIGN.md 喂给 Claude",
+   "what": "收集知名品牌设计系统整理成的 DESIGN.md，放进项目让编程代理生成风格一致的界面。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网让 Claude 照某个品牌风格出页面"
+    },
+    {
+     "area": "宣传",
+     "how": "统一海外宣传页视觉"
+    }
+   ],
+   "setup": "复制需要的 DESIGN.md 到项目根目录，无需安装",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网让 Claude 照指定品牌风格出页面",
+     "汇报页统一视觉"
+    ],
+    "how": [
+     "复制一份 DESIGN.md 到项目根目录",
+     "让代理按它生成界面"
+    ],
+    "example": "对 Claude 说：照 DESIGN.md 的风格给官网首页出一版",
+    "effect": [
+     {
+      "text": "README：134 份 DESIGN.md，纯 Markdown，无需工具",
+      "url": "https://github.com/VoltAgent/awesome-design-md"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "无",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在仓库里挑一个风格接近的 DESIGN.md",
+     "复制到官网项目根目录",
+     "让 Claude 按它生成页面"
+    ],
+    "fit": "接到外贸官网的页面生成，省掉描述风格的来回；品牌风格仅作参考，别照抄商标元素。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "wacrm",
@@ -369,9 +622,62 @@
    "stars_total": 4342,
    "repeat": {
     "first": "2026-12-07",
-    "change": "星数 4.17k→4.34k，连续第 3 天在榜"
+    "change": "星数 4.17k→4.34k，连续第 3 天在榜",
+    "from": "2026-12-07-G03"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "自托管 WhatsApp CRM：共享收件箱和群发",
+   "what": "基于官方 WhatsApp Business API 的 CRM 模板：共享收件箱、联系人、销售看板、模板群发、自动化和 AI 回复（自带 Claude/OpenAI 密钥）。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸询盘进 WhatsApp 后统一跟进，替代付费 CRM"
+    },
+    {
+     "area": "工作",
+     "how": "让 AI 按知识库先答常见询盘问题"
+    }
+   ],
+   "setup": "Node 加 Supabase，要 Meta WhatsApp Business 凭证和 HTTPS 域名",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "存客户数据，要 Meta 和 AI 密钥",
+   "safety_note": "会存客户联系方式并持有 Meta 和 AI 密钥，仓库称有加密和行级权限。README 没讲 Meta 政策合规。防范：群发只用 Meta 批准的模板，密钥放环境变量，先小范围试。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网：询盘转 WhatsApp 后用共享收件箱跟进",
+     "外贸官网：看板管理询盘到成交的阶段",
+     "AI 回复助手按知识库回答常见问题"
+    ],
+    "how": [
+     "共享收件箱、联系人标签和 CSV 导入",
+     "销售看板和模板群发、送达已读追踪",
+     "无代码自动化加只读 MCP 服务器"
+    ],
+    "example": "`cp .env.local.example .env.local` 填 Supabase 和 WhatsApp 凭证后 `npm run dev`",
+    "effect": [
+     {
+      "text": "README 列出的技术栈和功能：Next.js 16、Supabase、官方 Cloud API",
+      "url": "https://github.com/ArnasDon/wacrm"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "要服务器",
+     "tools": "Node、Supabase、Meta 开发者账号、HTTPS 域名、可选 OpenAI/Anthropic 密钥",
+     "where": "VPS 或 Vercel",
+     "cost": "Supabase 有免费档；WhatsApp 按 Meta 会话计费"
+    },
+    "steps": [
+     "fork 仓库并克隆",
+     "建 Supabase 项目，跑迁移",
+     "申请 WhatsApp Business Cloud API 并填入 `.env.local`",
+     "`npm install && npm run dev`，配 HTTPS webhook"
+    ],
+    "fit": "接外贸官网的询盘跟进，补上官网表单之后的一步；只是模板，要自己维护。",
+    "reviews_note": "还没人评价"
+   }
   }
  ],
  "youtube": [

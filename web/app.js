@@ -321,13 +321,16 @@
     var gid = d.date + "-" + it.id, bid = "b-" + it.id, imgs = images(gid, it.images);
     var name, sub, meta = [], v4 = d.format === 4, rep = v4 && it.repeat;
     /* 2026-11-30 起新版也用这套 Skills / GitHub 介绍格式，只多了对上的项目、介绍卡、在哪出现、连续在榜 */
+    /* 连续在榜的介绍是从第一次写它那天沿用的（carry_over.py），这里标出第一次写的日期和这几天的变化 */
+    if (rep) meta.push('<span class="why">连续在榜 · ' + esc(shortDate(rep.first)) + "首次" + (rep.change ? "：" + esc(plain(rep.change)) : "") + "</span>");
+    if (it.value === "高") meta.push('<span class="hot">推荐先看</span>');
     if (it.project) meta.push('<span class="prj">对上：' + esc(it.project) + "</span>");
     if (it.card) meta.push('<span class="stage">有介绍卡</span>');
     if (kind === "tools") {
       var parts = String(it.repo || "").split("/");
       name = parts[1] || it.name || it.repo; sub = parts[1] ? parts[0] : "";
       if (it.why_today) meta.push('<span class="why">' + esc(it.why_today) + "</span>");
-      meta.push("<span>★ " + wan(it.stars_total) + "</span>");
+      if (it.stars_total != null) meta.push("<span>★ " + wan(it.stars_total) + "</span>");
       if (it.stars_today != null && !/今日/.test(it.why_today || "")) meta.push('<span class="up">今日 +' + num(it.stars_today) + "</span>");
       if (it.stars_7d != null && !/7 ?天 ?\+/.test(it.why_today || "")) meta.push("<span>7 天 +" + num(it.stars_7d) + "</span>");
       if (it.days_on_list > 1) meta.push("<span>在榜第 " + num(it.days_on_list) + " 天</span>");
@@ -345,10 +348,12 @@
     var areas = (it.uses || []).map(function (u) { return u.area; });
     if (!areas.length) areas = it.area ? [it.area] : it.tags || [];
     areas = areas.filter(function (x, i, a) { return x && a.indexOf(x) === i; });
-    var brief = rep ? "第一次写于 " + shortDate(rep.first) + "：" + plain(rep.change) : plain(briefOf(it));
+    var brief = rep && !(it.brief || it.what) ? "第一次写于 " + shortDate(rep.first) + "：" + plain(rep.change) : plain(briefOf(it));
     var head = '<button class="row-h" aria-expanded="false" aria-controls="' + bid + '">' + cover(gid, imgs) +
       '<span class="t">' + esc(name) + (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</span>" +
       '<span class="brief">' + esc(brief) + "</span>" +
+      /* 2026-12-30：列表里直接露出简单介绍，只看名字和一句话看不出是什么；点开后这段换成完整的 */
+      (v4 && it.what ? '<span class="intro">' + esc(plain(it.what)) + "</span>" : "") +
       '<span class="m">' + meta.join("") + "</span>" +
       '<span class="areas"><span class="a">' + (areas.length ? "用在：" + esc(areas.join(" · ")) : "") + '</span><span class="more-l">详情</span></span></button>';
     var risk = it.safety === "红" ? '<p class="risk-line"><b>⚠ 风险高</b>' + esc(it.risk_brief || "点开看风险说明") + "</p>" : "";
@@ -372,10 +377,11 @@
     if (v4 && (it.on || []).length) facts.push(["在哪出现", esc(it.on.join(" · "))]);
     var factsHtml = facts.length ? '<dl class="facts">' + facts.map(function (f) { return "<dt>" + f[0] + "</dt><dd>" + f[1] + "</dd>"; }).join("") + "</dl>" : "";
     var red = it.safety === "红";  /* 红色条目点开后先看风险 */
-    var deep = v4 && hasDeep(gid) ? '<details data-deep="' + esc(gid) + '"><summary>深挖介绍</summary><div class="deep" id="deep-' + esc(gid) + '"><p class="empty">加载中……</p></div></details>' : "";
+    var did = hasDeep(gid) ? gid : rep && rep.from && hasDeep(rep.from) ? rep.from : "";  /* 连续在榜的显示第一次那条的深挖 */
+    var deep = v4 && did ? '<details data-deep="' + esc(did) + '"><summary>深挖介绍</summary><div class="deep" id="deep-' + esc(did) + '"><p class="empty">加载中……</p></div></details>' : "";
     var extra = v4 ? (it.card ? cardHtml(it.card) : "") + deep : "";
     var body = '<div class="row-b" id="' + bid + '" hidden>' + (red ? riskBox(it) : "") + biz + (it.what ? '<p class="what">' + rich(it.what) + "</p>" : "") + strip(gid, imgs) + uses + demand + factsHtml + (red ? "" : riskBox(it)) + extra +
-      actBtns(gid, v4 ? !hasDeep(gid) && !it.card : true, link(kind === "tools" ? "GitHub ↗" : /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "看仓库 ↗", it.url, "btn")) + FOLD + "</div>";
+      actBtns(gid, v4 ? !did && !it.card : true, link(kind === "tools" ? "GitHub ↗" : /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "看仓库 ↗", it.url, "btn")) + FOLD + "</div>";
     return '<li class="row item' + (imgs.length ? " has-img" : "") + '"' + (v4 ? ' data-area="' + esc(areas.join(" ")) + '"' : "") + ">" + head + risk + body + "</li>";
   }
   function renderItems(kind) {
@@ -668,7 +674,7 @@
     { key: "youtube", title: "博主这周在聊", short: "博主", data: "trends" },
     { key: "nudge", title: "收藏夹待试", short: "待试", data: "todo" }
   ];
-  var AREAS4 = ["生活", "工作", "创业", "宣传"];
+  var AREAS4 = ["生活", "工作", "创业", "宣传", "科技"];
   function cardHtml(c) {
     var li = function (l) { return (l || []).map(function (x) { return "<li>" + rich(x) + "</li>"; }).join(""); };
     var refs = function (l) {
@@ -719,9 +725,9 @@
   function droppedHtml(d) {
     var ls = d.dropped || [];
     if (!ls.length && !d.dropped_note) return "";
-    return '<section class="sec" data-k="done"><details class="leads"><summary>今天过滤掉 ' + num((d.stats || {}).dropped != null ? d.stats.dropped : ls.length) + " 条<small>对你帮助不大，觉得漏了就告诉我</small></summary>" +
+    return '<section class="sec" data-k="done"><details class="leads"><summary>今天过滤掉 ' + num((d.stats || {}).dropped != null ? d.stats.dropped : ls.length) + " 条<small>点开看原因，觉得漏了就告诉我</small></summary>" +
       (d.dropped_note ? '<p class="dn">' + rich(d.dropped_note) + "</p>" : "") +
-      "<ul>" + ls.map(function (x) { return "<li>" + link(x.name, x.url) + "<span>" + esc((x.on || []).join(" · ")) + "</span></li>"; }).join("") + "</ul></details></section>";
+      "<ul>" + ls.map(function (x) { return "<li>" + link(x.name, x.url) + "<span>" + esc((x.why ? [x.why] : []).concat(x.on || []).join(" · ")) + "</span></li>"; }).join("") + "</ul></details></section>";
   }
   function renderTodayV4(d) {
     state.gallery = {};

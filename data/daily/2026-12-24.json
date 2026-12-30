@@ -144,9 +144,60 @@
    "stars_total": 68093,
    "repeat": {
     "first": "2026-12-23",
-    "change": "星数 67844 → 68093"
+    "change": "星数 67844 → 68093",
+    "from": "2026-12-23-S01"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "SEO、文案、冷邮件一整套营销 Skill",
+   "what": "一组 markdown 营销 Skill：SEO 审计、AI 搜索可见度、程序化 SEO、文案润色、冷邮件、转化优化、定价等，装进 Claude Code 后按任务调用。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 seo-audit、ai-seo 查问题，再用 cold-email 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "copywriting、social 写海外社媒文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills -a claude-code`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网的 SEO 审计和结构数据检查",
+     "外贸官网的多语言文案润色",
+     "给外贸开发信起草多版冷邮件"
+    ],
+    "how": [
+     "seo-audit、ai-seo、schema、site-architecture 覆盖搜索和 AI 搜索可见度",
+     "copywriting、copy-editing、cold-email 管文案和邮件",
+     "cro、pricing、launch 管转化和上线"
+    ],
+    "example": "对 Claude 说：「用 seo-audit 检查 example.com 首页和产品页，列出前 5 个要改的」",
+    "effect": [
+     {
+      "text": "README 列出约 50 个技能，分 SEO、文案、转化、投放、增长几类",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Mac 终端运行 `npx skills add coreyhaines31/marketingskills -a claude-code`",
+     "打开 Claude Code，确认技能列表里有 seo-audit",
+     "对 Claude 说上面的示例，看审计结果是否有用"
+    ],
+    "fit": "接到外贸官网：先跑 seo-audit 和 ai-seo 出改进清单，再用 copywriting 改产品页；不用另找 SEO 工具。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "last30days-skill",
@@ -160,9 +211,31 @@
    "stars_total": 87087,
    "repeat": {
     "first": "2026-12-23",
-    "change": "星数 86783 → 87087，今日 +332"
+    "change": "星数 86783 → 87087，今日 +332",
+    "from": "2026-12-23-S02"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "一个话题，搜 Reddit、HN、YouTube 近 30 天讨论",
+   "what": "并行搜 Reddit、X、YouTube、HN 等来源近 30 天内容，按互动量排序，合成一份带引用的简报。Reddit、HN、GitHub 不要密钥。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "做外贸选品或行业调研，看海外圈子最近在聊什么"
+    },
+    {
+     "area": "宣传",
+     "how": "找海外社媒选题和热词"
+    }
+   ],
+   "install": "`/plugin marketplace add mvanhorn/last30days-skill`，再 `/plugin install last30days`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要多个平台密钥，会写本地文件和 Stop 钩子",
+   "safety_note": "可选接 X、TikTok 等密钥，配置存在 `~/.config/last30days/.env`，简报写入 `~/Documents/Last30Days/`，还装了 Stop 钩子自动存档。防范：只配用到的密钥，设 `LAST30DAYS_AUTO_CAPTURE=off` 关掉自动存档。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "huashu-design",
@@ -175,9 +248,68 @@
    "stars_total": 32742,
    "repeat": {
     "first": "2026-12-23",
-    "change": "星数 32702 → 32742"
+    "change": "星数 32702 → 32742",
+    "from": "2026-12-23-S03"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "一句话出网页、PPTX、小红书图文",
+   "what": "设计 Skill：给六个方向、选三个做完。能出网页、App 原型、可编辑 PPTX、信息图 PDF、小红书 3:4 图文和 App Store 宣传图。核心流程本地跑，不要密钥。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案、汇报 PPT 直接出可编辑 PPTX"
+    },
+    {
+     "area": "宣传",
+     "how": "批量出小红书图文和海外宣传图"
+    }
+   ],
+   "install": "`npx skills add alchaincyf/huashu-design`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION",
+   "safety": "黄",
+   "risk_brief": "会写本地文件，云端功能要自备密钥",
+   "safety_note": "核心流程本地运行；`scripts/cloud/` 里的配音、视频审核要自备密钥，首次调用要加 `--yes`。许可证页面未标明。防范：不用云端功能，商用前看仓库许可说明。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案、汇报 PPT 出可编辑 PPTX",
+     "外贸官网产品图和信息图",
+     "海外社媒的图文套图"
+    ],
+    "how": [
+     "一句话出六个方向，选三个做成",
+     "导出 PPTX、PDF、PNG、MP4、GIF",
+     "92 种风格库带样图"
+    ],
+    "example": "对 Claude 说：「用 huashu-design 做一份 10 页的投标方案 PPT，主题是……」",
+    "effect": [
+     {
+      "text": "README 列出输出格式：HTML 和可编辑 PPTX、信息图、小红书 3:4 图文、App Store 宣传图",
+      "url": "https://github.com/alchaincyf/huashu-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）；可选自备图片生成 API",
+     "where": "他 Mac",
+     "cost": "免费，云端功能自备密钥另计"
+    },
+    "steps": [
+     "运行 `npx skills add alchaincyf/huashu-design`",
+     "只装进 SKILL.md 时先 `npm i -g skills@latest` 再重装",
+     "让 Claude 出一页 PPT 试试，检查 PPTX 能否在 Keynote 或 PowerPoint 里编辑"
+    ],
+    "fit": "接到汇报 PPT 和投标方案：用它出初稿 PPTX，替代手动排版，要先试中文字体和版式是否稳。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://img.youtube.com/vi/m-_BlUdcIvw/maxresdefault.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-east.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-app.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-xhs.jpg"
+   ]
   }
  ],
  "tools": [
@@ -218,9 +350,31 @@
    "stars_total": 8477,
    "repeat": {
     "first": "2026-12-22",
-    "change": "星数 6759 → 8477，今日 +851"
+    "change": "星数 6759 → 8477，今日 +851",
+    "from": "2026-12-22-G03"
    },
-   "id": "G02"
+   "id": "G02",
+   "brief": "浏览网站，自动生成它用的 API 客户端",
+   "what": "你给网址和目标，浏览器（人或 AI 驱动）访问时抓流量存成 HAR，再让模型读流量写出 Python 等语言的 API 客户端。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 ai-radar 抓没有官方接口的榜单页，省去手翻 DevTools"
+    },
+    {
+     "area": "创业",
+     "how": "外贸里抓公开的招标、供应商列表前先摸清它的接口"
+    }
+   ],
+   "setup": "`pip install reverse-api-engineer`，Python 3.11+，要配一个模型的 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "浏览器自动化，抓取要守站点条款",
+   "safety_note": "会驱动浏览器并读取网络流量，登录态的请求可能带出 Cookie。防范：不要在登录自己重要账号的浏览器里用；抓取前看目标站的服务条款。",
+   "images": [
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/HEAD/assets/rae-desktop-demo.gif"
+   ]
   },
   {
    "name": "anarlog",
@@ -233,9 +387,30 @@
    "stars_total": 13782,
    "repeat": {
     "first": "2026-12-22",
-    "change": "星数 12657 → 13782，今日 +648"
+    "change": "星数 12657 → 13782，今日 +648",
+    "from": "2026-12-22-G01"
    },
-   "id": "G03"
+   "id": "G03",
+   "brief": "不拉机器人进会的本地 AI 会议纪要",
+   "what": "开源版 Granola。听本机音频做转写，笔记存本地 SQLite，不往会议里派机器人；可以自带模型密钥（BYOK），桌面端 Rust 写成。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "开会时自动出纪要和待办，替代手写会议纪要，音频不用上传别人的服务器"
+    },
+    {
+     "area": "生活",
+     "how": "线上课程、英语听力当笔记用，转写后留本地"
+    }
+   ],
+   "setup": "官网下载桌面端安装；转写可在本机跑，要云端模型时自带 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要读系统音频和麦克风权限",
+   "safety_note": "桌面应用，需要系统音频和麦克风授权，笔记存本地。我只看了 README，没读源码。防范：先用本机转写，不填云端密钥；只在自己的会议上用，录音前告知对方。",
+   "images": [
+    "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/assets/readme/anarlog-2.0-demo.gif"
+   ]
   },
   {
    "name": "coneshare",
@@ -248,9 +423,33 @@
    "stars_total": 122,
    "repeat": {
     "first": "2026-12-22",
-    "change": "星数 108 → 122"
+    "change": "星数 108 → 122",
+    "from": "2026-12-22-G02"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "自托管版 DocSend，看客户读到哪页",
+   "what": "开源自托管的文档分享和虚拟数据室：分享链接能看对方是否打开、每页停留多久，带动态水印、NDA 门槛，还有给 Claude 等 AI 用的远程 MCP。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸给客户发报价单、产品目录，看对方有没有读、读到哪页，判断跟进时机"
+    },
+    {
+     "area": "工作",
+     "how": "投标方案发出去后看评审是否翻过关键页"
+    }
+   ],
+   "setup": "Docker Compose 部署，要一台自己的服务器；也可导入 Google Drive、Dropbox",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "建仓不到 4 个月，存客户文件",
+   "safety_note": "自托管后文件在自己服务器上，但项目只有 108 星，较新。防范：先放不敏感的样品文件试，别放合同原件；服务器只开必要端口。",
+   "images": [
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/feat-vdr-viewer.png",
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/feat-analytics.png",
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/preview-pdf.png",
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/agent-poster.jpg"
+   ]
   },
   {
    "name": "google-maps-scraper",
@@ -263,9 +462,23 @@
    "stars_total": 8945,
    "repeat": {
     "first": "2026-12-23",
-    "change": "星数 8920 → 8945"
+    "change": "星数 8920 → 8945",
+    "from": "2026-12-23-G01"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "批量抓谷歌地图商家电话、网站、邮箱",
+   "what": "Go 写的开源工具，抓谷歌地图搜索结果：名称、电话、网站、评分、坐标，加 `-email` 还能从商家网站取邮箱，输出 CSV，也带网页界面和 MCP。不要谷歌 API 密钥。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "按国家和行业搜海外买家名单，外贸找客户的起点"
+    }
+   ],
+   "setup": "Docker 一条命令，输入关键词文件，出 CSV，不要密钥",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "抓取工具，发信要守当地规则",
+   "safety_note": "抓谷歌地图可能违反其服务条款，取邮箱后群发要遵守目的国的反垃圾邮件规定。防范：小批量用、不用主账号、发信前先核对退订和合规要求。"
   },
   {
    "name": "hyperframes",
@@ -279,9 +492,31 @@
    "stars_total": 112845,
    "repeat": {
     "first": "2026-12-17",
-    "change": "星数 108506 → 112845，技能占总榜前 7 里 5 个"
+    "change": "星数 108506 → 112845，技能占总榜前 7 里 5 个",
+    "from": "2026-10-23-S02"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   }
  ],
  "youtube": [

@@ -141,10 +141,62 @@
    ],
    "repeat": {
     "first": "2026-12-03",
-    "change": "仍在 Skills 话题榜，星数 65496"
+    "change": "仍在 Skills 话题榜，星数 65496",
+    "from": "2026-12-03-S01"
    },
    "stars_total": 65496,
-   "id": "S04"
+   "id": "S04",
+   "brief": "53 个营销技能：SEO、文案、冷邮件、定价",
+   "what": "一组 Markdown 技能，教 Claude 做营销：`seo-audit`、`ai-seo`、`programmatic-seo`、`cold-email`、`copywriting`、`pricing` 等，MIT 许可，也支持 Codex、Cursor。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 `seo-audit`、`ai-seo` 查问题，`cold-email` 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "`social`、`copywriting` 给口播视频写多平台文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网做一次 SEO 和 AI 搜索可见度体检",
+     "外贸官网的多语言落地页文案",
+     "商务英语口播视频的多平台发布文案"
+    ],
+    "how": [
+     "`seo-audit`、`ai-seo`、`schema` 按清单检查页面",
+     "`cold-email`、`copywriting` 按框架写开发信和文案",
+     "`marketing-plan` 把以上串成计划"
+    ],
+    "example": "对 Claude 说：用 seo-audit 技能检查我的外贸官网首页，列出前 5 个要改的点",
+    "effect": [
+     {
+      "text": "README 列出 53 个技能，覆盖 SEO、文案、冷邮件、定价等，仓库 6.4 万星、1689 次提交",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac 的 Claude Code",
+     "cost": "免费"
+    },
+    "steps": [
+     "在项目目录运行 `npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+     "重开 Claude Code",
+     "说「用 seo-audit 检查 <官网网址>」",
+     "按输出改页面，再用 `cold-email` 写一封开发信"
+    ],
+    "fit": "接到外贸官网：先用 seo-audit 和 ai-seo 出一份体检单，再用 cold-email 补开发信，省掉自己搭检查清单。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "last30days",
@@ -157,10 +209,32 @@
    ],
    "repeat": {
     "first": "2026-12-04",
-    "change": "连续在榜，星数 82947"
+    "change": "连续在榜，星数 82947",
+    "from": "2026-11-30-S02"
    },
    "stars_total": 82947,
-   "id": "S05"
+   "id": "S05",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "huashu-design",
@@ -172,10 +246,69 @@
    ],
    "repeat": {
     "first": "2026-12-08",
-    "change": "仍在榜，星数 32021"
+    "change": "仍在榜，星数 32021",
+    "from": "2026-12-08-S01"
    },
    "stars_total": 32021,
-   "id": "S06"
+   "id": "S06",
+   "brief": "一句话出网页、PPT、小红书图文",
+   "what": "HTML 原生设计 skill：输出单文件网页、可编辑 PPTX、小红书 3:4 图文、App Store 宣传图、MP4/GIF 动画。先给六个方向挑三个，再做 6 维度自评。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 用它出可编辑 PPTX，省掉排版"
+    },
+    {
+     "area": "宣传",
+     "how": "给外贸官网出落地页，给自媒体出小红书图文"
+    }
+   ],
+   "install": "`npx skills add alchaincyf/huashu-design`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会跑脚本和 Playwright，读写本地文件",
+   "safety_note": "没读 SKILL.md 全文，依据 README：含 scripts 目录、用 Playwright 点击测试、导出要 Chrome。防范：先在空目录试，不给云端生图 Key。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "汇报 PPT：一句话生成 HTML 幻灯片并导出可编辑 PPTX",
+     "投标方案的封面和信息图导出 PDF",
+     "外贸官网首页原型"
+    ],
+    "how": [
+     "单文件 HTML 网页和 App 原型",
+     "HTML 幻灯片导出保留文本框的 PPTX",
+     "92 种带样张的风格库"
+    ],
+    "example": "对 Claude 说：用 huashu-design 做 12 页英文产品汇报，导出 PPTX",
+    "effect": [
+     {
+      "text": "README 列出网页、PPTX、小红书、MP4/GIF 等输出类型，3.5 版加微信小程序设计",
+      "url": "https://github.com/alchaincyf/huashu-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node、Python 3、Playwright、Chrome（导出 PDF）；生图 Key 可选",
+     "where": "他 Mac",
+     "cost": "免费（云生图另算）"
+    },
+    "steps": [
+     "`npx skills add alchaincyf/huashu-design`",
+     "检查 ~/.claude/skills/huashu-design 是否有 references、assets、scripts、demos 四个目录，只有 SKILL.md 就 `npm i -g skills@latest` 重装",
+     "对 Claude 说「做一页 PPT，导出 PPTX」"
+    ],
+    "fit": "接投标方案和汇报 PPT 的出稿这一步；PPTX 能二次编辑，不用手动排版。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/alchaincyf/alchaincyf/main/assets/book-agent-skills-jd-c.jpg",
+    "https://img.youtube.com/vi/m-_BlUdcIvw/maxresdefault.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-east.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-app.jpg"
+   ]
   },
   {
    "name": "diagram-design",
@@ -187,10 +320,34 @@
    ],
    "repeat": {
     "first": "2026-12-03",
-    "change": "仍在榜，星数 81169"
+    "change": "仍在榜，星数 81169",
+    "from": "2026-11-30-S03"
    },
    "stars_total": 81169,
-   "id": "S07"
+   "id": "S07",
+   "brief": "让 Claude 画出编辑级排版的流程图和架构图",
+   "what": "给 Claude Code、Codex、Cursor 等用的图表设计 Skill，出图风格统一、偏杂志排版，适合放进文档和幻灯片。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 里的流程图、架构图直接让 Claude 出"
+    },
+    {
+     "area": "宣传",
+     "how": "给图文内容配统一风格的说明图"
+    }
+   ],
+   "install": "`npx skills add cathrynlavery/diagram-design -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "images": [
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/hero/hero-light.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/architecture.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/it-state.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/flowchart.webp"
+   ]
   },
   {
    "name": "emilkowalski skills",
@@ -202,10 +359,30 @@
    ],
    "repeat": {
     "first": "2026-12-04",
-    "change": "仍在榜，星数 64219"
+    "change": "仍在榜，星数 64219",
+    "from": "2026-12-04-S03"
    },
    "stars_total": 64219,
-   "id": "S08"
+   "id": "S08",
+   "brief": "设计师出的动效和界面细节技能包",
+   "what": "20 个技能，主要是动画和交互：改动效、查布局抖动、选 UI 库，`learn-taste` 把你的设计修改记成 `DESIGN.md` 规则。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "让 Claude 做的落地页和展示页动效更克制"
+    },
+    {
+     "area": "工作",
+     "how": "汇报页面或网站做完后用 `break-ui` 找毛病"
+    }
+   ],
+   "install": "`/plugin marketplace add emilkowalski/skills` 然后 `/plugin install emil@emilkowalski`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "images": [
+    "https://github.com/user-attachments/assets/84fca9a6-0b2b-4927-8f48-f3ce194a5c47"
+   ]
   }
  ],
  "tools": [
@@ -283,10 +460,58 @@
    ],
    "repeat": {
     "first": "2026-12-09",
-    "change": "仍在榜，星数 138318"
+    "change": "仍在榜，星数 138318",
+    "from": "2026-12-09-G02"
    },
    "stars_total": 138318,
-   "id": "G02"
+   "id": "G02",
+   "brief": "把名牌站点设计规范做成 DESIGN.md 喂给 Claude",
+   "what": "收集知名品牌设计系统整理成的 DESIGN.md，放进项目让编程代理生成风格一致的界面。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网让 Claude 照某个品牌风格出页面"
+    },
+    {
+     "area": "宣传",
+     "how": "统一海外宣传页视觉"
+    }
+   ],
+   "setup": "复制需要的 DESIGN.md 到项目根目录，无需安装",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网让 Claude 照指定品牌风格出页面",
+     "汇报页统一视觉"
+    ],
+    "how": [
+     "复制一份 DESIGN.md 到项目根目录",
+     "让代理按它生成界面"
+    ],
+    "example": "对 Claude 说：照 DESIGN.md 的风格给官网首页出一版",
+    "effect": [
+     {
+      "text": "README：134 份 DESIGN.md，纯 Markdown，无需工具",
+      "url": "https://github.com/VoltAgent/awesome-design-md"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "无",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在仓库里挑一个风格接近的 DESIGN.md",
+     "复制到官网项目根目录",
+     "让 Claude 按它生成页面"
+    ],
+    "fit": "接到外贸官网的页面生成，省掉描述风格的来回；品牌风格仅作参考，别照抄商标元素。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "wacrm",
@@ -298,10 +523,63 @@
    ],
    "repeat": {
     "first": "2026-12-07",
-    "change": "连续在榜，星数 4174"
+    "change": "连续在榜，星数 4174",
+    "from": "2026-12-07-G03"
    },
    "stars_total": 4174,
-   "id": "G03"
+   "id": "G03",
+   "brief": "自托管 WhatsApp CRM：共享收件箱和群发",
+   "what": "基于官方 WhatsApp Business API 的 CRM 模板：共享收件箱、联系人、销售看板、模板群发、自动化和 AI 回复（自带 Claude/OpenAI 密钥）。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸询盘进 WhatsApp 后统一跟进，替代付费 CRM"
+    },
+    {
+     "area": "工作",
+     "how": "让 AI 按知识库先答常见询盘问题"
+    }
+   ],
+   "setup": "Node 加 Supabase，要 Meta WhatsApp Business 凭证和 HTTPS 域名",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "存客户数据，要 Meta 和 AI 密钥",
+   "safety_note": "会存客户联系方式并持有 Meta 和 AI 密钥，仓库称有加密和行级权限。README 没讲 Meta 政策合规。防范：群发只用 Meta 批准的模板，密钥放环境变量，先小范围试。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网：询盘转 WhatsApp 后用共享收件箱跟进",
+     "外贸官网：看板管理询盘到成交的阶段",
+     "AI 回复助手按知识库回答常见问题"
+    ],
+    "how": [
+     "共享收件箱、联系人标签和 CSV 导入",
+     "销售看板和模板群发、送达已读追踪",
+     "无代码自动化加只读 MCP 服务器"
+    ],
+    "example": "`cp .env.local.example .env.local` 填 Supabase 和 WhatsApp 凭证后 `npm run dev`",
+    "effect": [
+     {
+      "text": "README 列出的技术栈和功能：Next.js 16、Supabase、官方 Cloud API",
+      "url": "https://github.com/ArnasDon/wacrm"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "要服务器",
+     "tools": "Node、Supabase、Meta 开发者账号、HTTPS 域名、可选 OpenAI/Anthropic 密钥",
+     "where": "VPS 或 Vercel",
+     "cost": "Supabase 有免费档；WhatsApp 按 Meta 会话计费"
+    },
+    "steps": [
+     "fork 仓库并克隆",
+     "建 Supabase 项目，跑迁移",
+     "申请 WhatsApp Business Cloud API 并填入 `.env.local`",
+     "`npm install && npm run dev`，配 HTTPS webhook"
+    ],
+    "fit": "接外贸官网的询盘跟进，补上官网表单之后的一步；只是模板，要自己维护。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "sellbird",
@@ -313,10 +591,34 @@
    ],
    "repeat": {
     "first": "2026-12-07",
-    "change": "连续在榜，今日 +264，星数 10017"
+    "change": "连续在榜，今日 +264，星数 10017",
+    "from": "2026-12-07-G04"
    },
    "stars_total": 10017,
-   "id": "G04"
+   "id": "G04",
+   "brief": "开源外联流水线：找公司、写开发信、处理回复",
+   "what": "本地跑的外联工具：从 OpenStreetMap 找公司和联系人、验证邮箱、写个性化开发信、发送并读回复；可走 Claude Pro/Max 订阅，不按 token 计费。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸找海外买家线索并发开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "按买家官网内容写个性化开头"
+    }
+   ],
+   "setup": "Python 3.11 加 Claude CLI，要发信邮箱（最好独立域名）和邮箱验证服务",
+   "license": "AGPL-3.0",
+   "safety": "黄",
+   "risk_brief": "群发邮件，抓取个人信息",
+   "safety_note": "会抓公开页面的姓名邮箱并用你的邮箱群发，有退订和发前检查，但 README 没点名反垃圾邮件法规。防范：用独立域名、先读其合规文档、别开自动驾驶。",
+   "images": [
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/in-claude-light.png",
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/in-codex-light.png",
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/today-light.png",
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/outbound-light.png"
+   ]
   },
   {
    "name": "markitdown",
@@ -328,10 +630,62 @@
    ],
    "repeat": {
     "first": "2026-12-03",
-    "change": "仍在榜，星数 200667"
+    "change": "仍在榜，星数 200667",
+    "from": "2026-11-30-G01"
    },
    "stars_total": 200667,
-   "id": "G05"
+   "id": "G05",
+   "brief": "把 PDF、Word、PPT、Excel 转成 Markdown 喂给 AI",
+   "what": "微软出的 Python 小工具，把 PDF、PowerPoint、Word、Excel、图片、音频、HTML、YouTube 链接转成保留标题表格的 Markdown，给大模型读。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标书、客户发来的 PDF 先转 Markdown 再让 Claude 提要点"
+    },
+    {
+     "area": "创业",
+     "how": "外贸询盘附件批量转文本再分类"
+    }
+   ],
+   "install": "`pip install 'markitdown[all]'`",
+   "setup": "`pip install 'markitdown[all]'`，图片描述和语音转写要联网服务",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：把招标 PDF 转成 Markdown 让 Claude 逐条应答",
+     "汇报 PPT：把旧 PPT 转文本再重组",
+     "ai-radar 摘要环节清洗网页或文档素材"
+    ],
+    "how": [
+     "支持 PDF、Office、图片、音频、HTML、ZIP、EPub",
+     "保留标题、列表、表格、链接结构",
+     "命令行和 Python 接口都有"
+    ],
+    "example": "`markitdown 招标文件.pdf -o 招标文件.md`",
+    "effect": [
+     {
+      "text": "README 列明支持的格式，并提示按当前进程权限读文件、不可信输入要先清洗",
+      "url": "https://github.com/microsoft/markitdown"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3.10+、pip",
+     "where": "他 Mac、GitHub Actions",
+     "cost": "免费（图片描述等联网功能另计）"
+    },
+    "steps": [
+     "`pip install 'markitdown[all]'`",
+     "对一份旧 PDF 跑 `markitdown x.pdf -o x.md`",
+     "打开输出检查表格是否完整",
+     "再把 .md 交给 Claude 处理"
+    ],
+    "fit": "投标和 PPT 流程里先把原文件统一成 Markdown，Claude 读取更准，也省手工复制。",
+    "reviews_note": "还没人评价"
+   }
   }
  ],
  "youtube": [

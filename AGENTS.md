@@ -3,16 +3,19 @@
 > **如果你是被每日任务叫来写日报、深挖或周报的，只按 `prompts/daily.md`、`prompts/deepdive.md` 或 `prompts/weekly.md` 做，这份文件不用看。**
 > 这份文件给要维护、修改或迁移这个仓库的人和编程代理（Claude Code、Codex、Gemini CLI、Cursor 等）。
 
-这个仓库每天自动出一期「GitHub + Skills 雷达」日报（仓库和网站还叫 ai-radar、「AI 机会雷达」）。2026-11-29 起（format 4）**只抓 GitHub 榜单和 Skills 榜单**：把各个榜过一遍，只留对仓库主人生活、工作、创业、宣传有帮助的，每条一段初步分析；对上他具体项目的最多 5 个再写完整介绍卡（用在哪、怎么用、效果、别人怎么说、部署、步骤、跟他的项目）。机会池、今日机会、按星期轮主线、每天的 opus 深挖都停了（文件留着不删）。流程：GitHub Actions 抓素材 → 一个 AI 代理按写作标准写成 JSON → 脚本配图、校验、算过滤名单 → 发布到 GitHub Pages → 推送飞书。每周六另出周报。读者是仓库主人一个人。后台要填什么见 `docs/setup.md`。
+这个仓库每天自动出一期「GitHub + Skills 雷达」日报（仓库和网站还叫 ai-radar、「AI 机会雷达」）。2026-11-29 起（format 4）**只抓 GitHub 榜单和 Skills 榜单**（加 HelloGitHub 月刊、阮一峰周刊）：凡是跟创业相关、能拿去用或改的都收（2026-12-30 放宽），每条带简单介绍和示意图；对上他具体项目的最多 5 个再写完整介绍卡（用在哪、怎么用、效果、别人怎么说、部署、步骤、跟他的项目）。机会池、今日机会、按星期轮主线、每天的 opus 深挖都停了（文件留着不删）。流程：GitHub Actions 抓素材 → 脚本给每个候选取好 README 和截图 → AI 分批读完、写介绍 → 脚本拼成日报、校验 → 发布到 GitHub Pages → 推送飞书。每周六另出周报。读者是仓库主人一个人。后台要填什么见 `docs/setup.md`。
 
 ## 每天怎么跑
 
 | 步骤 | 文件 | 要 AI 吗 | 要什么密钥 |
 |---|---|---|---|
 | 定时触发：Cloudflare Worker 定时器北京时间 1:23、3:23、5:23 发 `daily_tick`（准点），GitHub 定时 1:23 到 6:23 每小时一次兜底，当天已有日报就跳过 | `worker/wrangler.toml`、`worker/worker.js`、`.github/workflows/daily.yml` | 否 | Worker 的 `GITHUB_TOKEN` |
-| 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜/趋势/Hot、YouTube 博主频道 RSS 和描述里的仓库、候选仓库的 HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交，用来算连续上榜和新进总榜 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
-| **写日报，写 `data/daily/<日期>.json`**；Trendshift 要脚本渲染，由它用 WebFetch 打开 | `prompts/daily.md` | **是**，要能读写文件、上网搜索和打开网页、运行 `validate.py` 后按提示改 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
-| 从 README 配图（连续在榜的不配） | `scripts/enrich.py` | 否 | — |
+| 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜月榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜（和前 7 天快照比安装量）、YouTube 博主频道 RSS 和描述里的仓库、HelloGitHub 月刊全文、阮一峰周刊、Trendshift 日榜、HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
+| 整理候选档案：按仓库合并，连续在榜和疑似刷量的先分出去，每个新候选取 README（中文优先）、SKILL.md、截图，12 个一批写到 `data/raw/<日期>/` | `scripts/material.py` | 否 | `GITHUB_TOKEN` |
+| **写日报**：逐批读档案，每个候选写介绍或给跳过原因，写到 `data/raw/<日期>/out/`，运行 `merge.py`、`validate.py` | `prompts/daily.md` | **是**，要能读写文件、打开网页、运行这两个脚本 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
+| 拼日报：星数、链接、配图、连续在榜由脚本填，漏了候选会报错 | `scripts/merge.py` | 否 | — |
+| 连续在榜的沿用第一次写它时的介绍（brief、what、uses、安装、安全、配图、介绍卡），`repeat.from` 记抄自哪条 | `scripts/carry_over.py` | 否 | — |
+| 还没图的从 README 配图（连续在榜的先沿用第一次的图） | `scripts/enrich.py` | 否 | — |
 | 校验和编号；从素材算过滤掉的名单（`dropped`）、扫描条数，从收藏夹挑「待试」最早的一个（`nudge`） | `scripts/validate.py` | 否 | — |
 | 提交日报和快照到 main | `daily.yml` 的「提交」步 | 否 | — |
 | 建站 | `publish.yml`、`scripts/build_site.py`、`web/` | 否 | — |
@@ -26,14 +29,22 @@
 
 ## 格式契约
 
-- 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`uses.area` 只能是生活/工作/创业/宣传，`hot`、`on`、`safety`、介绍卡的 `reviews.kind`）、链接、字数上限（全文 9000 字）。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
+- 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`uses.area` 只能是生活/工作/创业/宣传/科技，`hot`、`on`、`safety`、介绍卡的 `reviews.kind`）、链接、`what` 至少 40 字。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
 - 2026-11-29 起的日报带 `"format": 4`（`validate.py` 写）。11-26 到 11-28 是 `format: 3`（机会池版：`today`、`opportunities`、`trending_brief`），11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验；网站顶栏去掉了「池子」，老日报里的「看整个池子」链接还能进。
-- 栏目键沿用 `skills`（编号 S）和 `tools`（编号 G，现在放所有非 Skill 的 GitHub 仓库），收藏、深挖、Worker 都靠「日期-编号」找条目，不用改；已发布的日报不要重新编号。编号、`format`、`stats`、`dropped`、`nudge` 由 `validate.py` 补，AI 不写。
-- 连续在榜的条目写 `repeat`（`first` 第一次写它的日期、`change` 这几天的变化），不重复分析，网站和飞书单独放在「连续在榜」。
+- 栏目键沿用 `skills`（编号 S）和 `tools`（编号 G，现在放所有非 Skill 的 GitHub 仓库），收藏、深挖、Worker 都靠「日期-编号」找条目，不用改；已发布的日报不要重新编号。编号、`format`、`stats`、`nudge` 由 `validate.py` 补；`dropped`（带跳过原因 `why`）、星数、链接、配图由 `merge.py` 填，AI 不写、也不直接改日报文件。
+- 连续在榜的条目 AI 只写 `repeat`（`first` 第一次写它的日期、`change` 这几天的变化），不重复分析，网站和飞书单独放在「连续在榜」。介绍由 `carry_over.py` 从更早日报里同一仓库最近一次的完整条目抄来（2026-12-30 仓库主人：「这里怎么连简单介绍都没了？」，只看名字看不出做什么），`repeat.from` 是抄自的「日期-编号」，网站据此显示那条的深挖；抄来的字不算进当天 9000 字，`validate.py` 也不再查。
 
 ## 已定的规则和原因
 
 改这些之前先问仓库主人。
+
+- **范围放宽、每条要能看懂**（2026-12-30 仓库主人：「质量不是很高……别把一些好的、但可能你认为对我没用的给筛掉了……需要精，多也没关系」「给我抓一些简介，还有它的图片示意图」）。查出的原因：AI 每天只用 11–14 步、一分钟左右，没打开过任何项目；2026-12-23 起 skills.sh 的趋势和 Hot 拿到的其实是总榜；HelloGitHub 只抓 RSS 摘要、一个月没出过一条；Trendshift 网页读不出项目名；22 条里 20 条是只有一行数字的连续在榜。改法：
+  - 默认放进来，只按固定的几种原因跳过（和创业无关、游戏或纯学术、纯底层库、视频生意、质量差、疑似刷量、重复、今天放不下），原因显示在网站底部。取代下面 11-27、11-29 的「帮助不大或拿不准的不放」「默认不放」和 35 条、9000 字上限。
+  - 脚本先取好每个候选的 README、SKILL.md、截图，AI 分批读，每个候选都要有结果（`merge.py` 查）。
+  - 每条有 `what`（至少 40 字）和图；README 没图用周刊配图或 GitHub 分享卡片。
+  - Trendshift 由脚本读网页里嵌的榜单数据。
+  - skills.sh 只抓总榜；2026-12 的假 Skill 潮（LeaderboardCoup）之后，安装量很大而星数很少的自动跳过。
+  - 不变的：不写 AI 新闻、不找生意机会、不做视频内容生意。
 
 - **日报只抓 GitHub 榜单和 Skills 榜单**（2026-11-27 仓库主人提出，11-29 定：「机会池停，一键搭建不用了」；规划见 https://claude.ai/artifact/MiSRqyVizgdgWbGQiAj15t ）。原因：他收藏的 23 条里 20 条是 GitHub 和 Skills，而且全停在「待试」，瓶颈不在发现，在不知道值不值得试、怎么装。具体：
   - 不精选几个：榜上对他生活、工作、创业、宣传有帮助的都列，每条初步分析；帮助不大或拿不准的不放（11-27 他嫌 80–120 条太多）。
@@ -110,10 +121,11 @@
 
 只想用不带工具的普通对话接口（一次请求出一份 JSON）也行，但要先把「打开网页核实链接、读 Trendshift、读 SKILL.md 做安全检查」这些事挪到脚本里做，再把核实结果放进素材，这是较大的改造。
 
-## 还没定的事（2026-11-29）
+## 还没定的事（2026-12-30）
+
+- X 搜索接口返回 410，Skills 讨论抓不到；只影响介绍卡的「别人怎么说」。
 
 - **项目清单**：仓库主人还没填。在仓库 Settings → Secrets and variables → Actions → Variables 加 `MY_PROJECTS`，一行一个「项目名｜在哪｜用什么｜想找什么样的工具」；不填就按 `prompts/daily.md` 的默认清单。
-- skills.sh 的趋势和 Hot 页地址（`/trending`、`/hot`）和 YouTube 频道 RSS 是在仓库主人 Mac 的浏览器里看过的，写代码的环境连不上这几个站；第一次跑后看素材的 `errors`，解析不出来时写日报的 AI 会用 WebFetch 打开补上。
 - 新版跑两周（约 2026-12-13）后复盘：每天实际留多少条、他收藏了多少、试了哪些、哪个来源贡献了收藏；不出货的来源删掉，条数上限按实际调。
 - 收藏夹状态（待试、观察）网站上还改不了，试完要改得手动改 `data/favorites/` 里的 `status`；要不要加按钮没定。
 - 洛克船长频道的 channel_id 还没查（`config/sources.json` 的 `youtube.backup_channels`）。

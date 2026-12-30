@@ -279,10 +279,31 @@
    "days_on_list": 4,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +1059 星，AI LABS 本周视频也提到"
+    "change": "今日 +1059 星，AI LABS 本周视频也提到",
+    "from": "2026-12-10-S02"
    },
    "id": "G04",
-   "url": "https://github.com/mksglu/context-mode"
+   "url": "https://github.com/mksglu/context-mode",
+   "brief": "把工具输出挡在上下文外，省 Claude Code 上下文",
+   "what": "本地插件，工具输出放进沙箱和 SQLite 索引，只把摘要给模型。README 称 36 项基准输出体积中位数降 **99.4%**（自测）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "长会话里跑抓取、日志类命令时少撑爆上下文，ai-radar 跑脚本调试时用得上。"
+    }
+   ],
+   "install": "`claude plugin marketplace add mksglu/context-mode` 再 `claude plugin install context-mode@context-mode`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION（README 为 Elastic License 2.0）",
+   "safety": "黄",
+   "risk_brief": "沙箱工具在本机以你的权限执行代码",
+   "safety_note": "数据留本地、README 称零遥测；但 `ctx_execute` 以你的用户权限跑代码。防范：保持 Claude Code 的权限确认不关，不开付费 Gateway。需要 Node 24.15+。",
+   "images": [
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/stargazers-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-saving-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-flow-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/gateway/live.webp"
+   ]
   }
  ],
  "youtube": [

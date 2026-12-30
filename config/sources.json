@@ -1,13 +1,6 @@
 {
  "_说明": "日报的抓取来源。2026-11-29 起（format 4）只抓 GitHub 榜单和 Skills 榜单，外加讲榜单的 YouTube 博主；机会池、今日机会和它们的来源都停了（仓库主人定），停用的配置挪到最下面的 stopped 里，脚本不再读。改这里就能增删信源，不用改代码。抓不到的来源会记进 errors，不会让整个任务失败。不用 TikHub，不抓 AI 新闻。 2026-11-30 起只从锚定源挑过的条目里选（仓库主人定）：官方日榜和 Skills 话题当底数，按 github.gate 过滤，够格的才进候选。",
- "feeds": [
-  {
-   "name": "HelloGitHub 月刊",
-   "url": "https://hellogithub.com/rss",
-   "kind": "榜单",
-   "keep_latest": 1
-  }
- ],
+ "feeds": [],
  "github": {
   "_说明": "trending_pages 里的中文区日榜（spoken_language_code=zh）放最后，上面也有的仓库标 zh_list。skill_topics 是 Skills 话题，取最近 skill_days 天有提交、skill_min_stars 星以上的仓库。",
   "trending_pages": [
@@ -17,7 +10,10 @@
    "https://github.com/trending?since=daily&spoken_language_code=zh"
   ],
   "weekly_pages": [
-   "https://github.com/trending?since=weekly"
+   "https://github.com/trending?since=weekly",
+   "https://github.com/trending/python?since=weekly",
+   "https://github.com/trending/typescript?since=weekly",
+   "https://github.com/trending?since=monthly"
   ],
   "skill_topics": [
    "claude-skills",
@@ -34,25 +30,27 @@
    "spike_share": 0.5
   },
   "gate": {
-   "_说明": "官方日榜和 Skills 话题的条目，满足任一条才进候选：当天涨星 min_stars_today 以上、周榜 min_stars_week 以上、被博主/阮一峰周刊/HN/X 提到；Skills 话题仓库另外总星 skill_min_keep_stars 以上也算。其余只在 raw.cut 里记个数。12-01 去掉了「在榜 3 天以上」：日榜上一半仓库都挂好几天，这条留下了 80 条里的 39 条，等于没筛。",
-   "min_stars_today": 100,
-   "min_stars_week": 1000,
-   "skill_min_keep_stars": 300
+   "_说明": "只挡掉明显没热度的：官方日榜、周榜、月榜和 Skills 话题的条目，满足任一条才进候选：当天涨星 min_stars_today 以上、周榜 min_stars_week 以上、被博主/阮一峰周刊/HelloGitHub/HN/X 提到；Skills 话题仓库总星 skill_min_keep_stars 以上也算。2026-12-30 仓库主人要范围大一些，门槛从 100/1000/300 降到 30/200/50，取舍交给写日报的 AI（读过 README 再定）。",
+   "min_stars_today": 30,
+   "min_stars_week": 200,
+   "skill_min_keep_stars": 50
   }
  },
+ "trendshift": {
+  "_说明": "GitHub 动量榜。2026-12-30 起由脚本直接读网页里嵌的榜单数据（以前让 AI 用 WebFetch 打开，读不出项目名，一个月只出过 1 条）。",
+  "url": "https://trendshift.io/"
+ },
  "skills_sh": {
-  "_说明": "skills.sh（Vercel）的三个榜：总榜按安装量，trending 是近 24 小时，hot 是最近一小时对比昨天同一小时。接口要 Vercel 令牌，所以解析网页；每次安装都有自动安全审核，写 Skill 的介绍卡时打开它的页面看审核结果。",
+  "_说明": "skills.sh（Vercel）总榜，按安装量。趋势榜和 Hot 页 2026-12-22 撤掉了（假 Skill 刷榜，见 LeaderboardCoup），所以只抓总榜，和前 7 天的快照比安装量算「涨得快」。安装量能刷：安装很多而 GitHub 星数很少的自动跳过（material.py）。",
   "pages": {
-   "all-time": "https://skills.sh/",
-   "trending": "https://skills.sh/trending",
-   "hot": "https://skills.sh/hot"
+   "all-time": "https://skills.sh/"
   },
-  "limit": 25
+  "limit": 200
  },
  "youtube": {
   "_说明": "讲 GitHub 和 Skills 榜单的博主，用频道 RSS（免费、不要密钥），取最近 days 天的视频和描述里的仓库链接。2026-11-27 在他 Mac 浏览器里核实过订阅数和更新频率。title_must 只收标题匹配的视频（洛克船长一半是 AI 新闻）。不用的：Forkcast（停更）、GitHub Trending Digest（只复述日榜）、GithubTrends（太小）。max_extra_repos 是只在视频里出现、不在榜上的仓库最多补几个。 2026-11-30 查过每天的热榜汇总帖：OpenGithubs 日榜、github.hot、掘金热榜日榜都是照搬官方日榜，不跟；1elel1/githubdailytrending 的 AI 解读 11-18 起停更；GitTrending 订阅源落后网站六周、作者不明。",
   "days": 7,
-  "max_extra_repos": 40,
+  "max_extra_repos": 100,
   "channels": [
    {
     "name": "Github Awesome",
@@ -82,6 +80,12 @@
  },
  "curated": [
   {
+   "name": "HelloGitHub",
+   "type": "hellogithub",
+   "base": "https://raw.githubusercontent.com/521xueweihan/HelloGitHub/master/",
+   "_说明": "HelloGitHub 月刊全文（每月 28 号），每个项目带中文介绍和截图。2026-12-30 从只抓 RSS 摘要改成读全文。"
+  },
+  {
    "name": "阮一峰周刊",
    "base": "https://raw.githubusercontent.com/ruanyf/weekly/master/",
    "sections": [
@@ -92,11 +96,6 @@
   }
  ],
  "open_pages": [
-  {
-   "name": "Trendshift 日榜",
-   "url": "https://trendshift.io/",
-   "why": "GitHub 动量榜，带每个仓库的上榜历史；页面要脚本渲染，脚本抓不到"
-  },
   {
    "name": "anthropics/skills 最近提交",
    "url": "https://github.com/anthropics/skills/commits/main",

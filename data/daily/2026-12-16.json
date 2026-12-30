@@ -172,9 +172,31 @@
    "installs": 1900000,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +3188 星，在榜第 3 天，总星破 10.6 万"
+    "change": "今日 +3188 星，在榜第 3 天，总星破 10.6 万",
+    "from": "2026-10-23-S02"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   },
   {
    "name": "mattpocock/skills",
@@ -188,9 +210,29 @@
    "stars_total": 347938,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +904 星，总星 34.8 万"
+    "change": "今日 +904 星，总星 34.8 万",
+    "from": "2026-12-11-S02"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "动手前让 Claude 追问你，直到方案没漏洞",
+   "what": "一个访谈式技能：针对你的方案或设计逐条追问，直到每个分支都定下来。非代码场景也能用；`grill-with-docs` 会顺带更新术语表和决策记录。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "写投标方案、汇报 PPT 大纲前先让它追问一轮，补漏洞。"
+    },
+    {
+     "area": "生活",
+     "how": "做重大决定前拿来梳理利弊。"
+    }
+   ],
+   "install": "`npx skills add mattpocock/skills --skill grill-me -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "images": [
+    "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png"
+   ]
   },
   {
    "name": "context-mode",
@@ -205,9 +247,30 @@
    "stars_total": 40936,
    "repeat": {
     "first": "2026-12-10",
-    "change": "今日 +970 星，在榜第 6 天，总星 4.1 万"
+    "change": "今日 +970 星，在榜第 6 天，总星 4.1 万",
+    "from": "2026-12-10-S02"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "把工具输出挡在上下文外，省 Claude Code 上下文",
+   "what": "本地插件，工具输出放进沙箱和 SQLite 索引，只把摘要给模型。README 称 36 项基准输出体积中位数降 **99.4%**（自测）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "长会话里跑抓取、日志类命令时少撑爆上下文，ai-radar 跑脚本调试时用得上。"
+    }
+   ],
+   "install": "`claude plugin marketplace add mksglu/context-mode` 再 `claude plugin install context-mode@context-mode`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION（README 为 Elastic License 2.0）",
+   "safety": "黄",
+   "risk_brief": "沙箱工具在本机以你的权限执行代码",
+   "safety_note": "数据留本地、README 称零遥测；但 `ctx_execute` 以你的用户权限跑代码。防范：保持 Claude Code 的权限确认不关，不开付费 Gateway。需要 Node 24.15+。",
+   "images": [
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/stargazers-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-saving-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-flow-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/gateway/live.webp"
+   ]
   }
  ],
  "tools": [
@@ -293,9 +356,69 @@
    "stars_total": 128357,
    "repeat": {
     "first": "2026-12-15",
-    "change": "今日 +826 星，在榜第 2 天"
+    "change": "今日 +826 星，在榜第 2 天",
+    "from": "2026-12-15-G01"
    },
-   "id": "G02"
+   "id": "G02",
+   "brief": "本地跑的开源 ElevenLabs 替代：克隆声音、配音",
+   "what": "桌面应用，本地完成语音克隆、声音设计、视频配音、听写转写和有声书，称支持 646 种语言。Apple 芯片 Mac 可用，不要第三方 API Key。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给商务英语口播做配音或克隆自己的声音，省 ElevenLabs 月费。"
+    },
+    {
+     "area": "生活",
+     "how": "本地转写会议录音、听写。"
+    }
+   ],
+   "install": "见 https://voicestudio.sh",
+   "setup": "`brew` 装或下 release 安装包；Apple 芯片 macOS 13.3 以上，首次下载模型",
+   "license": "AGPL-3.0",
+   "safety": "黄",
+   "risk_brief": "默认模型权重非商用，要用麦克风和下载模型",
+   "safety_note": "应用本身 AGPL-3.0，但默认 OmniVoice 权重是 CC-BY-NC，做客户商用视频前要在模型管理里逐个核对。README 要求克隆声音须经本人同意。防范：商用只选许可证明确的模型。",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "给商务英语口播稿生成配音",
+     "克隆自己的声音，批量出多条口播",
+     "给已有视频做多语言配音"
+    ],
+    "how": [
+     "本地语音克隆和声音设计",
+     "视频配音、转写、有声书",
+     "Metal、CUDA 加速，无 GPU 走 CPU"
+    ],
+    "example": "在应用里导入口播稿，选克隆的声音，导出音频再丢进 FFmpeg 合成",
+    "effect": [
+     {
+      "text": "README 列出克隆、配音、转写等功能，称 646 种语言，没单独给英文质量数据",
+      "url": "https://github.com/debpalash/VoiceStudio"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "半小时",
+     "tools": "安装包、模型下载",
+     "where": "他 Mac（Apple 芯片）",
+     "cost": "免费"
+    },
+    "steps": [
+     "去 https://voicestudio.sh 或 release 页下载 Mac 版",
+     "打开后在模型管理里选许可证允许商用的英文模型",
+     "导入一段口播稿试一条配音",
+     "满意再接进 FFmpeg 剪辑流程"
+    ],
+    "fit": "替换口播视频里付费配音那一步；商用前先确认模型许可证，英文效果没人评价，先试一条。"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/debpalash/VoiceStudio/HEAD/docs/media/electron/dubbing.webp",
+    "https://raw.githubusercontent.com/debpalash/VoiceStudio/HEAD/docs/media/electron/voice-design.webp",
+    "https://raw.githubusercontent.com/debpalash/VoiceStudio/HEAD/docs/media/electron/models.webp",
+    "https://raw.githubusercontent.com/debpalash/VoiceStudio/HEAD/docs/media/electron/overview.webp"
+   ]
   },
   {
    "name": "orca",
@@ -309,9 +432,29 @@
    "stars_total": 185323,
    "repeat": {
     "first": "2026-12-12",
-    "change": "周榜 +17968 星，总星 18.5 万"
+    "change": "周榜 +17968 星，总星 18.5 万",
+    "from": "2026-12-12-G02"
    },
-   "id": "G03"
+   "id": "G03",
+   "brief": "同时开多个 Claude Code 的桌面 IDE",
+   "what": "开源 agent IDE：每个任务一个独立 worktree，并行跑多个 Claude Code 或 Codex，可审 diff，手机端配对收通知。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 里抓取、推送、建站三块同时让 Claude 并行改。"
+    }
+   ],
+   "setup": "`brew install --cask stablyai/orca/orca`，用自己的 Claude 订阅",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可接 Slack、GitHub，带 Computer Use 高权限",
+   "safety_note": "README 说明 Computer Use 能查看并操作桌面应用，机器人入口授权范围文档里才有。防范：先别开 Computer Use 和 Slack 接入，只用 worktree 并行。",
+   "images": [
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/bots.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/orchestration.poster.jpg"
+   ]
   },
   {
    "name": "markitdown",
@@ -324,9 +467,61 @@
    "stars_total": 202051,
    "repeat": {
     "first": "2026-12-10",
-    "change": "今日 +299 星，总星破 20 万"
+    "change": "今日 +299 星，总星破 20 万",
+    "from": "2026-11-30-G01"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "把 PDF、Word、PPT、Excel 转成 Markdown 喂给 AI",
+   "what": "微软出的 Python 小工具，把 PDF、PowerPoint、Word、Excel、图片、音频、HTML、YouTube 链接转成保留标题表格的 Markdown，给大模型读。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标书、客户发来的 PDF 先转 Markdown 再让 Claude 提要点"
+    },
+    {
+     "area": "创业",
+     "how": "外贸询盘附件批量转文本再分类"
+    }
+   ],
+   "install": "`pip install 'markitdown[all]'`",
+   "setup": "`pip install 'markitdown[all]'`，图片描述和语音转写要联网服务",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：把招标 PDF 转成 Markdown 让 Claude 逐条应答",
+     "汇报 PPT：把旧 PPT 转文本再重组",
+     "ai-radar 摘要环节清洗网页或文档素材"
+    ],
+    "how": [
+     "支持 PDF、Office、图片、音频、HTML、ZIP、EPub",
+     "保留标题、列表、表格、链接结构",
+     "命令行和 Python 接口都有"
+    ],
+    "example": "`markitdown 招标文件.pdf -o 招标文件.md`",
+    "effect": [
+     {
+      "text": "README 列明支持的格式，并提示按当前进程权限读文件、不可信输入要先清洗",
+      "url": "https://github.com/microsoft/markitdown"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3.10+、pip",
+     "where": "他 Mac、GitHub Actions",
+     "cost": "免费（图片描述等联网功能另计）"
+    },
+    "steps": [
+     "`pip install 'markitdown[all]'`",
+     "对一份旧 PDF 跑 `markitdown x.pdf -o x.md`",
+     "打开输出检查表格是否完整",
+     "再把 .md 交给 Claude 处理"
+    ],
+    "fit": "投标和 PPT 流程里先把原文件统一成 Markdown，Claude 读取更准，也省手工复制。",
+    "reviews_note": "还没人评价"
+   }
   }
  ],
  "youtube": [
