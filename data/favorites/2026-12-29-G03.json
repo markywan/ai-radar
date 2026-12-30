@@ -1,0 +1,72 @@
+{
+ "id": "2026-12-29-G03",
+ "date": "2026-12-29",
+ "type": "tools",
+ "library": "工具库",
+ "status": "待试",
+ "saved_at": "2026-12-30T07:51:37+00:00",
+ "item": {
+  "name": "agent-wechat",
+  "repo": "thisnick/agent-wechat",
+  "url": "https://github.com/thisnick/agent-wechat",
+  "on": [
+   "GitHub 日榜"
+  ],
+  "why_today": "今日 +841 星，在榜第 1 天",
+  "stars_today": 841,
+  "stars_total": 3560,
+  "days_on_list": 1,
+  "license": "MIT",
+  "license_tier": "能托管来卖",
+  "brief": "开源微信客户端，命令行和 API 让 Agent 收发消息",
+  "what": "非官方微信客户端，提供桌面应用、`wx` 命令行、HTTP/WebSocket API 和 OpenClaw 插件，基于微信 Linux 版实现。",
+  "uses": [
+   {
+    "area": "工作",
+    "how": "接 ai-radar：日报用 API 推到微信群，不依赖飞书。"
+   }
+  ],
+  "project": "ai-radar 日报",
+  "setup": "`npm i -g @agent-wechat/cli`，`wx serve` 后 `wx auth login` 手机确认",
+  "install": "`npm i -g @agent-wechat/cli`",
+  "safety": "黄",
+  "risk_brief": "非官方客户端，微信账号可能被限制",
+  "safety_note": "要登录你的微信账号，页面提醒微信条款仍适用、可能限制非官方客户端账号。防范：用小号，白名单默认关闭别乱开。",
+  "id": "G03",
+  "card": {
+   "uses": [
+    "ai-radar：日报推送到微信群",
+    "用 API 把收藏夹待试提醒发到自己微信",
+    "命令行收发微信消息"
+   ],
+   "how": [
+    "桌面应用 + `wx` 命令行",
+    "HTTP/WebSocket API",
+    "OpenClaw 插件，白名单默认关"
+   ],
+   "example": "`npm i -g @agent-wechat/cli && wx serve`，另开终端 `wx auth login`",
+   "effect": [
+    {
+     "text": "README：基于微信 Linux 官方版实现，不需要运行官方微信",
+     "url": "https://github.com/thisnick/agent-wechat"
+    }
+   ],
+   "reviews": [],
+   "deploy": {
+    "level": "半小时",
+    "tools": "Node、FFmpeg（语音视频要用）",
+    "where": "他 Mac",
+    "cost": "免费"
+   },
+   "steps": [
+    "`npm i -g @agent-wechat/cli`",
+    "`wx serve` 启动服务",
+    "另开终端 `wx auth login`，手机确认登录",
+    "用 HTTP API 发一条消息测试"
+   ],
+   "fit": "替换飞书推送那一步的备选；用微信小号，页面提示微信可能限制非官方客户端。",
+   "reviews_note": "还没人评价"
+  }
+ },
+ "deepdive": null
+}
