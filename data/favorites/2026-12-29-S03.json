@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-29-S03",
+ "date": "2026-12-29",
+ "type": "skills",
+ "library": "工具库",
+ "status": "待试",
+ "saved_at": "2026-12-30T07:37:32+00:00",
+ "item": {
+  "name": "linkedin-skills",
+  "repo": "sergebulaev/linkedin-skills",
+  "url": "https://github.com/sergebulaev/linkedin-skills",
+  "area": "宣传",
+  "on": [
+   "GitHub 日榜"
+  ],
+  "stars_total": 8942,
+  "stars_today": 910,
+  "repeat": {
+   "first": "2026-12-27",
+   "change": "今日 +910 星，在榜第 4 天"
+  },
+  "id": "S03"
+ },
+ "deepdive": "pending"
+}
