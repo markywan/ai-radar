@@ -18,6 +18,7 @@
 | 拼日报：星数、链接、配图、连续在榜由脚本填，漏了候选会报错；AI 写完后工作流再带 `--final` 拼一次兜底 | `scripts/merge.py` | 否 | — |
 | 连续在榜的沿用第一次写它时的介绍（brief、what、uses、安装、安全、配图、介绍卡），`repeat.from` 记抄自哪条 | `scripts/carry_over.py` | 否 | — |
 | 还没图的从 README 配图（连续在榜的先沿用第一次的图） | `scripts/enrich.py` | 否 | — |
+| 查 GitHub 项目怎么试：官网、最新发布里的 Mac 安装包，写进每条的 `try_it`（查不到不影响出日报） | `scripts/try_links.py` | 否 | Actions 自带的 `GITHUB_TOKEN` |
 | 校验和编号；从素材算过滤掉的名单（`dropped`）、扫描条数，从收藏夹挑「待试」最早的一个（`nudge`） | `scripts/validate.py` | 否 | — |
 | 提交日报和快照到 main | `daily.yml` 的「提交」步 | 否 | — |
 | 建站 | `publish.yml`、`scripts/build_site.py`、`web/` | 否 | — |
@@ -41,6 +42,14 @@
 ## 已定的规则和原因
 
 改这些之前先问仓库主人。
+
+- **装到 Mac 和试用**（2026-12-30 仓库主人：「最好能有一个"一键安装"，直接帮我安装并收藏到本地」「GitHub 这个站，也可以让我一键使用或试用」，取代 11-29 的「一键搭建不用了」）：
+  - Skills 条目有「装到 Mac」，GitHub 条目有「试用」，日报和收藏页都有。按钮打开 `ai-radar://skill/<日期-编号>` 或 `ai-radar://try/<日期-编号>`，由他 Mac 上的助手（`mac/`，说明见 `mac/README.md`）处理。手机上点了先收藏，回 Mac 在收藏页再点。
+  - 链接里只有编号，仓库地址由助手从自己的日报里查，不要改成把仓库地址或命令放进链接：任何网页都能打开这个链接。
+  - 装 Skill 只复制文件、不运行，也不调用 `npx skills add`；先做静态检查，命中就弹窗，默认不装；同名的不覆盖。原因：2026-12 skills.sh 上有大批带木马的假 Skill。
+  - 放在 `AI项目/精选skills`（他定的），`~/.claude/skills` 和 `~/.agents/skills` 里只放链接；试用放在 `AI项目/GitHub试用-Trials`。
+  - 「搭起来」是打开终端里的 Claude Code 照 `试用任务.md` 做，命令在沙盒里跑，要密钥、花钱、装系统软件时停下来问。启动用 `env -i` 只带几个变量，沙盒挡住整个主目录，默认不放行网页服务（`allowLocalBinding` 在 macOS 上会连带放行本机所有端口，他本机有没设密码的数据库），要用时单独弹窗问。2026-12-30 实测他的终端配置导出了密钥，原来的写法第三方程序读得到。改启动方式或沙盒设置后，先看 `test_launch_drops_secrets` 过不过。
+  - 助手不自动更新：改了 `mac/` 要在他 Mac 上重新跑一次 `mac/install.sh`。自测 `python3 mac/test_radar.py`。
 
 - **按方向找，热榜只当补充**（2026-12-30 仓库主人：「全部重新再分析一遍，并主动告诉我应该怎么去抓到我想要的……并且进行调整」）。查 12 月 25 期得出的：
   - 热榜量的是「开发者觉得什么热」，不是「他用得上什么」。进过候选的 973 个项目里，带生意类话题的只有约 3%；同样的方向直接在 GitHub 上搜，有 2459 个 200 星以上、还在更新的，只有 72 个进过候选。外贸、获客这类工具常只有几十上百星，永远上不了热榜。他收藏的 25 条里一半以上是这类。
@@ -69,7 +78,7 @@
   - 对上他项目的最多 5 个写完整介绍卡，「效果」「别人怎么说」每条带打开过的链接，找不到写「还没人评价」。项目清单放仓库变量 `MY_PROJECTS`（仓库公开，不进仓库），没填时用 `prompts/daily.md` 里的默认清单。
   - 固定来源（11-27 在他 Mac 上核实）：GitHub Trending（总榜、Python、TypeScript、中文区日榜和周榜）、增星历史接口、Trendshift（AI 打开）、HelloGitHub；skills.sh 总榜/趋势/Hot、GitHub Skills 话题、anthropics/skills、ClaudeMarketplaces；YouTube：Github Awesome、IT咖啡馆「Github 一周热点」、AI LABS（洛克船长备选）。评价：HN、GitHub issue、YouTube、skills.sh 审核、X。不用：SkillsMP、ClawHub、Forkcast、GitHub Trending Digest、TikHub。
   - 停了：机会池、今日机会、7 条门槛和 100 分、按星期轮主线、每天的 opus 深挖、Product Hunt、V2EX、TrustMRR、TED、SAM.gov、Apify、issue 需求榜、行业话题搜索、新项目雷达。配置挪到 `config/sources.json` 的 `stopped`，脚本和 `data/opportunities/` 留着不删。
-  - 一键搭建（复制给 Claude Code 的指令、Mac 上的 `/try`、云端试装）不做。
+  - 一键搭建（复制给 Claude Code 的指令、Mac 上的 `/try`、云端试装）不做。（2026-12-30 他改了主意，见最上面「装到 Mac 和试用」。）
   - 只从锚定源挑过的条目里选（2026-11-30 他提：「跟踪每天汇总 GitHub Trending 的信息源，不用再全部抓」）。查过：每天的热榜汇总帖（OpenGithubs 日榜、github.hot、掘金热榜日榜）都是照搬官方日榜，不跟；1elel1/githubdailytrending 的 AI 解读 11-18 起停更；GitTrending 订阅源落后网站六周、作者不明。锚定：Trendshift、Github Awesome、IT咖啡馆、阮一峰周刊（新加，读 ruanyf/weekly 仓库的 markdown）、HelloGitHub、skills.sh 趋势和 Hot、AI LABS。官方日榜和 Skills 话题只当底数，`fetch.py` 的 `gate()` 按 `config/sources.json` 的 `github.gate` 过滤（涨星、周榜、在榜天数、被锚定源或 HN 提到），筛掉的个数在 raw 的 `cut`。12-01 第一期发现「在榜 3 天以上」这条把日榜 80 条留下 39 条，去掉了；对上项目的条目没写介绍卡时 `validate.py` 会要求补（每天最多 5 张）。
 - 下面到「主令牌失效」之前是 2026-11-26 到 11-28 机会池版的规则，已被上一条取代，留作历史：
 

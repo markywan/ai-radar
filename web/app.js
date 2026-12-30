@@ -218,10 +218,10 @@
   function actBtns(fid, withDeep, extra) {
     var s = savedSet()[fid];
     var fav = '<button class="btn" data-op="fav" data-id="' + esc(fid) + '"' + (s ? ' data-done="1"' : "") + ">" + (s ? "★ 已收藏" : "☆ 收藏") + "</button>";
-    var deep = withDeep ? '<button class="btn primary" data-op="deep" data-id="' + esc(fid) + '"' + (s === "deep" ? " disabled" : "") + ">" + (s === "deep" ? "深挖中" : "收藏并深挖") + "</button>" : "";
+    var deep = withDeep ? '<button class="btn' + (/data-mac/.test(extra || "") ? "" : " primary") + '" data-op="deep" data-id="' + esc(fid) + '"' + (s === "deep" ? " disabled" : "") + ">" + (s === "deep" ? "深挖中" : "收藏并深挖") + "</button>" : "";
     return '<div class="acts">' + (extra || "") + fav + deep + "</div>";
   }
-  function doAction(btn) {
+  function doAction(btn, doneMsg) {
     var op = btn.getAttribute("data-op"), fid = btn.getAttribute("data-id"), st = btn.getAttribute("data-s") || "";
     var key = store("radar-key");
     if (EMBED && EMBED.preview) { toast("这是预览版，网站部署后按钮才能用"); return; }
@@ -233,12 +233,37 @@
       .then(function (j) {
         if (op === "status") { toast(j.title + "，一两分钟后网站更新"); btn.textContent = "✓ " + btn.textContent; return; }
         var s = savedSet(); s[fid] = op === "deep" ? "deep" : (s[fid] || "fav"); store("radar-saved", JSON.stringify(s));
-        toast(op === "deep" ? "已收藏，Claude 开始深挖，完成后飞书通知你" : "已收藏，几分钟后出现在收藏页");
+        toast(doneMsg || (op === "deep" ? "已收藏，Claude 开始深挖，完成后飞书通知你" : "已收藏，几分钟后出现在收藏页"));
         var box = btn.parentNode, fav = box && box.querySelector('[data-op="fav"]');
         if (fav) { fav.setAttribute("data-done", "1"); fav.textContent = "★ 已收藏"; fav.disabled = false; }
         if (op === "deep") { btn.textContent = "深挖中"; btn.disabled = true; }
       })
       .catch(function (e) { btn.disabled = false; toast("没成功：" + e.message); });
+  }
+
+  /* ---------- 装到 Mac / 试用 ----------
+     网页不能往电脑里写文件，按钮打开 ai-radar:// 链接，由 Mac 上的助手（仓库 mac/）下载、检查、安装。
+     手机和别的电脑上点了先收藏，回到 Mac 在收藏页再点。装 Skill 时顺便收藏 */
+  var ON_MAC = /Mac/.test(navigator.platform || "") && !(navigator.maxTouchPoints > 1);  /* iPad 也自称 Mac */
+  function macBtn(fid, it) {
+    var kind = /-S\d\d$/.test(fid) ? "skill" : /-G\d\d$/.test(fid) ? "try" : "";
+    if (!kind || !(/^[\w.-]+\/[\w.-]+$/.test(it.repo || "") || /(github\.com|skills\.sh)\/[\w.-]+\/[\w.-]+/.test(it.url || ""))) return "";
+    return '<button class="btn primary" data-mac="' + kind + '" data-id="' + esc(fid) + '">' + (kind === "skill" ? "装到 Mac" : "试用") + "</button>";
+  }
+  function siteBtn(it) { var u = (it.try_it || {}).site; return u ? link("官网 ↗", u, "btn") : ""; }
+  function doMac(btn) {
+    var fid = btn.getAttribute("data-id"), kind = btn.getAttribute("data-mac");
+    if (EMBED && EMBED.preview) { toast("这是预览版，网站部署后按钮才能用"); return; }
+    var fav = btn.parentNode.querySelector('[data-op="fav"]');
+    var saved = !fav || !!savedSet()[fid];  /* 收藏页里没有收藏按钮，都是收藏过的 */
+    if (!ON_MAC) {
+      if (saved) toast("要在 Mac 上点。已经在收藏里，回到 Mac 打开收藏页再点一次");
+      else doAction(fav, "已收藏。回到 Mac 打开收藏页，再点一次「" + btn.textContent + "」");
+      return;
+    }
+    location.href = "ai-radar://" + kind + "/" + fid;
+    toast("已交给 Mac 上的助手。浏览器问要不要打开时，勾上「始终允许」");
+    if (kind === "skill" && !saved && worker() && store("radar-key")) doAction(fav, "正在安装，也收藏好了");
   }
 
   /* ---------- 配图：右侧一张封面，点开后一排缩略图，点任意一张看大图 ---------- */
@@ -382,7 +407,7 @@
     var deep = v4 && did ? '<details data-deep="' + esc(did) + '"><summary>深挖介绍</summary><div class="deep" id="deep-' + esc(did) + '"><p class="empty">加载中……</p></div></details>' : "";
     var extra = v4 ? (it.card ? cardHtml(it.card) : "") + deep : "";
     var body = '<div class="row-b" id="' + bid + '" hidden>' + (red ? riskBox(it) : "") + biz + (it.what ? '<p class="what">' + rich(it.what) + "</p>" : "") + strip(gid, imgs) + uses + demand + factsHtml + (red ? "" : riskBox(it)) + extra +
-      actBtns(gid, v4 ? !did && !it.card : true, link(kind === "tools" ? "GitHub ↗" : /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "看仓库 ↗", it.url, "btn")) + FOLD + "</div>";
+      actBtns(gid, v4 ? !did && !it.card : true, macBtn(gid, it) + link(kind === "tools" ? "GitHub ↗" : /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "看仓库 ↗", it.url, "btn") + siteBtn(it)) + FOLD + "</div>";
     return '<li class="row item' + (imgs.length ? " has-img" : "") + '"' + (v4 ? ' data-area="' + esc(areas.join(" ")) + '"' : "") + ">" + head + risk + body + "</li>";
   }
   function renderItems(kind) {
@@ -863,7 +888,7 @@
   function favType(f) { return f.type || FAV_TYPE[String(f.id).slice(11, 12)] || "news"; }
   function renderFav() {
     var favs = (state.index.favorites || []).slice().sort(function (a, b) { return String(b.saved_at || "").localeCompare(String(a.saved_at || "")); });
-    var head = '<div class="page-h"><h1>收藏</h1><p>按类别放。没深挖的可以点「深挖」，深挖完的报告直接显示在条目下面。</p></div>';
+    var head = '<div class="page-h"><h1>收藏</h1><p>按类别放。在 Mac 上可以直接点「装到 Mac」或「试用」。没深挖的可以点「深挖」，深挖完的报告直接显示在条目下面。</p></div>';
     if (!favs.length) { app.innerHTML = head + '<p class="empty">还没有收藏。在日报里点「收藏」或「收藏并深挖」，几分钟后会出现在这里。</p>'; return; }
     var groups = {}, local = savedSet();
     favs.forEach(function (f) { var k = favType(f); (groups[k] = groups[k] || []).push(f); });
@@ -872,10 +897,11 @@
         var it = f.item || {}, nm = splitName(favName(f));
         var pending = f.deepdive === "pending" || (f.deepdive !== "done" && local[f.id] === "deep");
         var dd = f.deepdive === "done" ? '<span class="st done">已深挖</span>' : pending ? '<span class="st pending">深挖中</span>' : '<span class="st">未深挖</span>';
+        var mac = macBtn(f.id, it);
         var body = f.deepdive === "done"
-          ? '<details class="deep-d" data-deep="' + esc(f.id) + '" open><summary class="btn">深挖报告</summary><div class="deep" id="deep-' + esc(f.id) + '"><p class="empty">加载中……</p></div></details>'
-          : '<div class="acts">' + (it.url ? link("看原文 ↗", it.url, "btn") : "") +
-            (pending ? '<button class="btn primary" disabled>深挖中</button>' : '<button class="btn primary" data-op="deep" data-id="' + esc(f.id) + '">深挖</button>') + "</div>";
+          ? (mac ? '<div class="acts">' + mac + link("看原文 ↗", it.url, "btn") + siteBtn(it) + "</div>" : "") + '<details class="deep-d" data-deep="' + esc(f.id) + '" open><summary class="btn">深挖报告</summary><div class="deep" id="deep-' + esc(f.id) + '"><p class="empty">加载中……</p></div></details>'
+          : '<div class="acts">' + mac + (it.url ? link("看原文 ↗", it.url, "btn") : "") + siteBtn(it) +
+            (pending ? '<button class="btn primary" disabled>深挖中</button>' : '<button class="btn' + (mac ? "" : " primary") + '" data-op="deep" data-id="' + esc(f.id) + '">深挖</button>') + "</div>";
         return '<li class="row fav" id="fav-' + esc(f.id) + '"><div class="row-h" style="cursor:default">' +
           '<span class="t">' + (it.url ? link(nm[0], it.url) : esc(nm[0])) + dd + "</span>" +
           '<span class="brief">' + esc(plain(it.brief || it.one_liner || it.what || it.summary || "")) + "</span>" +
@@ -950,6 +976,7 @@
     if (t.hasAttribute("data-nf")) { applyNeedFilter(t); return; }
     if (t.hasAttribute("data-goto")) { gotoItem(t.getAttribute("data-goto")); return; }
     if (t.hasAttribute("data-tab")) { state.tab = t.getAttribute("data-tab"); if (state.tab === "today") state.date = null; state.focus = null; render(); window.scrollTo(0, 0); }
+    else if (t.hasAttribute("data-mac")) doMac(t);
     else if (t.hasAttribute("data-op")) doAction(t);
     else if (t.hasAttribute("data-date")) { state.tab = "today"; state.date = t.getAttribute("data-date"); render(); window.scrollTo(0, 0); }
     else if (t.hasAttribute("data-read")) setRead(t.getAttribute("data-d"), t.getAttribute("data-read") === "1");

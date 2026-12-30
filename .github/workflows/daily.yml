@@ -212,6 +212,12 @@ jobs:
         if: steps.day.outputs.skip != 'true'
         run: python3 scripts/enrich.py "data/daily/${{ steps.day.outputs.date }}.json" || echo "配图失败，跳过"
 
+      - name: 查 GitHub 项目怎么试（官网、Mac 安装包）
+        if: steps.day.outputs.skip != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/try_links.py "data/daily/${{ steps.day.outputs.date }}.json" || echo "没查成，跳过"
+
       - name: 校验
         if: steps.day.outputs.skip != 'true'
         run: python3 scripts/validate.py "data/daily/${{ steps.day.outputs.date }}.json" --final
