@@ -84,6 +84,8 @@ def collect(raw):
         for flag, label in (("zh_list", "中文日榜"), ("stars_week", "GitHub 周榜"), ("stars_month", "GitHub 月榜")):
             if r.get(flag) and label not in c["on"]:
                 c["on"].append(label)
+    for r in raw.get("trendshift") or []:
+        add(r, "Trendshift")
     for r in raw.get("skill_repos") or []:
         add(r, "Skills 话题")
     for r in (raw.get("skills_sh") or {}).get("all-time") or []:
@@ -279,7 +281,7 @@ def pick_images(c, readme):
 
 def dossier(c):
     repo = c.get("repo")
-    if repo and c.get("stars_total") is None:
+    if repo and (c.get("stars_total") is None or "license" not in c):
         try:
             m = fetch.repo_brief(repo)
             for f in ("description", "stars_total", "license", "license_tier", "screen", "age_days", "homepage", "topics"):

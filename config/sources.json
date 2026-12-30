@@ -36,6 +36,10 @@
    "skill_min_keep_stars": 50
   }
  },
+ "trendshift": {
+  "_说明": "GitHub 动量榜。2026-12-30 起由脚本直接读网页里嵌的榜单数据（以前让 AI 用 WebFetch 打开，读不出项目名，一个月只出过 1 条）。",
+  "url": "https://trendshift.io/"
+ },
  "skills_sh": {
   "_说明": "skills.sh（Vercel）总榜，按安装量。趋势榜和 Hot 页 2026-12-22 撤掉了（假 Skill 刷榜，见 LeaderboardCoup），所以只抓总榜，和前 7 天的快照比安装量算「涨得快」。安装量能刷：安装很多而 GitHub 星数很少的自动跳过（material.py）。",
   "pages": {
@@ -92,11 +96,6 @@
   }
  ],
  "open_pages": [
-  {
-   "name": "Trendshift 日榜",
-   "url": "https://trendshift.io/",
-   "why": "GitHub 动量榜，带每个仓库的上榜历史；页面要脚本渲染，脚本抓不到"
-  },
   {
    "name": "anthropics/skills 最近提交",
    "url": "https://github.com/anthropics/skills/commits/main",

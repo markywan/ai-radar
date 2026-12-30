@@ -717,6 +717,22 @@ def fetch_hellogithub(cfg):
     return out
 
 
+def fetch_trendshift(url):
+    """Trendshift 日榜（GitHub 动量榜）。页面看着要脚本渲染，其实榜单数据嵌在网页的 Next.js 载荷里（initialData），直接读。"""
+    page = get(url)
+    chunks = []
+    for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page):
+        chunks.append(json.loads(m.group(1)))
+    data = "".join(chunks)
+    i = data.find('"initialData":[')
+    if i < 0:
+        raise ValueError("页面里没找到榜单数据")
+    rows, _ = json.JSONDecoder().raw_decode(data, i + len('"initialData":'))
+    return [{"repo": r["full_name"], "url": f"https://github.com/{r['full_name']}", "rank": r.get("rank"),
+             "description": (r.get("repository_description") or "")[:300], "language": r.get("repository_language") or None,
+             "stars_total": r.get("repository_stars")} for r in rows if "/" in str(r.get("full_name"))]
+
+
 def gate(raw, cfg):
     """只留锚定源挑过的：官方日榜和 Skills 话题当底数，够格的才进候选，其余只记个数。
     够格：当天涨星 min_stars_today 以上、周榜 min_stars_week 以上（min_days 默认不用：日榜上的仓库常挂好几天）、
@@ -1033,6 +1049,13 @@ def main():
         snap.parent.mkdir(parents=True, exist_ok=True)
         snap.write_text(json.dumps([{k: r.get(k) for k in ("repo", "stars_total", "stars_today", "stars_week", "on_page")}
                                     for r in raw["github_trending"]], ensure_ascii=False, indent=0), "utf-8")
+
+    raw["trendshift"] = []
+    if cfg.get("trendshift"):
+        try:
+            raw["trendshift"] = fetch_trendshift(cfg["trendshift"]["url"])
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"Trendshift: {e}")
 
     # Skills：GitHub 话题里最近有提交的仓库、skills.sh 三个榜
     d0 = (dt.date.fromisoformat(args.date) - dt.timedelta(days=cfg["github"].get("skill_days", 7))).isoformat()

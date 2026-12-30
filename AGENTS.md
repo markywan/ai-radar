@@ -10,7 +10,7 @@
 | 步骤 | 文件 | 要 AI 吗 | 要什么密钥 |
 |---|---|---|---|
 | 定时触发：Cloudflare Worker 定时器北京时间 1:23、3:23、5:23 发 `daily_tick`（准点），GitHub 定时 1:23 到 6:23 每小时一次兜底，当天已有日报就跳过 | `worker/wrangler.toml`、`worker/worker.js`、`.github/workflows/daily.yml` | 否 | Worker 的 `GITHUB_TOKEN` |
-| 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜月榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜（和前 7 天快照比安装量）、YouTube 博主频道 RSS 和描述里的仓库、HelloGitHub 月刊全文、阮一峰周刊、HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
+| 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜月榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜（和前 7 天快照比安装量）、YouTube 博主频道 RSS 和描述里的仓库、HelloGitHub 月刊全文、阮一峰周刊、Trendshift 日榜、HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
 | 整理候选档案：按仓库合并，连续在榜和疑似刷量的先分出去，每个新候选取 README（中文优先）、SKILL.md、截图，12 个一批写到 `data/raw/<日期>/` | `scripts/material.py` | 否 | `GITHUB_TOKEN` |
 | **写日报**：逐批读档案，每个候选写介绍或给跳过原因，写到 `data/raw/<日期>/out/`，运行 `merge.py`、`validate.py` | `prompts/daily.md` | **是**，要能读写文件、打开网页、运行这两个脚本 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
 | 拼日报：星数、链接、配图、连续在榜由脚本填，漏了候选会报错 | `scripts/merge.py` | 否 | — |
@@ -42,6 +42,7 @@
   - 默认放进来，只按固定的几种原因跳过（和创业无关、游戏或纯学术、纯底层库、视频生意、质量差、疑似刷量、重复、今天放不下），原因显示在网站底部。取代下面 11-27、11-29 的「帮助不大或拿不准的不放」「默认不放」和 35 条、9000 字上限。
   - 脚本先取好每个候选的 README、SKILL.md、截图，AI 分批读，每个候选都要有结果（`merge.py` 查）。
   - 每条有 `what`（至少 40 字）和图；README 没图用周刊配图或 GitHub 分享卡片。
+  - Trendshift 由脚本读网页里嵌的榜单数据。
   - skills.sh 只抓总榜；2026-12 的假 Skill 潮（LeaderboardCoup）之后，安装量很大而星数很少的自动跳过。
   - 不变的：不写 AI 新闻、不找生意机会、不做视频内容生意。
 
@@ -122,7 +123,6 @@
 
 ## 还没定的事（2026-12-30）
 
-- Trendshift 脚本抓不到、AI 用 WebFetch 也读不出项目名，一个月只出过 1 条。要么写解析器（要先看到网页原文），要么从锚定源里去掉。
 - X 搜索接口返回 410，Skills 讨论抓不到；只影响介绍卡的「别人怎么说」。
 
 - **项目清单**：仓库主人还没填。在仓库 Settings → Secrets and variables → Actions → Variables 加 `MY_PROJECTS`，一行一个「项目名｜在哪｜用什么｜想找什么样的工具」；不填就按 `prompts/daily.md` 的默认清单。
