@@ -220,6 +220,8 @@ def item_line(it):
     nums = "，".join(x for x in [f"今日 +{it['stars_today']:,}" if it.get("stars_today") is not None else "",
                                 f"{it['installs']:,} 安装" if it.get("installs") is not None else ""] if x)
     areas = "·".join(dict.fromkeys(u.get("area", "") for u in it.get("uses") or [] if isinstance(u, dict))) or it.get("area", "")
+    if it.get("need") and it["need"] != "其他":
+        areas = it["need"]  # 2026-12-31 起写方向（外贸获客、SEO……），比「创业」「工作」更看得出是干什么的
     return (f"· {tag}[{name}]({it['url']})　{areas}｜{clean(it.get('brief') or it.get('what'))}"
             + (f"　<font color='grey'>{nums}</font>" if nums else ""))
 
@@ -240,11 +242,13 @@ def daily_card_v4(date, doc):
         els.append(md("⚠️ **主令牌失败了，今天这期是用备用密钥（按量付费）写的。**\n" + (os.environ.get("HINT") or "去运行记录看原因，换好令牌后备用密钥就不再用。")))
     head = clean((doc.get("headline") or [""])[0])
     els.append(md(f"**{head}**" if head else ""))
+    if doc.get("needs_today"):
+        els.append(md("今天重点找：" + "、".join(doc["needs_today"])))
     els.append(md("　".join(x for x in [
         f"扫描 {st['scanned']} 条，留下 {st.get('kept', len(skills) + len(tools))} 条" if st.get("scanned") is not None else "",
         f"介绍卡 {st['cards']} 张（⭐）" if st.get("cards") else "",
         f"读完约 {st['read_minutes']} 分钟" if st.get("read_minutes") else ""] if x)))
-    for title, lst in (("Skills 榜", skills), ("GitHub 榜", tools)):
+    for title, lst in ((("工具和网站", tools), ("Skills", skills)) if doc.get("needs_today") else (("Skills 榜", skills), ("GitHub 榜", tools))):
         if lst:
             # 2026-12-30 起一天可能上百条，飞书卡片有大小上限：新的最多列 CARD_NEW 条、连续在榜 CARD_REPEAT 条，其余在网站看
             fresh = [it for it in lst if not it.get("repeat")]

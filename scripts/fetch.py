@@ -465,6 +465,113 @@ def fetch_topics(cfg, since_day):
     return out
 
 
+# ---------- 按方向找（2026-12-30 起的主线） ----------
+
+def fetch_openalternative(cfg):
+    """开源替代品清单：{规整过的名字: [{name, desc, stars, category}]}。清单只给项目名和约数星数，没有仓库地址，用来认人工收录过的。"""
+    out, cat = {}, ""
+    for line in get(cfg["url"]).splitlines():
+        h = re.match(r"### (.+)", line)
+        if h:
+            cat = h.group(1).strip()
+        m = re.match(r"- \**\[([^\]]+)\]\(https://openalternative\.co/([\w-]+)\)\** - (.*?) (?:`[^`]*` )?`⭐ ([\d.]+)(K?)`", line)
+        if m:
+            e = {"name": m.group(1).strip(), "desc": m.group(3), "category": cat,
+                 "stars": float(m.group(4)) * (1000 if m.group(5) else 1)}
+            for k in {re.sub(r"[^a-z0-9]", "", x.lower()) for x in (m.group(1), m.group(2))}:
+                out.setdefault(k, []).append(e)
+    return out
+
+
+def todays_needs(cfg, date):
+    """今天轮到哪几个方向：按日期往下排，per_day 个一组。"""
+    lst, n = cfg["list"], cfg.get("per_day", 4)
+    i = dt.date.fromisoformat(date).toordinal() * n % len(lst)
+    return [lst[(i + j) % len(lst)] for j in range(min(n, len(lst)))]
+
+
+def looks_fake(r):
+    """刷星的假仓库：上百颗星却几乎没人 fork。2026-12 有一批冒充商业软件安装包的（名字带 -desktop、-2026，几天 480 星、0 fork）。"""
+    return (r.get("stars_total") or 0) >= 60 and (r.get("fork_ratio") or 0) < .002
+
+
+FOREIGN = re.compile(r"[\u0400-\u04ff]|[ãõçáéíóúâêôàüößñăđơưığş]|\b(?:para|com|seu|sua|und|für|der|les|des|pour|della|ile)\b", re.I)
+
+
+def need_score(r):
+    """同一组里谁排前面。新的看平均每天涨多少星；老牌的和中文的看总星（开根号，免得几十万星的清单永远排前面）。
+    开源替代品清单收录过的、几个词都搜到的加分；简介是俄语、葡语这类的多半只适合当地，往后放。"""
+    if r["bucket"] == "新":
+        v = r["stars_total"] / max(r["age_days"], 7)
+    else:
+        v = r["stars_total"] ** .5 * (3 if r.get("alt") else 1)
+        if r["bucket"] == "中文" and r["age_days"] <= 365:
+            v *= 2
+    return v * (1 + .3 * (len(r["queries"]) - 1)) * (.2 if len(FOREIGN.findall(r.get("description") or "")) >= 2 else 1)
+
+
+def fetch_needs(cfg, alt, date):
+    """今天这几个方向在 GitHub 上搜一遍：每个词搜两次，一次按总星（老牌的），一次只看最近 new_days 天新建的。
+    返回按方向排好的仓库：need 是方向；bucket 是 新 / 老牌 / 中文（中文关键词搜到的，星数常只有几十上百，单独留位置）；
+    rank 是在那一组里的名次。写没写过由 material.py 查。"""
+    d0 = dt.date.fromisoformat(date)
+    active = (d0 - dt.timedelta(days=cfg.get("pushed_days", 45))).isoformat()
+    born = (d0 - dt.timedelta(days=cfg.get("new_days", 270))).isoformat()
+    out = []
+    for need in todays_needs(cfg, date):
+        found = {}
+        for q in need["queries"]:
+            low = cfg.get("keyword_min_stars", 60) if " in:" in q else cfg.get("min_stars", 200)
+            for extra in (f"stars:>={low}", f"stars:>={cfg.get('new_min_stars', 60)} created:>{born}"):
+                try:
+                    hits = gh_search(f"{q} {extra} pushed:>{active} archived:false", per_page=60)
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"按方向找「{need['name']}」{q}: {e}")
+                    continue
+                for r in hits:
+                    f = found.setdefault(r["repo"].lower(), {**r, "need": need["name"], "queries": []})
+                    if q not in f["queries"]:
+                        f["queries"].append(q)
+        fake = [k for k, r in found.items() if looks_fake(r)]
+        for k in fake:
+            found.pop(k)
+        for r in found.values():
+            r["age_days"] = max(1, (d0 - parse_date(r["created_at"]).date()).days)
+            zh = any(re.search(r"[\u4e00-\u9fff]", q) for q in r["queries"])
+            r["bucket"] = "中文" if zh else "新" if r["age_days"] <= cfg.get("new_days", 270) else "老牌"
+            name = re.sub(r"[^a-z0-9]", "", r["repo"].split("/")[1].lower())
+            hit = next((e for e in alt.get(name, []) if abs(e["stars"] - r["stars_total"]) <= r["stars_total"] * .1 + 60), None)
+            if hit:
+                r["alt"] = f"{hit['category']}：{hit['desc']}"
+        for b in ("新", "老牌", "中文"):
+            same = sorted((r for r in found.values() if r["bucket"] == b), key=need_score, reverse=True)
+            for i, r in enumerate(same[:150], 1):
+                out.append({**r, "rank": i})
+        print(f"按方向找「{need['name']}」：{len(found)} 个，去掉疑似刷星 {len(fake)} 个", file=sys.stderr)
+    return out
+
+
+def fetch_sites(cfg, date):
+    """中国独立开发者项目列表：前一天登记的网站和小工具（当天的还没登记完），那天没有就取最近三天里最新的一天。"""
+    d0 = dt.date.fromisoformat(date)
+    for part in re.split(r"\n### (?=\d{4} 年)", get(cfg["url"]))[1:8]:
+        head, _, body = part.partition("\n")
+        m = re.match(r"(\d+) 年 (\d+) 月 (\d+) 号", head)
+        ago = (d0 - dt.date(*map(int, m.groups()))).days if m else 99
+        if not 1 <= ago <= 3:
+            continue
+        out = []
+        for line in body.splitlines():
+            t = re.match(r"\*\s*:white_check_mark:\s*\[([^\]]+)\]\((https?://[^)\s]+)\)[：:]?\s*(.*)", line)
+            if t:
+                text = re.sub(r"\s+-\s+\[[^\]]*\]\([^)]*\).*$", "", t.group(3))
+                out.append({"title": t.group(1).strip(), "url": t.group(2), "description": strip_tags(text, 240),
+                            "repos": repos_in(line)[:1], "day": f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"})
+        if out:
+            return out
+    return []
+
+
 def favorite_repos(limit):
     """收藏过的 GitHub 仓库（工具和 Skills），最近收藏的在前：[(仓库, 收藏编号)]。"""
     out, seen = [], set()
@@ -1057,7 +1164,25 @@ def main():
         except Exception as e:  # noqa: BLE001
             errors.append(f"Trendshift: {e}")
 
-    # Skills：GitHub 话题里最近有提交的仓库、skills.sh 三个榜
+    # 主线：按他的方向去 GitHub 上搜，加独立开发者每天登记的新网站，和补漏队列
+    raw["need_repos"], raw["needs_today"], raw["sites"] = [], [], []
+    if cfg.get("needs"):
+        alt = {}
+        try:
+            alt = fetch_openalternative(cfg["openalternative"]) if cfg.get("openalternative") else {}
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"开源替代品清单: {e}")
+        raw["needs_today"] = [{"name": n["name"], "want": n["want"]} for n in todays_needs(cfg["needs"], args.date)]
+        raw["need_repos"] = fetch_needs(cfg["needs"], alt, args.date)
+    if cfg.get("sites"):
+        try:
+            raw["sites"] = fetch_sites(cfg["sites"], args.date)
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{cfg['sites'].get('name', '独立开发者名单')}: {e}")
+    queue = ROOT / "config/backlog.txt"
+    raw["backlog"] = [x.strip() for x in queue.read_text("utf-8").splitlines() if re.fullmatch(r"[\w.-]+/[\w.-]+", x.strip())] if queue.is_file() else []
+
+    # Skills：GitHub 话题里最近有提交的仓库、skills.sh 总榜
     d0 = (dt.date.fromisoformat(args.date) - dt.timedelta(days=cfg["github"].get("skill_days", 7))).isoformat()
     raw["skill_repos"] = []
     got = set()

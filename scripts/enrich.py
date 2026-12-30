@@ -188,8 +188,8 @@ def main(path, check=True):
                 if len(ranked) >= MAX_IMAGES * 2:
                     break
             keep = [r[-1] for r in sorted(ranked)][:MAX_IMAGES]
-            if keep:
-                item["images"] = keep
+            # README 没有截图的，用 GitHub 的分享卡片（名字、简介、星数），保证每条都有图
+            item["images"] = keep or [f"https://opengraph.githubassets.com/1/{repo}"]
             print(f"{repo}: {len(keep)} 张图")
     p.write_text(json.dumps(doc, ensure_ascii=False, indent=1), "utf-8")
 

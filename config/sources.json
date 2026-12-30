@@ -1,6 +1,212 @@
 {
- "_说明": "日报的抓取来源。2026-11-29 起（format 4）只抓 GitHub 榜单和 Skills 榜单，外加讲榜单的 YouTube 博主；机会池、今日机会和它们的来源都停了（仓库主人定），停用的配置挪到最下面的 stopped 里，脚本不再读。改这里就能增删信源，不用改代码。抓不到的来源会记进 errors，不会让整个任务失败。不用 TikHub，不抓 AI 新闻。 2026-11-30 起只从锚定源挑过的条目里选（仓库主人定）：官方日榜和 Skills 话题当底数，按 github.gate 过滤，够格的才进候选。",
+ "_说明": "日报的抓取来源。2026-11-29 起（format 4）只抓 GitHub 榜单和 Skills 榜单，外加讲榜单的 YouTube 博主；机会池、今日机会和它们的来源都停了（仓库主人定），停用的配置挪到最下面的 stopped 里，脚本不再读。改这里就能增删信源，不用改代码。抓不到的来源会记进 errors，不会让整个任务失败。不用 TikHub，不抓 AI 新闻。 2026-11-30 起只从锚定源挑过的条目里选（仓库主人定）：官方日榜和 Skills 话题当底数，按 github.gate 过滤，够格的才进候选。 2026-12-30 起主线换成「按方向找」（needs），热榜只当补充。",
  "feeds": [],
+ "needs": {
+  "_说明": "2026-12-30 起的主线：按仓库主人的方向去 GitHub 上搜，不等项目自己上热榜。查过 12 月的 25 期：热榜和博主提到的 973 个项目里只有约 3% 和生意有关；同样的方向直接搜能搜到 2000 多个还在更新的，其中 72 个上过榜。每天轮 per_day 个方向（三天轮完一圈），每个方向先列 shortlist 个没写过的给 AI 初筛（prompts/pick.md），挑最多 per_need 个取详情：new_days 天内新建涨得快的、老牌的（开源替代品清单收过的优先）、中文关键词搜到的，三组轮流取。queries 是 GitHub 搜索语法，中文关键词的星数门槛低（外贸这类项目常只有几十上百星，永远上不了热榜）。want 写给日报 AI 看。加方向、换词只改这里。",
+  "per_day": 4,
+  "per_need": 8,
+  "shortlist": 40,
+  "new_days": 270,
+  "min_stars": 200,
+  "new_min_stars": 60,
+  "keyword_min_stars": 60,
+  "pushed_days": 45,
+  "list": [
+   {
+    "name": "外贸获客",
+    "want": "找海外客户：谷歌地图、展会、海关数据找公司和邮箱，写开发信，管客户",
+    "queries": [
+     "topic:lead-generation",
+     "topic:cold-email",
+     "topic:outreach",
+     "topic:sales-automation",
+     "topic:google-maps-scraper",
+     "topic:crm",
+     "外贸 in:name,description",
+     "获客 in:name,description",
+     "\"cold email\" in:name,description"
+    ]
+   },
+   {
+    "name": "社媒内容",
+    "want": "图文选题、写稿、排版、一稿多发：公众号、小红书、LinkedIn、X、邮件通讯",
+    "queries": [
+     "topic:social-media",
+     "topic:social-media-automation",
+     "topic:newsletter",
+     "topic:content-creation",
+     "topic:xiaohongshu",
+     "topic:linkedin",
+     "小红书 in:name,description",
+     "公众号 in:name,description",
+     "自媒体 in:name,description",
+     "\"social media\" skill in:name,description"
+    ]
+   },
+   {
+    "name": "设计演示",
+    "want": "PPT、海报、长图、信息图、品牌和网页设计",
+    "queries": [
+     "topic:presentation",
+     "topic:pptx",
+     "topic:infographic",
+     "topic:design-tools",
+     "topic:design-system",
+     "PPT in:name,description",
+     "海报 in:name,description",
+     "design skill in:name,description"
+    ]
+   },
+   {
+    "name": "一人公司",
+    "want": "一个人做产品和生意：找点子、验证、定价、记账、看数据、现成的打法和清单",
+    "queries": [
+     "topic:solopreneur",
+     "topic:indie-hacker",
+     "topic:startup",
+     "topic:web-analytics",
+     "topic:survey",
+     "topic:scheduling",
+     "一人公司 in:name,description",
+     "独立开发 in:name,description",
+     "副业 in:name,description",
+     "startup skill in:name,description"
+    ]
+   },
+   {
+    "name": "SEO 和 AI 搜索",
+    "want": "谷歌排名、关键词、外链、网站体检，让 ChatGPT 这类 AI 搜索提到自己",
+    "queries": [
+     "topic:seo",
+     "topic:seo-tools",
+     "topic:generative-engine-optimization",
+     "topic:ai-visibility",
+     "topic:keyword-research",
+     "topic:programmatic-seo",
+     "seo skill in:name,description",
+     "backlink in:name,description",
+     "\"AI search\" visibility in:name,description"
+    ]
+   },
+   {
+    "name": "聊单客服",
+    "want": "WhatsApp、微信、企业微信、网站在线客服和工单",
+    "queries": [
+     "topic:whatsapp",
+     "topic:whatsapp-api",
+     "topic:live-chat",
+     "topic:customer-support",
+     "topic:helpdesk",
+     "客服 in:name,description",
+     "企业微信 in:name,description",
+     "whatsapp agent in:name,description"
+    ]
+   },
+   {
+    "name": "文档会议",
+    "want": "合同、报价、标书、会议纪要、PDF、OCR、翻译、知识库",
+    "queries": [
+     "topic:pdf",
+     "topic:ocr",
+     "topic:meeting-notes",
+     "topic:transcription",
+     "topic:translation",
+     "topic:knowledge-base",
+     "会议纪要 in:name,description",
+     "标书 in:name,description",
+     "合同 in:name,description"
+    ]
+   },
+   {
+    "name": "自动化",
+    "want": "把重复的活串起来自动跑：n8n、浏览器自动化、飞书机器人",
+    "queries": [
+     "topic:workflow-automation",
+     "topic:n8n-workflows",
+     "topic:rpa",
+     "topic:browser-automation",
+     "topic:no-code",
+     "n8n in:name,description",
+     "飞书 in:name,description",
+     "automation skill in:name,description"
+    ]
+   },
+   {
+    "name": "电商收款",
+    "want": "开独立站卖货、选品、出商品图、收款、开票、对账",
+    "queries": [
+     "topic:ecommerce",
+     "topic:shopify",
+     "topic:invoice",
+     "topic:billing",
+     "topic:payments",
+     "topic:accounting",
+     "跨境 in:name,description",
+     "电商 in:name,description",
+     "独立站 in:name,description"
+    ]
+   },
+   {
+    "name": "数据情报",
+    "want": "抓网页、盯竞品和价格、市场调研、热点监控",
+    "queries": [
+     "topic:web-scraping",
+     "topic:price-tracker",
+     "topic:market-research",
+     "topic:change-detection",
+     "topic:competitive-intelligence",
+     "topic:trend-analysis",
+     "竞品 in:name,description",
+     "热点 in:name,description",
+     "\"market research\" in:name,description"
+    ]
+   },
+   {
+    "name": "建站",
+    "want": "官网、落地页、表单、多语言、内容管理",
+    "queries": [
+     "topic:landing-page",
+     "topic:website-builder",
+     "topic:cms",
+     "topic:form-builder",
+     "topic:page-builder",
+     "建站 in:name,description",
+     "website skill in:name,description",
+     "\"landing page\" in:name,description"
+    ]
+   },
+   {
+    "name": "产品底座",
+    "want": "改一改就能当产品卖的：SaaS 模板、付费软件的开源替代",
+    "queries": [
+     "topic:saas-boilerplate",
+     "topic:micro-saas",
+     "topic:open-source-alternative",
+     "topic:saas",
+     "topic:boilerplate",
+     "\"open source alternative\" in:name,description",
+     "SaaS starter in:name,description"
+    ]
+   }
+  ]
+ },
+ "quota": {
+  "_说明": "backlog：补漏队列（config/backlog.txt）每天直接进几个；lists：榜单、周刊、视频里每天初筛最多挑几个；lists_shown：给初筛看最多多少个。初筛没选的写在网站底部，还在榜上的话第二天再看。",
+  "backlog": 8,
+  "lists": 20,
+  "lists_shown": 160
+ },
+ "openalternative": {
+  "_说明": "开源替代品清单（openalternative.co 的仓库 README）：人工收录、按用途分类的约 900 个开源软件。只用来给「按方向找」里的老牌项目加分：同名而且星数对得上的算收录过。",
+  "url": "https://raw.githubusercontent.com/piotrkulpinski/openalternative/main/README.md"
+ },
+ "sites": {
+  "_说明": "中国独立开发者项目列表：每天有人登记自己刚上线的网站和小工具，几十条，每条一句中文介绍。良莠不齐，整份给日报 AI 看，挑最多 max_picks 个跟做生意有关或者点子值得参考的写。",
+  "name": "独立开发者名单",
+  "url": "https://raw.githubusercontent.com/1c7/chinese-independent-developer/master/README.md",
+  "page": "https://github.com/1c7/chinese-independent-developer",
+  "max_picks": 6
+ },
  "github": {
   "_说明": "trending_pages 里的中文区日榜（spoken_language_code=zh）放最后，上面也有的仓库标 zh_list。skill_topics 是 Skills 话题，取最近 skill_days 天有提交、skill_min_stars 星以上的仓库。",
   "trending_pages": [

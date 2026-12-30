@@ -3,17 +3,19 @@
 > **如果你是被每日任务叫来写日报、深挖或周报的，只按 `prompts/daily.md`、`prompts/deepdive.md` 或 `prompts/weekly.md` 做，这份文件不用看。**
 > 这份文件给要维护、修改或迁移这个仓库的人和编程代理（Claude Code、Codex、Gemini CLI、Cursor 等）。
 
-这个仓库每天自动出一期「GitHub + Skills 雷达」日报（仓库和网站还叫 ai-radar、「AI 机会雷达」）。2026-11-29 起（format 4）**只抓 GitHub 榜单和 Skills 榜单**（加 HelloGitHub 月刊、阮一峰周刊）：凡是跟创业相关、能拿去用或改的都收（2026-12-30 放宽），每条带简单介绍和示意图；对上他具体项目的最多 5 个再写完整介绍卡（用在哪、怎么用、效果、别人怎么说、部署、步骤、跟他的项目）。机会池、今日机会、按星期轮主线、每天的 opus 深挖都停了（文件留着不删）。流程：GitHub Actions 抓素材 → 脚本给每个候选取好 README 和截图 → AI 分批读完、写介绍 → 脚本拼成日报、校验 → 发布到 GitHub Pages → 推送飞书。每周六另出周报。读者是仓库主人一个人。后台要填什么见 `docs/setup.md`。
+这个仓库每天自动出一期「GitHub + Skills 雷达」日报（仓库和网站还叫 ai-radar、「AI 机会雷达」）。2026-12-31 起主线是**按他的 12 个方向去 GitHub 上找**（`config/sources.json` 的 `needs`，每天轮 4 个），加人工名单（独立开发者名单、开源替代品清单、HelloGitHub 月刊、阮一峰周刊），GitHub 和 Skills 热榜只当补充：凡是跟创业相关、能拿去用或改的都收（2026-12-30 放宽），每条带简单介绍和示意图；对上他具体项目的最多 5 个再写完整介绍卡（用在哪、怎么用、效果、别人怎么说、部署、步骤、跟他的项目）。机会池、今日机会、按星期轮主线、每天的 opus 深挖都停了（文件留着不删）。流程：GitHub Actions 抓素材 → 脚本给每个候选取好 README 和截图 → AI 分批读完、写介绍 → 脚本拼成日报、校验 → 发布到 GitHub Pages → 推送飞书。每周六另出周报。读者是仓库主人一个人。后台要填什么见 `docs/setup.md`。
 
 ## 每天怎么跑
 
 | 步骤 | 文件 | 要 AI 吗 | 要什么密钥 |
 |---|---|---|---|
 | 定时触发：Cloudflare Worker 定时器北京时间 1:23、3:23、5:23 发 `daily_tick`（准点），GitHub 定时 1:23 到 6:23 每小时一次兜底，当天已有日报就跳过 | `worker/wrangler.toml`、`worker/worker.js`、`.github/workflows/daily.yml` | 否 | Worker 的 `GITHUB_TOKEN` |
-| 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜月榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜（和前 7 天快照比安装量）、YouTube 博主频道 RSS 和描述里的仓库、HelloGitHub 月刊全文、阮一峰周刊、Trendshift 日榜、HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
-| 整理候选档案：按仓库合并，连续在榜和疑似刷量的先分出去，每个新候选取 README（中文优先）、SKILL.md、截图，12 个一批写到 `data/raw/<日期>/` | `scripts/material.py` | 否 | `GITHUB_TOKEN` |
+| 抓素材，写 `data/raw/<日期>.json`（不提交）：今天 4 个方向的 GitHub 搜索（约 80 次，隔 2 秒，3 分钟左右）、独立开发者昨天登记的新网站、补漏队列 `config/backlog.txt`、GitHub 日榜周榜月榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜（和前 7 天快照比安装量）、YouTube 博主频道 RSS 和描述里的仓库、HelloGitHub 月刊全文、阮一峰周刊、Trendshift 日榜、HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
+| 列初筛名单 `shortlist.md`：按仓库合并，连续在榜、写过的、以前跳过的、刷星的先分出去，今天每个方向最多 40 个、新网站几十个、榜单周刊视频 160 个，一行一个 | `scripts/material.py --shortlist` | 否 | — |
+| **初筛**：只看一句话介绍，每个方向挑 6–8 个、榜单里最多 20 个、新网站 3–6 个，写 `picks.json`。没做成就按脚本的排序取，不影响出日报 | `prompts/pick.md` | **是**（仓库变量 `PICK_MODEL`，默认 `opus`；只读一个文件，用得少） | 同写日报 |
+| 整理候选档案：给挑中的 60 个左右取 README（中文优先，后半段提到安装、平台、价格的几行另放 `readme_more`）、SKILL.md、网页文字、截图，同一个方向一批，写到 `data/raw/<日期>/` | `scripts/material.py` | 否 | `GITHUB_TOKEN` |
 | **写日报**：逐批读档案，每个候选写介绍或给跳过原因，写到 `data/raw/<日期>/out/`，运行 `merge.py`、`validate.py` | `prompts/daily.md` | **是**，要能读写文件、打开网页、运行这两个脚本 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
-| 拼日报：星数、链接、配图、连续在榜由脚本填，漏了候选会报错 | `scripts/merge.py` | 否 | — |
+| 拼日报：星数、链接、配图、连续在榜由脚本填，漏了候选会报错；AI 写完后工作流再带 `--final` 拼一次兜底 | `scripts/merge.py` | 否 | — |
 | 连续在榜的沿用第一次写它时的介绍（brief、what、uses、安装、安全、配图、介绍卡），`repeat.from` 记抄自哪条 | `scripts/carry_over.py` | 否 | — |
 | 还没图的从 README 配图（连续在榜的先沿用第一次的图） | `scripts/enrich.py` | 否 | — |
 | 校验和编号；从素材算过滤掉的名单（`dropped`）、扫描条数，从收藏夹挑「待试」最早的一个（`nudge`） | `scripts/validate.py` | 否 | — |
@@ -25,10 +27,11 @@
 
 收藏和深挖：网站或飞书上的按钮 → Cloudflare Worker（`worker/worker.js`）核对 `ACTION_KEY` → 触发 `favorite.yml` → `favorite.py` 存进 `data/favorites/`；点「深挖」时 AI 按 `prompts/deepdive.md` 给这条写完整介绍卡，存 `data/deepdive/<编号>.md`。网站上当天日报的条目、收藏夹和「收藏夹待试」都能点深挖。池子状态按钮（`op=status`）和 `pool.py` 还在，只是新日报不再用。
 
-**只有「写日报」「深挖」和「周报」用 AI，其余全是 Python 标准库脚本，换 AI 不用动。**
+**只有「初筛」「写日报」「深挖」和「周报」用 AI，其余全是 Python 标准库脚本，换 AI 不用动。**
 
 ## 格式契约
 
+- 2026-12-31 起多了 `needs_today`（今天重点找的方向）和每条的 `need`（12 个方向之一或「其他」，名单以 `config/sources.json` 为准）；网站看到 `needs_today` 就按方向分组，更早的日报照原样显示。
 - 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`uses.area` 只能是生活/工作/创业/宣传/科技，`hot`、`on`、`safety`、介绍卡的 `reviews.kind`）、链接、`what` 至少 40 字。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
 - 2026-11-29 起的日报带 `"format": 4`（`validate.py` 写）。11-26 到 11-28 是 `format: 3`（机会池版：`today`、`opportunities`、`trending_brief`），11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验；网站顶栏去掉了「池子」，老日报里的「看整个池子」链接还能进。
 - 栏目键沿用 `skills`（编号 S）和 `tools`（编号 G，现在放所有非 Skill 的 GitHub 仓库），收藏、深挖、Worker 都靠「日期-编号」找条目，不用改；已发布的日报不要重新编号。编号、`format`、`stats`、`nudge` 由 `validate.py` 补；`dropped`（带跳过原因 `why`）、星数、链接、配图由 `merge.py` 填，AI 不写、也不直接改日报文件。
@@ -37,6 +40,18 @@
 ## 已定的规则和原因
 
 改这些之前先问仓库主人。
+
+- **按方向找，热榜只当补充**（2026-12-30 仓库主人：「全部重新再分析一遍，并主动告诉我应该怎么去抓到我想要的……并且进行调整」）。查 12 月 25 期得出的：
+  - 热榜量的是「开发者觉得什么热」，不是「他用得上什么」。进过候选的 973 个项目里，带生意类话题的只有约 3%；同样的方向直接在 GitHub 上搜，有 2459 个 200 星以上、还在更新的，只有 72 个进过候选。外贸、获客这类工具常只有几十上百星，永远上不了热榜。他收藏的 25 条里一半以上是这类。
+  - 所以主线换成 `needs`：12 个方向，每个配一组 GitHub 话题和中英文关键词，每天轮 4 个，三天一轮（`fetch_needs`），每个方向交给 AI 8 个没写过的，新的、老牌的、中文的都有。加方向、换词只改配置。
+  - 挑哪些由 AI 初筛（`prompts/pick.md`），脚本只负责列名单。试过只按星数和涨速排：追番播放器、邮件开发框架这类会排到前面，几十星的外贸工具排不上。初筛看过没选的记在日报的 `passed` 里，120 天内按方向找时不再给，名额让给没看过的，现有的池子大约两个月看完一遍。
+  - 同一个方向放在一批给 AI 横着比，做同一件事的只留最好的一两个（跳过原因「有更好的同类」要点名是哪个）。这是「精」的做法，不靠热度也不靠「他可能用不上」来筛。
+  - 人工名单：`1c7/chinese-independent-developer`（每天几十个国内独立开发者的新网站，良莠不齐，初筛挑 3–6 个）；`openalternative`（按用途分类的开源软件清单，只用来给老牌项目加分，不直接收）。
+  - Github Awesome 这类视频一期 35 个仓库，12 月 402 个只写了 3%，和热榜放一起初筛，不单独留名额。
+  - 12 月被旧标准误删的 54 个放进 `config/backlog.txt`，每天补 8 个。往最上面加一行仓库名就能让日报写它。
+  - 刷星的假仓库：60 星以上、几乎没人 fork 的直接去掉（`looks_fake`）。2026-12 有一批冒充商业软件安装包的，几天 480 星、0 fork。
+  - 网站按方向分组，最上面「先看这几个」；以前写过、还在榜上的收起来，点开仍有介绍和图。
+  - 发布前最后一关用 `validate.py --final`：没写完整的单条拿掉，其余照发，不让一两条的毛病把整期拦下来（12-30 试跑因为少写介绍卡整期没发出去）。
 
 - **范围放宽、每条要能看懂**（2026-12-30 仓库主人：「质量不是很高……别把一些好的、但可能你认为对我没用的给筛掉了……需要精，多也没关系」「给我抓一些简介，还有它的图片示意图」）。查出的原因：AI 每天只用 11–14 步、一分钟左右，没打开过任何项目；2026-12-23 起 skills.sh 的趋势和 Hot 拿到的其实是总榜；HelloGitHub 只抓 RSS 摘要、一个月没出过一条；Trendshift 网页读不出项目名；22 条里 20 条是只有一行数字的连续在榜。改法：
   - 默认放进来，只按固定的几种原因跳过（和创业无关、游戏或纯学术、纯底层库、视频生意、质量差、疑似刷量、重复、今天放不下），原因显示在网站底部。取代下面 11-27、11-29 的「帮助不大或拿不准的不放」「默认不放」和 35 条、9000 字上限。
@@ -126,7 +141,9 @@
 - X 搜索接口返回 410，Skills 讨论抓不到；只影响介绍卡的「别人怎么说」。
 
 - **项目清单**：仓库主人还没填。在仓库 Settings → Secrets and variables → Actions → Variables 加 `MY_PROJECTS`，一行一个「项目名｜在哪｜用什么｜想找什么样的工具」；不填就按 `prompts/daily.md` 的默认清单。
-- 新版跑两周（约 2026-12-13）后复盘：每天实际留多少条、他收藏了多少、试了哪些、哪个来源贡献了收藏；不出货的来源删掉，条数上限按实际调。
+- 按方向找跑两周（约 2027-01-14）后复盘：哪个方向他收藏得多就多给名额，不出货的方向换词或停；补漏队列一周左右排完。
+- 写日报用 Sonnet 还是 Opus：初筛默认 Opus（`PICK_MODEL`），写介绍默认 Sonnet，要换在仓库变量 `DAILY_MODEL` 填 `opus`，更费订阅额度，等他定。
+- 旧的复盘计划（约 2026-12-13，没做，并到上面）：每天实际留多少条、他收藏了多少、试了哪些、哪个来源贡献了收藏；不出货的来源删掉，条数上限按实际调。
 - 收藏夹状态（待试、观察）网站上还改不了，试完要改得手动改 `data/favorites/` 里的 `status`；要不要加按钮没定。
 - 洛克船长频道的 channel_id 还没查（`config/sources.json` 的 `youtube.backup_channels`）。
 - Cloudflare Worker：2026-10-21 已部署并测通（`https://ai-radar-act.markyradar2.workers.dev`，写在 `config/site.json` 的 `worker_url`；仓库变量 `WORKER_URL` 填了则以它为准）。注意：`*.workers.dev` 在国内不开代理基本打不开，按钮要开着代理点；以后想不开代理也能点，备选是飞书多维表格工作流，见项目文件 `ai-radar-analysis/飞书一键收藏方案比较-2026-10-21.md`。可选的 KV（已读状态多设备同步）没配。Worker 定时器（PR #10）要用 wrangler 部署一次才生效。
