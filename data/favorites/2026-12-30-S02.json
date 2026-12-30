@@ -1,0 +1,40 @@
+{
+ "id": "2026-12-30-S02",
+ "date": "2026-12-30",
+ "type": "skills",
+ "library": "工具库",
+ "status": "待试",
+ "saved_at": "2026-12-30T09:02:43+00:00",
+ "item": {
+  "name": "unslop",
+  "url": "https://github.com/heydamir/unslop",
+  "on": [
+   "HelloGitHub"
+  ],
+  "repo": "heydamir/unslop",
+  "stars_total": 35380,
+  "license": "CC-BY-4.0",
+  "license_tier": "能托管来卖",
+  "brief": "把 AI 味十足的界面改成有设计感的 Claude 技能",
+  "what": "先找出界面里的 AI 痕迹：紫色渐变、发光效果、Emoji 当标签、喊口号的文案、间距不一致，再根据产品定方向，像设计师逐项评审一样一轮轮修。支持 Next.js、React、Vue、Svelte 或纯 HTML，Claude Code 里以插件安装。",
+  "uses": [
+   {
+    "area": "创业",
+    "how": "外贸官网和落地页去掉 AI 味，让客户觉得更可信"
+   }
+  ],
+  "project": "外贸官网",
+  "safety": "绿",
+  "setup": "用 claude plugin 命令添加市场并安装，装完在项目里调用",
+  "install": "claude plugin marketplace add heydamir/unslop && claude plugin install unslop@heydamir",
+  "images": [
+   "https://raw.githubusercontent.com/heydamir/unslop/HEAD/skills/unslop/references/refs/story-dashboard-frames.webp",
+   "https://raw.githubusercontent.com/521xueweihan/img5/main/hellogithub/129/1438623288.png"
+  ],
+  "hot": "新晋热门",
+  "works_with": "Claude Code",
+  "popularity_note": "★ 35,380",
+  "id": "S02"
+ },
+ "deepdive": "pending"
+}
