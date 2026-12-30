@@ -10,6 +10,8 @@ on:
   # 所以改由 Cloudflare Worker 的定时器（准点）在北京时间 1:23、3:23、5:23 发 repository_dispatch「daily_tick」来启动，下面的 GitHub 定时留着兜底。
   # 2026-11-29 起（format 4）日报只抓 GitHub 榜单和 Skills 榜单：留下对他生活、工作、创业、宣传有帮助的，每条初步分析，
   # 对上他项目的最多 5 个写完整介绍卡（prompts/daily.md）。机会池、今日机会和每天的 opus 深挖都停了。
+  # 2026-12-31 起主线换成「按方向找」：每天轮 4 个方向去 GitHub 上搜（config/sources.json 的 needs），热榜只当补充；
+  # AI 分两步：先初筛（只看一句话介绍，挑 60 个左右），再读 README 写介绍。
   # 项目清单放仓库变量 MY_PROJECTS（仓库公开，不进仓库），抓取时写进 data/raw（不提交）给写日报的模型看。
   # 主令牌（CLAUDE_CODE_OAUTH_TOKEN）失败时，配了 ANTHROPIC_API_KEY 就自动用它重写一次（11-08 到 11-25 令牌被吊销，日报停了 18 天）。
   schedule:
@@ -111,7 +113,33 @@ jobs:
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
           MY_PROJECTS: ${{ vars.MY_PROJECTS }}
 
-      # 把每个候选的 README、SKILL.md、截图取好，分批给 AI 读（2026-12-30：之前 AI 只看清单，十来步就写完）
+      # 一千多个候选先由 AI 看一句话介绍挑一遍（prompts/pick.md）。只按星数和涨速排会混进一堆不相干的（12-30 试过）。
+      # 初筛没做成不要紧，下一步会改用脚本的排序；所以这里不接备用密钥，也不报错
+      - name: 列初筛名单
+        if: steps.day.outputs.skip != 'true'
+        run: python3 scripts/material.py "data/raw/${{ steps.day.outputs.date }}.json" --shortlist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Claude 初筛
+        if: steps.day.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLAUDE_TOKEN }}
+          anthropic_api_key: ${{ env.CLAUDE_TOKEN == '' && (secrets.ANTHROPIC_API_KEY || (env.ANTHROPIC_BASE_URL != '' && secrets.OPENROUTER_API_KEY)) || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            今天是 ${{ steps.day.outputs.date }}（北京时间）。请严格按 prompts/pick.md 做初筛。
+            名单：data/raw/${{ steps.day.outputs.date }}/shortlist.md
+            输出文件：data/raw/${{ steps.day.outputs.date }}/picks.json
+          claude_args: >-
+            --model ${{ vars.PICK_MODEL || 'opus' }}
+            --max-turns 20
+            --allowedTools "Read,Write,Edit"
+
+      # 把挑中的每个候选的 README、SKILL.md、网页文字和截图取好，分批给 AI 读（2026-12-30：之前 AI 只看清单，十来步就写完）
       - name: 整理候选档案
         if: steps.day.outputs.skip != 'true'
         run: python3 scripts/material.py "data/raw/${{ steps.day.outputs.date }}.json"
@@ -130,7 +158,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             今天是 ${{ steps.day.outputs.date }}（北京时间）。请严格按 prompts/daily.md 写今天的日报。
-            候选档案：data/raw/${{ steps.day.outputs.date }}/index.json 和同目录的 batch-*.json，一批都不能漏读
+            候选档案：data/raw/${{ steps.day.outputs.date }}/index.json 和同目录的 batch-*.json（一批都不能漏读）
             输出文件：data/daily/${{ steps.day.outputs.date }}.json
           claude_args: >-
             --model ${{ vars.DAILY_MODEL || 'sonnet' }}
@@ -152,7 +180,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             今天是 ${{ steps.day.outputs.date }}（北京时间）。请严格按 prompts/daily.md 写今天的日报。
-            候选档案：data/raw/${{ steps.day.outputs.date }}/index.json 和同目录的 batch-*.json，一批都不能漏读
+            候选档案：data/raw/${{ steps.day.outputs.date }}/index.json 和同目录的 batch-*.json（一批都不能漏读）
             输出文件：data/daily/${{ steps.day.outputs.date }}.json
           claude_args: >-
             --model ${{ vars.DAILY_MODEL || 'sonnet' }}
@@ -166,6 +194,11 @@ jobs:
           echo "::error::Claude 没写出日报（主令牌${{ env.BACKUP_KEY == 'true' && '和备用密钥都' || '' }}失败了）"
           exit 1
 
+      # AI 写在 out/ 里的都在，这里再拼一次：漏了几个候选、写错几个 key，也先把写好的发出去，剩下的明天再排
+      - name: 拼日报（兜底）
+        if: steps.day.outputs.skip != 'true'
+        run: python3 scripts/merge.py "${{ steps.day.outputs.date }}" --final
+
       - name: 连续在榜的沿用第一次的介绍
         if: steps.day.outputs.skip != 'true'
         run: python3 scripts/carry_over.py "data/daily/${{ steps.day.outputs.date }}.json" || echo "沿用介绍失败，跳过"
@@ -176,7 +209,7 @@ jobs:
 
       - name: 校验
         if: steps.day.outputs.skip != 'true'
-        run: python3 scripts/validate.py "data/daily/${{ steps.day.outputs.date }}.json"
+        run: python3 scripts/validate.py "data/daily/${{ steps.day.outputs.date }}.json" --final
 
       - name: 提交
         if: steps.day.outputs.skip != 'true'

@@ -3,6 +3,8 @@
 
 用法：python3 scripts/validate.py data/daily/2026-11-30.json
 有错误时退出码为 1，并打印要修的地方（Claude 在 Actions 里会据此改正）。
+加 --final 是发布前的最后一关：字数超了、少个次要字段只提醒；缺名字、链接、简介这类没法看的条目单独拿掉，
+不让一两条的毛病把整期拦下来（2026-12-30 试跑就因为少写介绍卡整期没发出去）。只有几乎什么都没写时才报错。
 
 2026-11-29 起（format 4）日报只有 GitHub 榜单和 Skills 榜单：
   榜上对他生活、工作、创业、宣传有帮助的都列出来，每条一段初步分析；
@@ -28,7 +30,9 @@ SETUP = {"一行装好", "半小时", "要服务器"}   # 介绍卡 deploy.level
 HOT = {"新晋热门", "长期热门"}
 ON = {"skills.sh 趋势", "skills.sh Hot", "skills.sh 总榜", "Skills 话题", "GitHub 日榜", "GitHub 周榜", "GitHub 月榜", "中文日榜",
       "Trendshift", "HelloGitHub", "阮一峰周刊", "Github Awesome", "IT咖啡馆", "AI LABS", "洛克船长", "HN", "X",
-      "anthropics/skills", "ClaudeMarketplaces"}
+      "anthropics/skills", "ClaudeMarketplaces", "按方向找", "补漏", "开源替代品清单", "独立开发者名单"}
+# 他的方向（config/sources.json 的 needs），网站按它分组；都对不上的写「其他」
+NEEDS = [n["name"] for n in json.loads((ROOT / "config/sources.json").read_text("utf-8"))["needs"]["list"]] + ["其他"]
 REVIEW_KINDS = {"好评", "差评", "坑", "讨论"}
 SAFETY = {"绿", "黄", "红"}
 CLICHES = ("降本增效", "赋能", "具有重要意义", "一站式", "全方位", "助力企业", "颠覆")
@@ -39,7 +43,7 @@ READ_SPEED = 500         # 每分钟读多少字，算「读完约 N 分钟」
 # 字数上限：(字段, 上限)
 LIMITS = {"brief": 26, "what": 160, "why_today": 20, "popularity_note": 30, "setup": 60, "risk_brief": 30, "safety_note": 200}
 # 不算进阅读量的字段：链接、编号、枚举值、数字
-SKIP_KEYS = {"value", "why", "assembled", "url", "id", "repo", "published", "safety", "hot", "works_with", "on", "area", "license", "license_tier", "images",
+SKIP_KEYS = {"value", "need", "needs_today", "passed", "seen", "note", "why", "assembled", "url", "id", "repo", "published", "safety", "hot", "works_with", "on", "area", "license", "license_tier", "images",
              "stars_total", "stars_today", "stars_7d", "installs", "days_on_list", "generated_at", "date", "name",
              "format", "stats", "dropped", "nudge", "install", "safety_note", "level", "kind", "channel", "first", "from"}
 
@@ -130,7 +134,7 @@ def check_item(key, it, problems):
         elif width(repeat["change"]) > 40:
             problems.append(f"{i} 的 repeat.change 要在 40 字以内：{short(repeat['change'], 20)}")
     else:
-        required += ["brief", "what", "uses", "safety"]
+        required += ["brief", "what", "uses", "safety", "need"]
         required += ["install", "hot"] if key == "skills" else ["why_today", "setup"]
     for f in required:
         if it.get(f) in (None, "", [], {}):
@@ -153,6 +157,8 @@ def check_item(key, it, problems):
                     problems.append(f"{i} 的 uses 每条要有 area（只能是 {'/'.join(sorted(AREAS))}）和 how：{u}")
                 elif width(u["how"]) > 60:
                     problems.append(f"{i} 的 uses.how 要在 60 字以内：{short(u['how'], 24)}")
+    if it.get("need") and it["need"] not in NEEDS:
+        problems.append(f"{i} 的 need 只能是 {' / '.join(NEEDS)}：{it['need']}")
     if it.get("hot") and it["hot"] not in HOT:
         problems.append(f"{i} 的 hot 只能是 新晋热门/长期热门")
     on = it.get("on")
@@ -194,6 +200,48 @@ def check_item(key, it, problems):
             problems.append(f"{i} 的 images 必须是图片链接数组")
         else:
             it["images"] = imgs[:6]
+
+
+def usable(it):
+    """最后一关：这条能不能看。连续在榜的只要有名字和链接。"""
+    if not (it.get("name") and URL.match(str(it.get("url") or ""))):
+        return False
+    if it.get("repeat"):
+        return True
+    uses = it.get("uses")
+    return bool(it.get("brief") and it.get("what") and isinstance(uses, list) and uses
+                and all(isinstance(u, dict) and u.get("area") in AREAS and u.get("how") for u in uses)
+                and it.get("safety") in SAFETY and not (it["safety"] == "红" and not popular(it)))
+
+
+def tidy(doc):
+    """--final 时先把没法看的条目拿掉、把写坏的介绍卡去掉，剩下的照发。返回做了哪些改动。"""
+    notes = []
+    for key in SECTIONS:
+        keep = []
+        for it in doc.get(key) or []:
+            if not isinstance(it, dict) or not usable(it):
+                name = it.get("name") if isinstance(it, dict) else "?"
+                notes.append(f"{name} 没写完整，拿掉了")
+                if isinstance(it, dict):
+                    doc.setdefault("dropped", []).append({"name": it.get("repo") or name, "url": it.get("url"), "on": it.get("on") or [],
+                                                          "why": "今天放不下"})
+                continue
+            bad = []
+            if it.get("card") is not None:
+                check_card(name := it["name"], it["card"], bad)
+                if bad or not it.get("project"):
+                    it.pop("card")
+                    notes.append(f"{name} 的介绍卡没写完整，去掉了")
+            if it.get("need") not in NEEDS and not it.get("repeat"):
+                it["need"] = "其他"
+            it["uses"] = it["uses"][:2] if it.get("uses") else it.get("uses")
+            keep.append(it)
+        doc[key] = keep
+    if not doc.get("headline"):
+        first = next((it for k in ("tools", "skills") for it in doc[k] if not it.get("repeat")), None)
+        doc["headline"] = [f"今天先看 {first['name']}：{plain(first['brief'])}"] if first else ["今天没有新条目"]
+    return notes
 
 
 def candidates(raw):
@@ -265,10 +313,13 @@ def favorite_nudge():
             "saved_at": (f.get("saved_at") or "")[:10], "deepdive": f.get("deepdive"), "pending": len(pending)}
 
 
-def main(path):
+def main(path, final=False):
     p = Path(path)
     doc = json.loads(p.read_text("utf-8"))
     problems = []
+    if final:
+        for note in tidy(doc):
+            print("提醒：" + note)
     date = str(doc.get("date", ""))
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         problems.append("date 必须是 YYYY-MM-DD")
@@ -333,7 +384,7 @@ def main(path):
     raw_path = ROOT / "data/raw" / f"{date}.json"
     if doc.get("assembled"):  # merge.py 拼的：过滤名单（带原因）已经在里面
         stats["dropped"] = len(doc.get("dropped") or [])
-        stats["scanned"] = total + stats["dropped"]
+        stats["scanned"] = max(doc.get("seen") or 0, total + stats["dropped"] + len(doc.get("passed") or []))
     elif raw_path.is_file():
         raw = json.loads(raw_path.read_text("utf-8"))
         cand = candidates(raw)
@@ -366,12 +417,13 @@ def main(path):
     p.write_text(json.dumps(doc, ensure_ascii=False, indent=1), "utf-8")
 
     if problems:
-        print("需要修改：\n- " + "\n- ".join(problems))
-        return 1
+        print(("提醒（照发）：" if final and total >= TOTAL[0] else "需要修改：") + "\n- " + "\n- ".join(problems))
+        if not final or total < TOTAL[0]:
+            return 1
     print(f"通过：Skills {len(doc['skills'])}，GitHub {len(doc['tools'])}，介绍卡 {cards} 张，博主视频 {len(yt)} 条，"
           f"扫描 {stats.get('scanned', '?')} 条、过滤 {stats.get('dropped', '?')} 条，约 {int(w)} 字、读完 {stats['read_minutes']} 分钟")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], "--final" in sys.argv[2:]))

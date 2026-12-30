@@ -489,3 +489,15 @@ code { font-family: var(--mono); font-size: .86em; background: var(--sunk); bord
 .c4 .ex b, .c4 .forme b { color: var(--c); font-weight: 650; margin-right: 7px; }
 .c4 .empty-s { margin: 0; font-size: 13.5px; color: var(--muted); }
 .leads .dn { margin: 0; padding: 0 14px 8px; font-size: 13.5px; color: var(--ink-2); }
+
+/* 2026-12-31 起：按方向分组、先看这几个 */
+.ng + .ng, .ng + .more-n { margin-top: 16px; }
+.row .areas .nd { font-weight: 650; color: var(--c); margin-right: 10px; }
+.pk { margin-top: 14px; }
+.pk .grp-l { color: var(--muted); }
+.pk ol { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--card-line); }
+.pk li + li { border-top: 1px solid var(--line); }
+.pk button { font: inherit; width: 100%; text-align: left; border: 0; background: none; color: inherit; cursor: pointer; padding: 9px 14px; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.pk b { font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; }
+.pk span { font-size: 13.5px; color: var(--ink-2); }
+.row-h { scroll-margin-top: calc(var(--bar-h, 53px) + 60px); } /* 点「先看这几个」跳过来，标题不被顶栏挡住 */

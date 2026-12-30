@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SECTIONS = ("skills", "tools")
 # 沿用的字段：介绍本身，不含当天的数字和热度（stars_today、why_today、popularity_note、hot 这些每天变）
 FIELDS = ("brief", "what", "uses", "install", "setup", "works_with", "license", "safety", "risk_brief", "safety_note",
-          "project", "card", "images")
+          "project", "card", "images", "need")
 
 
 def norm_url(s):
