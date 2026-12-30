@@ -40,7 +40,7 @@ LIMITS = {"brief": 26, "what": 100, "why_today": 20, "popularity_note": 30, "set
 # 不算进阅读量的字段：链接、编号、枚举值、数字
 SKIP_KEYS = {"url", "id", "repo", "published", "safety", "hot", "works_with", "on", "area", "license", "license_tier", "images",
              "stars_total", "stars_today", "stars_7d", "installs", "days_on_list", "generated_at", "date", "name",
-             "format", "stats", "dropped", "nudge", "install", "safety_note", "level", "kind", "channel", "first"}
+             "format", "stats", "dropped", "nudge", "install", "safety_note", "level", "kind", "channel", "first", "from"}
 
 
 def plain(s):
@@ -140,6 +140,8 @@ def check_item(key, it, problems):
         problems.append(f"{i} 连续在榜的也要写 area（{'/'.join(sorted(AREAS))}），网站按它筛")
     if it.get("area") and it["area"] not in AREAS:
         problems.append(f"{i} 的 area 只能是 {'/'.join(sorted(AREAS))}：对哪一类都没帮助的不放")
+    if repeat:
+        return  # 介绍是 carry_over.py 从第一次写它的那天抄来的，那天已经校验过
     uses = it.get("uses")
     if uses is not None:
         if not isinstance(uses, list) or not 1 <= len(uses) <= 2:
@@ -284,7 +286,7 @@ def main(path):
         for n, it in enumerate(items, 1):
             it["id"] = f"{prefix}{n:02d}"
             check_item(key, it, problems)
-            cards += it.get("card") is not None
+            cards += it.get("card") is not None and not it.get("repeat")
         total += len(items)
     if not TOTAL[0] <= total <= TOTAL[1]:
         problems.append(f"Skills 和 GitHub 一共 {total} 条，要在 {TOTAL[0]}–{TOTAL[1]} 条之间：只留对他生活、工作、创业、宣传有帮助的")
@@ -315,6 +317,8 @@ def main(path):
 
     for key in SECTIONS:
         for it in doc[key]:
+            if it.get("repeat"):
+                continue
             text = json.dumps({k: v for k, v in it.items() if k not in ("url", "repo", "card")}, ensure_ascii=False)
             hit = [c for c in CLICHES if c in text]
             if hit:
@@ -342,7 +346,9 @@ def main(path):
     else:
         doc.pop("nudge", None)
 
-    w = text_width({k: doc.get(k) for k in ("headline", "skills", "tools", "youtube", "dropped_note")})
+    # 连续在榜的只算 repeat：介绍是从第一次那天抄来的，不算新写的字
+    fresh = {k: [{"repeat": it["repeat"]} if it.get("repeat") else it for it in doc[k]] for k in SECTIONS}
+    w = text_width({"headline": doc.get("headline"), **fresh, "youtube": doc.get("youtube"), "dropped_note": doc.get("dropped_note")})
     stats["kept"] = total
     stats["selected"] = total
     stats["cards"] = cards

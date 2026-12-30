@@ -154,9 +154,31 @@
    "days_on_list": 7,
    "repeat": {
     "first": "2026-11-30",
-    "change": "今日 +691 星，总 7.9 万"
+    "change": "今日 +691 星，总 7.9 万",
+    "from": "2026-11-30-S02"
    },
-   "id": "S03"
+   "id": "S03",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "ffmpeg-skill",
@@ -171,9 +193,73 @@
    "stars_7d": 2363,
    "repeat": {
     "first": "2026-11-30",
-    "change": "7 天 +2363 星，总 1.36 万"
+    "change": "7 天 +2363 星，总 1.36 万",
+    "from": "2026-11-30-S01"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "让 Claude 用本地 FFmpeg 剪视频，不要 API Key",
+   "what": "41 个本地 FFmpeg 工具（12 个稳定），Claude Code、Cursor、Codex 或任何 MCP 客户端都能调；剪完自己量时长、分辨率、响度来校验。纯 Python 标准库。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播：让 Claude 按稿子切静音、统一响度到 -14 LUFS、导竖屏 1080x1920"
+    },
+    {
+     "area": "工作",
+     "how": "批量把会议录屏裁剪压缩后再归档"
+    }
+   ],
+   "install": "`npx ffmpeg-skill setup`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会读写本地视频文件、运行本地命令",
+   "safety_note": "本地执行 FFmpeg，读写你指定的视频文件，README 称无云端、无 API Key，并有 SECURITY.md 说明安装会碰哪些东西。防范：先在复制出来的素材目录里试，别给整个磁盘权限。",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：稿子定了之后让 Claude 自动剪静音、统一音量",
+     "导出竖屏短视频版本发多平台",
+     "ai-radar 若以后出视频摘要，可用它合成"
+    ],
+    "how": [
+     "41 个本地 FFmpeg 工具，12 个标稳定",
+     "剪完自动测量时长、分辨率、帧率和响度并校验",
+     "提供 MCP 接口，也能当 Skill 装"
+    ],
+    "example": "对 Claude 说：「把 raw.mp4 里超过 0.8 秒的静音剪掉，响度调到 -14 LUFS，导出 1080x1920。」",
+    "effect": [
+     {
+      "text": "README 展示示例：final.mp4 实测 59.98 秒、1080x1920、30fps、-14.0 LUFS 并校验通过",
+      "url": "https://github.com/kajisho5/ffmpeg-skill"
+     },
+     {
+      "text": "IT咖啡馆「Github 一周热点 140 期」提到该仓库",
+      "url": "https://www.youtube.com/watch?v=JZcIzxi3zwk"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）、本机已装 FFmpeg",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "确认 Mac 已装 FFmpeg（`brew install ffmpeg`）",
+     "运行 `npx ffmpeg-skill setup`",
+     "重开 Claude Code，让它列出可用工具",
+     "拿一段 30 秒样片跑上面的最小示例",
+     "满意后再接进口播剪辑流程"
+    ],
+    "fit": "替换口播视频里手写的 FFmpeg 命令，剪静音和响度统一交给 Claude，省下反复查参数的时间。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/brand/og.png",
+    "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/site/media/showcase_talk_en.jpg",
+    "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/site/media/review_en.png"
+   ]
   }
  ],
  "tools": [
@@ -462,9 +548,61 @@
    "days_on_list": 7,
    "repeat": {
     "first": "2026-11-30",
-    "change": "今日 +184 星，总近 20 万"
+    "change": "今日 +184 星，总近 20 万",
+    "from": "2026-11-30-G01"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "把 PDF、Word、PPT、Excel 转成 Markdown 喂给 AI",
+   "what": "微软出的 Python 小工具，把 PDF、PowerPoint、Word、Excel、图片、音频、HTML、YouTube 链接转成保留标题表格的 Markdown，给大模型读。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标书、客户发来的 PDF 先转 Markdown 再让 Claude 提要点"
+    },
+    {
+     "area": "创业",
+     "how": "外贸询盘附件批量转文本再分类"
+    }
+   ],
+   "install": "`pip install 'markitdown[all]'`",
+   "setup": "`pip install 'markitdown[all]'`，图片描述和语音转写要联网服务",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：把招标 PDF 转成 Markdown 让 Claude 逐条应答",
+     "汇报 PPT：把旧 PPT 转文本再重组",
+     "ai-radar 摘要环节清洗网页或文档素材"
+    ],
+    "how": [
+     "支持 PDF、Office、图片、音频、HTML、ZIP、EPub",
+     "保留标题、列表、表格、链接结构",
+     "命令行和 Python 接口都有"
+    ],
+    "example": "`markitdown 招标文件.pdf -o 招标文件.md`",
+    "effect": [
+     {
+      "text": "README 列明支持的格式，并提示按当前进程权限读文件、不可信输入要先清洗",
+      "url": "https://github.com/microsoft/markitdown"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3.10+、pip",
+     "where": "他 Mac、GitHub Actions",
+     "cost": "免费（图片描述等联网功能另计）"
+    },
+    "steps": [
+     "`pip install 'markitdown[all]'`",
+     "对一份旧 PDF 跑 `markitdown x.pdf -o x.md`",
+     "打开输出检查表格是否完整",
+     "再把 .md 交给 Claude 处理"
+    ],
+    "fit": "投标和 PPT 流程里先把原文件统一成 Markdown，Claude 读取更准，也省手工复制。",
+    "reviews_note": "还没人评价"
+   }
   }
  ],
  "youtube": [

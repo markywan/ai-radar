@@ -214,7 +214,9 @@ def item_line(it):
     name = re.sub(r"[\[\]]", "", str(it.get("name") or it.get("repo") or ""))
     tag = "⭐ " if it.get("card") else ""
     if it.get("repeat"):
-        return f"· {tag}[{name}]({it['url']})　<font color='grey'>在榜：{clean(it['repeat'].get('change'))}</font>"
+        intro = clean(it.get("brief") or it.get("what"))  # carry_over.py 从第一次写它那天沿用的一句话
+        return (f"· {tag}[{name}]({it['url']})　" + (f"{intro}　" if intro else "")
+                + f"<font color='grey'>在榜：{clean(it['repeat'].get('change'))}</font>")
     nums = "，".join(x for x in [f"今日 +{it['stars_today']:,}" if it.get("stars_today") is not None else "",
                                 f"{it['installs']:,} 安装" if it.get("installs") is not None else ""] if x)
     areas = "·".join(dict.fromkeys(u.get("area", "") for u in it.get("uses") or [] if isinstance(u, dict))) or it.get("area", "")

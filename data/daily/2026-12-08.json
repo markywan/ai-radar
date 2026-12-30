@@ -119,9 +119,61 @@
    "stars_total": 65053,
    "repeat": {
     "first": "2026-12-01",
-    "change": "星数 6.5 万，仍在 Skills 话题"
+    "change": "星数 6.5 万，仍在 Skills 话题",
+    "from": "2026-12-03-S01"
    },
-   "id": "S03"
+   "id": "S03",
+   "brief": "53 个营销技能：SEO、文案、冷邮件、定价",
+   "what": "一组 Markdown 技能，教 Claude 做营销：`seo-audit`、`ai-seo`、`programmatic-seo`、`cold-email`、`copywriting`、`pricing` 等，MIT 许可，也支持 Codex、Cursor。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 `seo-audit`、`ai-seo` 查问题，`cold-email` 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "`social`、`copywriting` 给口播视频写多平台文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网做一次 SEO 和 AI 搜索可见度体检",
+     "外贸官网的多语言落地页文案",
+     "商务英语口播视频的多平台发布文案"
+    ],
+    "how": [
+     "`seo-audit`、`ai-seo`、`schema` 按清单检查页面",
+     "`cold-email`、`copywriting` 按框架写开发信和文案",
+     "`marketing-plan` 把以上串成计划"
+    ],
+    "example": "对 Claude 说：用 seo-audit 技能检查我的外贸官网首页，列出前 5 个要改的点",
+    "effect": [
+     {
+      "text": "README 列出 53 个技能，覆盖 SEO、文案、冷邮件、定价等，仓库 6.4 万星、1689 次提交",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac 的 Claude Code",
+     "cost": "免费"
+    },
+    "steps": [
+     "在项目目录运行 `npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+     "重开 Claude Code",
+     "说「用 seo-audit 检查 <官网网址>」",
+     "按输出改页面，再用 `cold-email` 写一封开发信"
+    ],
+    "fit": "接到外贸官网：先用 seo-audit 和 ai-seo 出一份体检单，再用 cold-email 补开发信，省掉自己搭检查清单。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "last30days-skill",
@@ -135,9 +187,31 @@
    "stars_total": 82033,
    "repeat": {
     "first": "2026-12-01",
-    "change": "8.2 万星，持续在榜"
+    "change": "8.2 万星，持续在榜",
+    "from": "2026-11-30-S02"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "diagram-design",
@@ -151,9 +225,33 @@
    "stars_total": 80479,
    "repeat": {
     "first": "2026-12-01",
-    "change": "8 万星，持续在榜"
+    "change": "8 万星，持续在榜",
+    "from": "2026-11-30-S03"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "让 Claude 画出编辑级排版的流程图和架构图",
+   "what": "给 Claude Code、Codex、Cursor 等用的图表设计 Skill，出图风格统一、偏杂志排版，适合放进文档和幻灯片。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 里的流程图、架构图直接让 Claude 出"
+    },
+    {
+     "area": "宣传",
+     "how": "给图文内容配统一风格的说明图"
+    }
+   ],
+   "install": "`npx skills add cathrynlavery/diagram-design -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "images": [
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/hero/hero-light.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/architecture.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/it-state.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/flowchart.webp"
+   ]
   },
   {
    "name": "superpowers",
@@ -166,9 +264,61 @@
    "stars_total": 334570,
    "repeat": {
     "first": "2026-12-02",
-    "change": "33 万星，连续在榜"
+    "change": "33 万星，连续在榜",
+    "from": "2026-12-02-S02"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "让 Claude 先设计、再计划、再测试的开发流程",
+   "what": "一组可组合的 Skills：头脑风暴、写计划、子代理执行、TDD、代码审查，Claude Code 按流程自动调用。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "改 ai-radar 的脚本时让它先出计划再动手，少返工。"
+    }
+   ],
+   "install": "`/plugin install superpowers@claude-plugins-official`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 改脚本前先出计划",
+     "外贸官网开发走 TDD 流程",
+     "子代理逐任务审查改动"
+    ],
+    "how": [
+     "头脑风暴、写计划、执行、审查七步流程",
+     "TDD、系统化排错、完成前验证",
+     "Skills 自动触发"
+    ],
+    "example": "/plugin install superpowers@claude-plugins-official",
+    "effect": [
+     {
+      "text": "README：七步工作流，Claude Code 官方市场可直接装，33 万星",
+      "url": "https://github.com/obra/superpowers"
+     }
+    ],
+    "reviews": [
+     {
+      "kind": "讨论",
+      "text": "HN 讨论帖（未逐条读，仅作入口）",
+      "url": "https://news.ycombinator.com/item?id=47421863"
+     }
+    ],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Claude Code",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Claude Code 执行安装命令",
+     "重启会话",
+     "提需求，看它先做头脑风暴"
+    ],
+    "fit": "套在 ai-radar 和官网的改动流程上，多一道计划和审查；会多耗 token。"
+   }
   }
  ],
  "tools": [
@@ -457,9 +607,62 @@
    "stars_total": 3862,
    "repeat": {
     "first": "2026-12-07",
-    "change": "今日 +376 星，3862 星"
+    "change": "今日 +376 星，3862 星",
+    "from": "2026-12-07-G03"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "自托管 WhatsApp CRM：共享收件箱和群发",
+   "what": "基于官方 WhatsApp Business API 的 CRM 模板：共享收件箱、联系人、销售看板、模板群发、自动化和 AI 回复（自带 Claude/OpenAI 密钥）。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸询盘进 WhatsApp 后统一跟进，替代付费 CRM"
+    },
+    {
+     "area": "工作",
+     "how": "让 AI 按知识库先答常见询盘问题"
+    }
+   ],
+   "setup": "Node 加 Supabase，要 Meta WhatsApp Business 凭证和 HTTPS 域名",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "存客户数据，要 Meta 和 AI 密钥",
+   "safety_note": "会存客户联系方式并持有 Meta 和 AI 密钥，仓库称有加密和行级权限。README 没讲 Meta 政策合规。防范：群发只用 Meta 批准的模板，密钥放环境变量，先小范围试。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网：询盘转 WhatsApp 后用共享收件箱跟进",
+     "外贸官网：看板管理询盘到成交的阶段",
+     "AI 回复助手按知识库回答常见问题"
+    ],
+    "how": [
+     "共享收件箱、联系人标签和 CSV 导入",
+     "销售看板和模板群发、送达已读追踪",
+     "无代码自动化加只读 MCP 服务器"
+    ],
+    "example": "`cp .env.local.example .env.local` 填 Supabase 和 WhatsApp 凭证后 `npm run dev`",
+    "effect": [
+     {
+      "text": "README 列出的技术栈和功能：Next.js 16、Supabase、官方 Cloud API",
+      "url": "https://github.com/ArnasDon/wacrm"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "要服务器",
+     "tools": "Node、Supabase、Meta 开发者账号、HTTPS 域名、可选 OpenAI/Anthropic 密钥",
+     "where": "VPS 或 Vercel",
+     "cost": "Supabase 有免费档；WhatsApp 按 Meta 会话计费"
+    },
+    "steps": [
+     "fork 仓库并克隆",
+     "建 Supabase 项目，跑迁移",
+     "申请 WhatsApp Business Cloud API 并填入 `.env.local`",
+     "`npm install && npm run dev`，配 HTTPS webhook"
+    ],
+    "fit": "接外贸官网的询盘跟进，补上官网表单之后的一步；只是模板，要自己维护。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "sellbird",
@@ -472,9 +675,33 @@
    "stars_total": 9014,
    "repeat": {
     "first": "2026-12-07",
-    "change": "今日 +190 星，9014 星"
+    "change": "今日 +190 星，9014 星",
+    "from": "2026-12-07-G04"
    },
-   "id": "G07"
+   "id": "G07",
+   "brief": "开源外联流水线：找公司、写开发信、处理回复",
+   "what": "本地跑的外联工具：从 OpenStreetMap 找公司和联系人、验证邮箱、写个性化开发信、发送并读回复；可走 Claude Pro/Max 订阅，不按 token 计费。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸找海外买家线索并发开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "按买家官网内容写个性化开头"
+    }
+   ],
+   "setup": "Python 3.11 加 Claude CLI，要发信邮箱（最好独立域名）和邮箱验证服务",
+   "license": "AGPL-3.0",
+   "safety": "黄",
+   "risk_brief": "群发邮件，抓取个人信息",
+   "safety_note": "会抓公开页面的姓名邮箱并用你的邮箱群发，有退订和发前检查，但 README 没点名反垃圾邮件法规。防范：用独立域名、先读其合规文档、别开自动驾驶。",
+   "images": [
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/in-claude-light.png",
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/in-codex-light.png",
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/today-light.png",
+    "https://raw.githubusercontent.com/ethanplusai/sellbird/HEAD/docs/screenshots/outbound-light.png"
+   ]
   }
  ],
  "youtube": [

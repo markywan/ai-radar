@@ -144,9 +144,29 @@
    "stars_total": 349541,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +1341 星，grill-me 等多个技能在趋势榜"
+    "change": "今日 +1341 星，grill-me 等多个技能在趋势榜",
+    "from": "2026-12-11-S02"
    },
-   "id": "S03"
+   "id": "S03",
+   "brief": "动手前让 Claude 追问你，直到方案没漏洞",
+   "what": "一个访谈式技能：针对你的方案或设计逐条追问，直到每个分支都定下来。非代码场景也能用；`grill-with-docs` 会顺带更新术语表和决策记录。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "写投标方案、汇报 PPT 大纲前先让它追问一轮，补漏洞。"
+    },
+    {
+     "area": "生活",
+     "how": "做重大决定前拿来梳理利弊。"
+    }
+   ],
+   "install": "`npx skills add mattpocock/skills --skill grill-me -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "images": [
+    "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png"
+   ]
   }
  ],
  "tools": [
@@ -399,9 +419,31 @@
    "stars_total": 108506,
    "repeat": {
     "first": "2026-12-11",
-    "change": "连续在榜 5 天，今日 +1633 星"
+    "change": "连续在榜 5 天，今日 +1633 星",
+    "from": "2026-10-23-S02"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   },
   {
    "name": "context-mode",
@@ -416,9 +458,30 @@
    "stars_total": 41750,
    "repeat": {
     "first": "2026-12-10",
-    "change": "周增 6176 星，两个博主再提"
+    "change": "周增 6176 星，两个博主再提",
+    "from": "2026-12-10-S02"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "把工具输出挡在上下文外，省 Claude Code 上下文",
+   "what": "本地插件，工具输出放进沙箱和 SQLite 索引，只把摘要给模型。README 称 36 项基准输出体积中位数降 **99.4%**（自测）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "长会话里跑抓取、日志类命令时少撑爆上下文，ai-radar 跑脚本调试时用得上。"
+    }
+   ],
+   "install": "`claude plugin marketplace add mksglu/context-mode` 再 `claude plugin install context-mode@context-mode`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION（README 为 Elastic License 2.0）",
+   "safety": "黄",
+   "risk_brief": "沙箱工具在本机以你的权限执行代码",
+   "safety_note": "数据留本地、README 称零遥测；但 `ctx_execute` 以你的用户权限跑代码。防范：保持 Claude Code 的权限确认不关，不开付费 Gateway。需要 Node 24.15+。",
+   "images": [
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/stargazers-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-saving-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-flow-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/gateway/live.webp"
+   ]
   },
   {
    "name": "ponytail",
@@ -431,9 +494,62 @@
    "stars_total": 214685,
    "repeat": {
     "first": "2026-12-17",
-    "change": "周增 6860 星，仍在周榜"
+    "change": "周增 6860 星，仍在周榜",
+    "from": "2026-12-17-S02"
    },
-   "id": "G07"
+   "id": "G07",
+   "brief": "让 Claude 少写代码、先复用的提示词插件",
+   "what": "一个 SKILL.md 加几个命令：让代理写代码前先问要不要写、能不能复用、标准库有没有，最后才新写。带 review、audit 命令。减代码 53% 是作者自己的数据。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "装进 Claude Code，给 ai-radar 的脚本改动压代码量、少引依赖"
+    }
+   ],
+   "install": "`/plugin marketplace add DietrichGebert/ponytail` 然后 `/plugin install ponytail@ponytail`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "task-to-pr 命令会建分支、开 PR",
+   "safety_note": "提示词类插件，风险主要在 `/ponytail-task-to-pr`：会建 worktree、写代码、开 GitHub PR，但声明不合并；另会在 `~/.config/ponytail/` 写本地文件。防范：只从官方仓库装，不用 task-to-pr。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 的脚本改动：让 Claude 先复用标准库，少引依赖",
+     "用 `/ponytail-review` 审日报脚本的多余代码"
+    ],
+    "how": [
+     "写代码前按「要不要写、能否复用、标准库、依赖、最后新写」逐级判断",
+     "校验、错误处理、安全不省，涉及分支和解析的逻辑补一个小测试"
+    ],
+    "example": "`/ponytail` 设定强度后，对 Claude 说「给 fetch.py 加一个来源」",
+    "effect": [
+     {
+      "text": "作者自报减代码约 53%，属自测数据，未独立验证",
+      "url": "https://github.com/DietrichGebert/ponytail"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Claude Code",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "`/plugin marketplace add DietrichGebert/ponytail`",
+     "`/plugin install ponytail@ponytail`",
+     "新开会话，让 Claude 改一个小脚本，看它是否先问能否复用"
+    ],
+    "fit": "接到 ai-radar 的脚本维护：约束 Claude 少加依赖，保持只用标准库的原则。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/assets/v5/chart.png",
+    "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/assets/v5/tests.png",
+    "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/assets/v5/beforeafter.png",
+    "https://raw.githubusercontent.com/DietrichGebert/ponytail/HEAD/assets/v5/review.png"
+   ]
   }
  ],
  "youtube": [

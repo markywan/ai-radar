@@ -12,7 +12,8 @@
 | 定时触发：Cloudflare Worker 定时器北京时间 1:23、3:23、5:23 发 `daily_tick`（准点），GitHub 定时 1:23 到 6:23 每小时一次兜底，当天已有日报就跳过 | `worker/wrangler.toml`、`worker/worker.js`、`.github/workflows/daily.yml` | 否 | Worker 的 `GITHUB_TOKEN` |
 | 抓素材，写 `data/raw/<日期>.json`（不提交）：GitHub 日榜周榜（补许可证、上榜天数、7 天增星、预筛）、Skills 话题仓库、skills.sh 总榜/趋势/Hot、YouTube 博主频道 RSS 和描述里的仓库、候选仓库的 HN 讨论、项目清单、收藏夹待试。快照 `data/trending/<日期>.json` 和 `data/trending/skills/<日期>.json` 提交，用来算连续上榜和新进总榜 | `scripts/fetch.py`、`config/sources.json` | 否 | 都可选：X（`TWITTERAPI_IO_KEY`）、项目清单（仓库变量 `MY_PROJECTS`） |
 | **写日报，写 `data/daily/<日期>.json`**；Trendshift 要脚本渲染，由它用 WebFetch 打开 | `prompts/daily.md` | **是**，要能读写文件、上网搜索和打开网页、运行 `validate.py` 后按提示改 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
-| 从 README 配图（连续在榜的不配） | `scripts/enrich.py` | 否 | — |
+| 连续在榜的沿用第一次写它时的介绍（brief、what、uses、安装、安全、配图、介绍卡），`repeat.from` 记抄自哪条 | `scripts/carry_over.py` | 否 | — |
+| 从 README 配图（连续在榜的先沿用第一次的图，没有再配） | `scripts/enrich.py` | 否 | — |
 | 校验和编号；从素材算过滤掉的名单（`dropped`）、扫描条数，从收藏夹挑「待试」最早的一个（`nudge`） | `scripts/validate.py` | 否 | — |
 | 提交日报和快照到 main | `daily.yml` 的「提交」步 | 否 | — |
 | 建站 | `publish.yml`、`scripts/build_site.py`、`web/` | 否 | — |
@@ -29,7 +30,7 @@
 - 日报 JSON 的结构写在 `prompts/daily.md` 的「输出」一节，`scripts/validate.py` 是最终裁判：必填字段、条数上限、枚举值（`uses.area` 只能是生活/工作/创业/宣传，`hot`、`on`、`safety`、介绍卡的 `reviews.kind`）、链接、字数上限（全文 9000 字）。网站（`web/app.js` 的 `renderTodayV4`）和飞书卡片（`notify_feishu.py` 的 `daily_card_v4`）都按这个结构读。改结构时四处一起改：`prompts/daily.md`、`validate.py`、`web/app.js`、`notify_feishu.py`。
 - 2026-11-29 起的日报带 `"format": 4`（`validate.py` 写）。11-26 到 11-28 是 `format: 3`（机会池版：`today`、`opportunities`、`trending_brief`），11-01 到 11-25 有 3–5 个候选和 `actions`，11-01 以前还有 `news`（N）、`trends`（P）、`followups`。老日报照原样显示，不要删，也不再校验；网站顶栏去掉了「池子」，老日报里的「看整个池子」链接还能进。
 - 栏目键沿用 `skills`（编号 S）和 `tools`（编号 G，现在放所有非 Skill 的 GitHub 仓库），收藏、深挖、Worker 都靠「日期-编号」找条目，不用改；已发布的日报不要重新编号。编号、`format`、`stats`、`dropped`、`nudge` 由 `validate.py` 补，AI 不写。
-- 连续在榜的条目写 `repeat`（`first` 第一次写它的日期、`change` 这几天的变化），不重复分析，网站和飞书单独放在「连续在榜」。
+- 连续在榜的条目 AI 只写 `repeat`（`first` 第一次写它的日期、`change` 这几天的变化），不重复分析，网站和飞书单独放在「连续在榜」。介绍由 `carry_over.py` 从更早日报里同一仓库最近一次的完整条目抄来（2026-12-30 仓库主人：「这里怎么连简单介绍都没了？」，只看名字看不出做什么），`repeat.from` 是抄自的「日期-编号」，网站据此显示那条的深挖；抄来的字不算进当天 9000 字，`validate.py` 也不再查。
 
 ## 已定的规则和原因
 

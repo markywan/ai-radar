@@ -74,7 +74,7 @@
 
 配图（`images`）脚本会从 README 里补，不用写。
 
-**连续在榜的**：`seen_before` 或 `recent` 里前 7 天写过的，只写 `name`、`repo`、`url`、`area`（四类之一）、`on`、数字和 `repeat`：`{"first": "第一次写它的日期", "change": "这几天的变化，40 字以内"}`，不重复分析。
+**连续在榜的**：`seen_before` 或 `recent` 里前 7 天写过的，只写 `name`、`repo`、`url`、`area`（四类之一）、`on`、数字和 `repeat`：`{"first": "第一次写它的日期", "change": "这几天的变化，40 字以内"}`，不重复分析。简介、配图和介绍卡由脚本从第一次写它的那天抄过来，你不用写。
 
 ## 完整介绍卡（card，最多 5 张，只给有 `project` 的）
 

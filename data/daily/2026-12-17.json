@@ -147,9 +147,30 @@
    "stars_total": 41750,
    "repeat": {
     "first": "2026-12-10",
-    "change": "连续在榜 6 天，周增 6290 星，AI LABS 新视频提到"
+    "change": "连续在榜 6 天，周增 6290 星，AI LABS 新视频提到",
+    "from": "2026-12-10-S02"
    },
-   "id": "S03"
+   "id": "S03",
+   "brief": "把工具输出挡在上下文外，省 Claude Code 上下文",
+   "what": "本地插件，工具输出放进沙箱和 SQLite 索引，只把摘要给模型。README 称 36 项基准输出体积中位数降 **99.4%**（自测）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "长会话里跑抓取、日志类命令时少撑爆上下文，ai-radar 跑脚本调试时用得上。"
+    }
+   ],
+   "install": "`claude plugin marketplace add mksglu/context-mode` 再 `claude plugin install context-mode@context-mode`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION（README 为 Elastic License 2.0）",
+   "safety": "黄",
+   "risk_brief": "沙箱工具在本机以你的权限执行代码",
+   "safety_note": "数据留本地、README 称零遥测；但 `ctx_execute` 以你的用户权限跑代码。防范：保持 Claude Code 的权限确认不关，不开付费 Gateway。需要 Node 24.15+。",
+   "images": [
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/stargazers-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-saving-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-flow-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/gateway/live.webp"
+   ]
   },
   {
    "name": "hyperframes",
@@ -163,9 +184,31 @@
    "stars_total": 108506,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +2126 星，skills.sh 趋势第 5"
+    "change": "今日 +2126 星，skills.sh 趋势第 5",
+    "from": "2026-10-23-S02"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   },
   {
    "name": "skills",
@@ -179,9 +222,29 @@
    "stars_total": 349541,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +1313 星，grill-me 总榜第 8"
+    "change": "今日 +1313 星，grill-me 总榜第 8",
+    "from": "2026-12-11-S02"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "动手前让 Claude 追问你，直到方案没漏洞",
+   "what": "一个访谈式技能：针对你的方案或设计逐条追问，直到每个分支都定下来。非代码场景也能用；`grill-with-docs` 会顺带更新术语表和决策记录。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "写投标方案、汇报 PPT 大纲前先让它追问一轮，补漏洞。"
+    },
+    {
+     "area": "生活",
+     "how": "做重大决定前拿来梳理利弊。"
+    }
+   ],
+   "install": "`npx skills add mattpocock/skills --skill grill-me -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "images": [
+    "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png"
+   ]
   },
   {
    "name": "khazix-skills",
@@ -194,9 +257,28 @@
    "stars_total": 23962,
    "repeat": {
     "first": "2026-12-12",
-    "change": "周增 903 星，仍在周榜"
+    "change": "周增 903 星，仍在周榜",
+    "from": "2026-12-12-S03"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "写作、深度研究、文档同步等 7 个中文技能",
+   "what": "一组 Skills：模仿公众号长文写作、带出处的深度研究、会话结束同步 CLAUDE.md 和记忆、整机磁盘清理报告、多模型协作。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "khazix-writer 起草图文长文，hv-analysis 做选题调研。"
+    },
+    {
+     "area": "工作",
+     "how": "neat-freak 每次收工同步项目文档和 CLAUDE.md。"
+    }
+   ],
+   "install": "`/plugin marketplace add KKKKhazix/khazix-skills` 再 `/plugin install khazix-skills@khazix-skills`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要读写本地文件并联网，磁盘扫描覆盖整机",
+   "safety_note": "storage-analyzer 只读扫描，删除要二次确认；agent-cast 会调用本机其他已登录的 AI 命令行。防范：只装要用的两三个，别一次全装。"
   }
  ],
  "tools": [
@@ -276,9 +358,29 @@
    "stars_total": 188719,
    "repeat": {
     "first": "2026-12-12",
-    "change": "周增 18313 星，连续在榜"
+    "change": "周增 18313 星，连续在榜",
+    "from": "2026-12-12-G02"
    },
-   "id": "G02"
+   "id": "G02",
+   "brief": "同时开多个 Claude Code 的桌面 IDE",
+   "what": "开源 agent IDE：每个任务一个独立 worktree，并行跑多个 Claude Code 或 Codex，可审 diff，手机端配对收通知。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 里抓取、推送、建站三块同时让 Claude 并行改。"
+    }
+   ],
+   "setup": "`brew install --cask stablyai/orca/orca`，用自己的 Claude 订阅",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可接 Slack、GitHub，带 Computer Use 高权限",
+   "safety_note": "README 说明 Computer Use 能查看并操作桌面应用，机器人入口授权范围文档里才有。防范：先别开 Computer Use 和 Slack 接入，只用 worktree 并行。",
+   "images": [
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/bots.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/orchestration.poster.jpg"
+   ]
   }
  ],
  "youtube": [

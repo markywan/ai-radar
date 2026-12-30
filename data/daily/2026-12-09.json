@@ -149,9 +149,29 @@
    "stars_total": 63857,
    "repeat": {
     "first": "2026-12-04",
-    "change": "设计类 Skills，仍在 Hot 榜"
+    "change": "设计类 Skills，仍在 Hot 榜",
+    "from": "2026-12-04-S03"
    },
-   "id": "S03"
+   "id": "S03",
+   "brief": "设计师出的动效和界面细节技能包",
+   "what": "20 个技能，主要是动画和交互：改动效、查布局抖动、选 UI 库，`learn-taste` 把你的设计修改记成 `DESIGN.md` 规则。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "让 Claude 做的落地页和展示页动效更克制"
+    },
+    {
+     "area": "工作",
+     "how": "汇报页面或网站做完后用 `break-ui` 找毛病"
+    }
+   ],
+   "install": "`/plugin marketplace add emilkowalski/skills` 然后 `/plugin install emil@emilkowalski`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "images": [
+    "https://github.com/user-attachments/assets/84fca9a6-0b2b-4927-8f48-f3ce194a5c47"
+   ]
   },
   {
    "name": "100x-engineer-skill",
@@ -165,9 +185,30 @@
    "stars_total": 5628,
    "repeat": {
     "first": "2026-12-07",
-    "change": "博主继续在讲"
+    "change": "博主继续在讲",
+    "from": "2026-12-07-S06"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "前 Cursor 工程师的自动规划、构建、复核流程",
+   "what": "把需求拆成小块、逐块建模检查、再让第二个模型复核，产出带截图和测试的报告；一次运行要数小时，耗额度。「形式验证」只在建模范围内成立。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "大改 ai-radar 前让它先出方案和验证，替人把关"
+    }
+   ],
+   "install": "先读 `docs/install.md` 校验下载，再 `npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g` 和 `100x install`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "建仓 13 天，装 CLI 并耗大量额度",
+   "safety_note": "建仓不到 30 天，装 CLI、建符号链接、用 Playwright 截图并调用多个模型。beta 0.1.6。防范：先 `--dry-run`，别在重要仓库首跑，留意额度。",
+   "images": [
+    "https://raw.githubusercontent.com/DeadInternetStudios/100x-engineer-skill/HEAD/docs/img/morning-gallery.jpg",
+    "https://raw.githubusercontent.com/DeadInternetStudios/100x-engineer-skill/HEAD/docs/img/built/shot-dollarflow.jpg",
+    "https://raw.githubusercontent.com/DeadInternetStudios/100x-engineer-skill/HEAD/docs/img/built/shot-springtails.jpg",
+    "https://raw.githubusercontent.com/DeadInternetStudios/100x-engineer-skill/HEAD/docs/img/built/shot-bubblewrap.jpg"
+   ]
   },
   {
    "name": "huashu-design",
@@ -180,9 +221,68 @@
    "stars_total": 31931,
    "repeat": {
     "first": "2026-12-08",
-    "change": "星数小涨"
+    "change": "星数小涨",
+    "from": "2026-12-08-S01"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "一句话出网页、PPT、小红书图文",
+   "what": "HTML 原生设计 skill：输出单文件网页、可编辑 PPTX、小红书 3:4 图文、App Store 宣传图、MP4/GIF 动画。先给六个方向挑三个，再做 6 维度自评。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 用它出可编辑 PPTX，省掉排版"
+    },
+    {
+     "area": "宣传",
+     "how": "给外贸官网出落地页，给自媒体出小红书图文"
+    }
+   ],
+   "install": "`npx skills add alchaincyf/huashu-design`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会跑脚本和 Playwright，读写本地文件",
+   "safety_note": "没读 SKILL.md 全文，依据 README：含 scripts 目录、用 Playwright 点击测试、导出要 Chrome。防范：先在空目录试，不给云端生图 Key。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "汇报 PPT：一句话生成 HTML 幻灯片并导出可编辑 PPTX",
+     "投标方案的封面和信息图导出 PDF",
+     "外贸官网首页原型"
+    ],
+    "how": [
+     "单文件 HTML 网页和 App 原型",
+     "HTML 幻灯片导出保留文本框的 PPTX",
+     "92 种带样张的风格库"
+    ],
+    "example": "对 Claude 说：用 huashu-design 做 12 页英文产品汇报，导出 PPTX",
+    "effect": [
+     {
+      "text": "README 列出网页、PPTX、小红书、MP4/GIF 等输出类型，3.5 版加微信小程序设计",
+      "url": "https://github.com/alchaincyf/huashu-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node、Python 3、Playwright、Chrome（导出 PDF）；生图 Key 可选",
+     "where": "他 Mac",
+     "cost": "免费（云生图另算）"
+    },
+    "steps": [
+     "`npx skills add alchaincyf/huashu-design`",
+     "检查 ~/.claude/skills/huashu-design 是否有 references、assets、scripts、demos 四个目录，只有 SKILL.md 就 `npm i -g skills@latest` 重装",
+     "对 Claude 说「做一页 PPT，导出 PPTX」"
+    ],
+    "fit": "接投标方案和汇报 PPT 的出稿这一步；PPTX 能二次编辑，不用手动排版。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/alchaincyf/alchaincyf/main/assets/book-agent-skills-jd-c.jpg",
+    "https://img.youtube.com/vi/m-_BlUdcIvw/maxresdefault.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-east.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-app.jpg"
+   ]
   },
   {
    "name": "i-have-adhd",
@@ -196,9 +296,28 @@
    "stars_total": 65572,
    "repeat": {
     "first": "2026-12-08",
-    "change": "今日 +303 星"
+    "change": "今日 +303 星",
+    "from": "2026-12-08-S02"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "让 Claude 先说结论，少废话",
+   "what": "约束输出的 skill：先给下一步动作，多步任务编号，列表最多 5 条，结尾只留一个下一步，去掉客套话。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "手机上扫读 Claude 回复时更快抓到结论"
+    },
+    {
+     "area": "工作",
+     "how": "让日常 Claude Code 对话更短，省 token"
+    }
+   ],
+   "install": "按 README：对 Claude 说「Install the i-have-adhd skill/plugin from https://github.com/ayghri/i-have-adhd」",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "带 hooks 和 scripts，没逐个读",
+   "safety_note": "README 没说明权限；仓库有 hooks/、scripts/ 目录。防范：装前读 INSTALL.md 和 hooks 内容。"
   },
   {
    "name": "marketingskills",
@@ -211,9 +330,61 @@
    "stars_total": 65258,
    "repeat": {
     "first": "2026-12-03",
-    "change": "星数缓增"
+    "change": "星数缓增",
+    "from": "2026-12-03-S01"
    },
-   "id": "S07"
+   "id": "S07",
+   "brief": "53 个营销技能：SEO、文案、冷邮件、定价",
+   "what": "一组 Markdown 技能，教 Claude 做营销：`seo-audit`、`ai-seo`、`programmatic-seo`、`cold-email`、`copywriting`、`pricing` 等，MIT 许可，也支持 Codex、Cursor。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 `seo-audit`、`ai-seo` 查问题，`cold-email` 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "`social`、`copywriting` 给口播视频写多平台文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网做一次 SEO 和 AI 搜索可见度体检",
+     "外贸官网的多语言落地页文案",
+     "商务英语口播视频的多平台发布文案"
+    ],
+    "how": [
+     "`seo-audit`、`ai-seo`、`schema` 按清单检查页面",
+     "`cold-email`、`copywriting` 按框架写开发信和文案",
+     "`marketing-plan` 把以上串成计划"
+    ],
+    "example": "对 Claude 说：用 seo-audit 技能检查我的外贸官网首页，列出前 5 个要改的点",
+    "effect": [
+     {
+      "text": "README 列出 53 个技能，覆盖 SEO、文案、冷邮件、定价等，仓库 6.4 万星、1689 次提交",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac 的 Claude Code",
+     "cost": "免费"
+    },
+    "steps": [
+     "在项目目录运行 `npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo cold-email`",
+     "重开 Claude Code",
+     "说「用 seo-audit 检查 <官网网址>」",
+     "按输出改页面，再用 `cold-email` 写一封开发信"
+    ],
+    "fit": "接到外贸官网：先用 seo-audit 和 ai-seo 出一份体检单，再用 cold-email 补开发信，省掉自己搭检查清单。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "last30days-skill",
@@ -226,9 +397,31 @@
    "stars_total": 82442,
    "repeat": {
     "first": "2026-12-02",
-    "change": "星数缓增"
+    "change": "星数缓增",
+    "from": "2026-11-30-S02"
    },
-   "id": "S08"
+   "id": "S08",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "diagram-design",
@@ -241,9 +434,33 @@
    "stars_total": 80836,
    "repeat": {
     "first": "2026-12-03",
-    "change": "星数缓增"
+    "change": "星数缓增",
+    "from": "2026-11-30-S03"
    },
-   "id": "S09"
+   "id": "S09",
+   "brief": "让 Claude 画出编辑级排版的流程图和架构图",
+   "what": "给 Claude Code、Codex、Cursor 等用的图表设计 Skill，出图风格统一、偏杂志排版，适合放进文档和幻灯片。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 里的流程图、架构图直接让 Claude 出"
+    },
+    {
+     "area": "宣传",
+     "how": "给图文内容配统一风格的说明图"
+    }
+   ],
+   "install": "`npx skills add cathrynlavery/diagram-design -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "images": [
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/hero/hero-light.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/architecture.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/it-state.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/flowchart.webp"
+   ]
   }
  ],
  "tools": [
@@ -505,9 +722,68 @@
    "stars_total": 29157,
    "repeat": {
     "first": "2026-12-08",
-    "change": "一处排期发多平台"
+    "change": "一处排期发多平台",
+    "from": "2026-12-08-G01"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "一处排期，发 14 个平台",
+   "what": "AI 内容营销工具：一个日历发抖音、小红书、TikTok、YouTube、X、LinkedIn 等 14+ 平台，可批量生成图文视频，另有浏览器插件自动点赞回复。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播视频一次排期发 TikTok、YouTube、LinkedIn"
+    },
+    {
+     "area": "创业",
+     "how": "外贸获客内容多平台同步，不用逐个手发"
+    }
+   ],
+   "setup": "官网免部署，或 Docker `docker compose up -d`，要 JWT_SECRET 和平台授权",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要平台账号授权，自动互动可能被限",
+   "safety_note": "自动点赞关注回复易触发平台风控；OAuth 经 Relay，需弄清谁运营（推断）。防范：先用小号，Key 放环境变量。",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：剪好后一次发多平台",
+     "外贸官网的内容同步到 LinkedIn、X",
+     "ai-radar 日报摘要转图文发布"
+    ],
+    "how": [
+     "统一日历排期发 14+ 平台",
+     "MCP 接 Claude Desktop 等",
+     "批量 AI 生图生视频"
+    ],
+    "example": "Docker 自部署：`docker compose up -d` 后开 localhost:8080",
+    "effect": [
+     {
+      "text": "README 列出 14+ 平台，国内外都支持，可 Docker 自部署或用官网",
+      "url": "https://github.com/yikart/AiToEarn"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Docker、JWT_SECRET、平台授权 Relay、可选模型 API Key",
+     "where": "他 Mac 或 VPS",
+     "cost": "自部署免费，模型调用另算"
+    },
+    "steps": [
+     "克隆仓库，按中文 Docker 文档配置授权项",
+     "导出 JWT_SECRET",
+     "`docker compose up -d`",
+     "打开 localhost:8080 绑一个小号试发"
+    ],
+    "fit": "接口播视频的多平台发布这一步，代替手动逐个上传。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/assets/workbuddy-expert.png",
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/presentation/monetize-cn.png",
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/presentation/publish-cn.png",
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/presentation/channel-cn.png"
+   ]
   },
   {
    "name": "google-maps-scraper",
@@ -520,9 +796,57 @@
    "stars_total": 8698,
    "repeat": {
     "first": "2026-12-08",
-    "change": "外贸线索抓取"
+    "change": "外贸线索抓取",
+    "from": "2026-12-08-G02"
    },
-   "id": "G07"
+   "id": "G07",
+   "brief": "抓谷歌地图商家名单做外贸线索",
+   "what": "开源抓取工具：按关键词导出商家名称、电话、网站、评分到 CSV/JSON，可抽邮箱，不用 Google API Key，也有 MCP 供 Claude Code 调用。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "按行业和城市抓海外买家名单，做外贸开发信线索"
+    }
+   ],
+   "setup": "Docker 一条命令跑，传查询文件；邮箱抽取很慢",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "爬虫，可能违反谷歌条款",
+   "safety_note": "README 自己提醒未授权抓取可能违反服务条款，默认带匿名统计，可设 DISABLE_TELEMETRY=1。防范：小量使用，别拿名单群发。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网：按目标国家和行业抓潜在买家",
+     "开发信线索表导入邮件工具",
+     "接 Claude Code MCP 让它自己跑查询"
+    ],
+    "how": [
+     "关键词批量抓商家",
+     "CSV 37 列含网站电话评分",
+     "可选抽邮箱和评论"
+    ],
+    "example": "`docker run --rm -v \"$PWD/gmaps-queries.txt:/queries.txt:ro\" -v \"$PWD/gmaps-output:/out\" gosom/google-maps-scraper -input /queries.txt -results /out/results.csv -depth 1 -exit-on-inactivity 3m`",
+    "effect": [
+     {
+      "text": "README 给出快速模式单次基准约 5.2 秒对 22.6 秒，但快速模式不含邮箱和评论",
+      "url": "https://github.com/gosom/google-maps-scraper"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Docker",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "写 gmaps-queries.txt，一行一个搜索词",
+     "跑上面的 docker 命令",
+     "打开 gmaps-output/results.csv"
+    ],
+    "fit": "给外贸官网做获客的第一步：先出名单，再决定怎么联系。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "entropy",
@@ -535,9 +859,56 @@
    "stars_total": 802,
    "repeat": {
     "first": "2026-12-08",
-    "change": "给 ai-radar 查密钥"
+    "change": "给 ai-radar 查密钥",
+    "from": "2026-12-08-G03"
    },
-   "id": "G08"
+   "id": "G08",
+   "brief": "扫仓库里疑似密码的高熵行",
+   "what": "Go 命令行工具，扫描代码库找熵值高的行，这类行通常是密钥。支持 Homebrew、Go、Docker，可限定扩展名。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 仓库公开，推送前扫一遍防密钥误提交"
+    }
+   ],
+   "setup": "`brew install ewenquim/repo/entropy`，在仓库目录直接跑",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "ai-radar 日报（就是这个仓库）",
+   "card": {
+    "uses": [
+     "ai-radar 公开仓库提交前自查密钥",
+     "外贸官网代码上线前扫一遍"
+    ],
+    "how": [
+     "按熵值排序列出可疑行",
+     "`-ext`、`-ignore-ext` 过滤文件类型"
+    ],
+    "example": "`entropy -top 20 -ext py,js,json`",
+    "effect": [
+     {
+      "text": "README 只给用法，没有误报率数据；对 .env 以外的普通字符串可能有误报（推断）",
+      "url": "https://github.com/EwenQuim/entropy"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Homebrew 或 Docker",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "`brew install ewenquim/repo/entropy`",
+     "进入 ai-radar 目录运行 `entropy -top 20`",
+     "核对前几行是否真是密钥"
+    ],
+    "fit": "补 ai-radar 的密钥安全检查，推送前手动跑一次即可。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/EwenQuim/entropy/HEAD/entropy.png"
+   ]
   },
   {
    "name": "subtitle-translator",
@@ -550,9 +921,53 @@
    "stars_total": 85,
    "repeat": {
     "first": "2026-12-08",
-    "change": "字幕翻译"
+    "change": "字幕翻译",
+    "from": "2026-12-08-G04"
    },
-   "id": "G09"
+   "id": "G09",
+   "brief": "网页版字幕翻译，支持双语字幕",
+   "what": "浏览器里翻译 SRT、VTT、ASS 字幕，按场景翻译并写回原时间轴，有术语表和检查，可输出双语字幕。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "口播视频出中英双语字幕，发海外平台"
+    }
+   ],
+   "setup": "打开 subs.js.org/subtitle-translator 上传字幕即可",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：中文字幕转英文或双语",
+     "同一视频出多语种字幕"
+    ],
+    "how": [
+     "SRT/VTT/ASS 输入，可读 MKV 内嵌字幕",
+     "术语表和漏译检查"
+    ],
+    "example": "上传 .srt，选源语言和目标语言，下载双语 .srt",
+    "effect": [
+     {
+      "text": "README 称免费无需注册；底层翻译服务条款没写明",
+      "url": "https://github.com/MontageSubs/subtitle-translator"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "浏览器",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "打开 https://subs.js.org/subtitle-translator/",
+     "上传字幕文件并选语言",
+     "在并排视图里核对后导出"
+    ],
+    "fit": "接口播视频的字幕这一步，可替代手工翻译；上传前确认稿子不涉密。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "wacrm",
@@ -565,9 +980,62 @@
    "stars_total": 3939,
    "repeat": {
     "first": "2026-12-07",
-    "change": "今日 +100 星"
+    "change": "今日 +100 星",
+    "from": "2026-12-07-G03"
    },
-   "id": "G10"
+   "id": "G10",
+   "brief": "自托管 WhatsApp CRM：共享收件箱和群发",
+   "what": "基于官方 WhatsApp Business API 的 CRM 模板：共享收件箱、联系人、销售看板、模板群发、自动化和 AI 回复（自带 Claude/OpenAI 密钥）。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸询盘进 WhatsApp 后统一跟进，替代付费 CRM"
+    },
+    {
+     "area": "工作",
+     "how": "让 AI 按知识库先答常见询盘问题"
+    }
+   ],
+   "setup": "Node 加 Supabase，要 Meta WhatsApp Business 凭证和 HTTPS 域名",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "存客户数据，要 Meta 和 AI 密钥",
+   "safety_note": "会存客户联系方式并持有 Meta 和 AI 密钥，仓库称有加密和行级权限。README 没讲 Meta 政策合规。防范：群发只用 Meta 批准的模板，密钥放环境变量，先小范围试。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网：询盘转 WhatsApp 后用共享收件箱跟进",
+     "外贸官网：看板管理询盘到成交的阶段",
+     "AI 回复助手按知识库回答常见问题"
+    ],
+    "how": [
+     "共享收件箱、联系人标签和 CSV 导入",
+     "销售看板和模板群发、送达已读追踪",
+     "无代码自动化加只读 MCP 服务器"
+    ],
+    "example": "`cp .env.local.example .env.local` 填 Supabase 和 WhatsApp 凭证后 `npm run dev`",
+    "effect": [
+     {
+      "text": "README 列出的技术栈和功能：Next.js 16、Supabase、官方 Cloud API",
+      "url": "https://github.com/ArnasDon/wacrm"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "要服务器",
+     "tools": "Node、Supabase、Meta 开发者账号、HTTPS 域名、可选 OpenAI/Anthropic 密钥",
+     "where": "VPS 或 Vercel",
+     "cost": "Supabase 有免费档；WhatsApp 按 Meta 会话计费"
+    },
+    "steps": [
+     "fork 仓库并克隆",
+     "建 Supabase 项目，跑迁移",
+     "申请 WhatsApp Business Cloud API 并填入 `.env.local`",
+     "`npm install && npm run dev`，配 HTTPS webhook"
+    ],
+    "fit": "接外贸官网的询盘跟进，补上官网表单之后的一步；只是模板，要自己维护。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "autoclip",
@@ -580,9 +1048,62 @@
    "stars_total": 23397,
    "repeat": {
     "first": "2026-12-02",
-    "change": "口播视频切片备选"
+    "change": "口播视频切片备选",
+    "from": "2026-12-02-G02"
    },
-   "id": "G11"
+   "id": "G11",
+   "brief": "长视频自动切成竖屏短片，带字幕和开场钩子",
+   "what": "开源版 OpusClip：按转写挑出片段，裁成 9:16，加字幕和封面，可导出到剪映、Premiere；也提供 MCP，让 Claude Code 驱动。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播长视频切成多条竖屏短片，发多平台。"
+    }
+   ],
+   "setup": "桌面安装包（Apple 芯片 macOS、Windows）自带 Python 和 FFmpeg；CLI 用 `uvx autoclip-mcp`",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：切短片发多平台",
+     "对 Claude 说「帮我把这期切 5 条」（通过 MCP）",
+     "导出到剪映再手工精修"
+    ],
+    "how": [
+     "从转写里挑片段，裁 9:16 并加字幕",
+     "Hook Studio 生成前 3 秒备选开场",
+     "可用本地模型、云 API，或零密钥走 Claude Code"
+    ],
+    "example": "uvx autoclip-mcp",
+    "effect": [
+     {
+      "text": "README：为对话类内容设计，可导出剪映、Premiere、DaVinci、Final Cut",
+      "url": "https://github.com/zhouxiaoka/autoclip"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "桌面应用，或 Python 3.10+ 和 FFmpeg",
+     "where": "他 Mac",
+     "cost": "免费，用云模型另算"
+    },
+    "steps": [
+     "下载桌面安装包或 `uvx autoclip-mcp`",
+     "选转写方式：本地 Whisper 或云 API",
+     "导入口播长视频，挑片段",
+     "导出或进剪映精修"
+    ],
+    "fit": "接在商务英语口播的剪辑之后，把成片切成多条短视频；省手工找片段（英语转写效果未实测）。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/creator-flow-en-light.png",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/source-timeline-dario-en.jpg",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/workbench-theo-en.jpg",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/style-cloner-bar.png"
+   ]
   }
  ],
  "youtube": [

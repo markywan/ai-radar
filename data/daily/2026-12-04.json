@@ -157,9 +157,61 @@
    "stars_total": 332131,
    "repeat": {
     "first": "2026-12-03",
-    "change": "今日 +906 星，仍在榜"
+    "change": "今日 +906 星，仍在榜",
+    "from": "2026-12-02-S02"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "让 Claude 先设计、再计划、再测试的开发流程",
+   "what": "一组可组合的 Skills：头脑风暴、写计划、子代理执行、TDD、代码审查，Claude Code 按流程自动调用。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "改 ai-radar 的脚本时让它先出计划再动手，少返工。"
+    }
+   ],
+   "install": "`/plugin install superpowers@claude-plugins-official`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 改脚本前先出计划",
+     "外贸官网开发走 TDD 流程",
+     "子代理逐任务审查改动"
+    ],
+    "how": [
+     "头脑风暴、写计划、执行、审查七步流程",
+     "TDD、系统化排错、完成前验证",
+     "Skills 自动触发"
+    ],
+    "example": "/plugin install superpowers@claude-plugins-official",
+    "effect": [
+     {
+      "text": "README：七步工作流，Claude Code 官方市场可直接装，33 万星",
+      "url": "https://github.com/obra/superpowers"
+     }
+    ],
+    "reviews": [
+     {
+      "kind": "讨论",
+      "text": "HN 讨论帖（未逐条读，仅作入口）",
+      "url": "https://news.ycombinator.com/item?id=47421863"
+     }
+    ],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Claude Code",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Claude Code 执行安装命令",
+     "重启会话",
+     "提需求，看它先做头脑风暴"
+    ],
+    "fit": "套在 ai-radar 和官网的改动流程上，多一道计划和审查；会多耗 token。"
+   }
   },
   {
    "name": "last30days-skill",
@@ -172,9 +224,31 @@
    "stars_total": 80124,
    "repeat": {
     "first": "2026-12-03",
-    "change": "今日 +687 星，仍在榜"
+    "change": "今日 +687 星，仍在榜",
+    "from": "2026-11-30-S02"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "diagram-design",
@@ -187,9 +261,33 @@
    "stars_total": 78465,
    "repeat": {
     "first": "2026-12-03",
-    "change": "今日 +761 星，仍在榜"
+    "change": "今日 +761 星，仍在榜",
+    "from": "2026-11-30-S03"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "让 Claude 画出编辑级排版的流程图和架构图",
+   "what": "给 Claude Code、Codex、Cursor 等用的图表设计 Skill，出图风格统一、偏杂志排版，适合放进文档和幻灯片。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 里的流程图、架构图直接让 Claude 出"
+    },
+    {
+     "area": "宣传",
+     "how": "给图文内容配统一风格的说明图"
+    }
+   ],
+   "install": "`npx skills add cathrynlavery/diagram-design -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "images": [
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/hero/hero-light.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/architecture.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/it-state.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/flowchart.webp"
+   ]
   },
   {
    "name": "stitch-skills（Google Labs）",
@@ -202,9 +300,28 @@
    "stars_total": 16057,
    "repeat": {
     "first": "2026-12-03",
-    "change": "今日 +493 星，仍在榜"
+    "change": "今日 +493 星，仍在榜",
+    "from": "2026-12-03-S02"
    },
-   "id": "S07"
+   "id": "S07",
+   "brief": "配合 Google Stitch 出界面设计，再转成代码",
+   "what": "16 个技能，配合 Stitch MCP 生成界面设计、提取设计规范 `DESIGN.md`、转成 React 组件或 shadcn-ui。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "汇报 PPT 或外贸官网要配套页面时，先出设计稿再转代码"
+    },
+    {
+     "area": "宣传",
+     "how": "生成统一风格的落地页和展示页"
+    }
+   ],
+   "install": "`npx skills add google-labs-code/stitch-skills --skill '*' -a claude-code`",
+   "works_with": "Claude Code",
+   "license": "Apache-2.0",
+   "safety": "黄",
+   "risk_brief": "要 Stitch API Key 和 MCP 连接",
+   "safety_note": "技能本身是 Markdown，但要配置 Stitch MCP（stitch.googleapis.com）和 API Key。防范：Key 放环境变量，不进 git。"
   }
  ],
  "tools": [
@@ -391,9 +508,62 @@
    "stars_total": 21507,
    "repeat": {
     "first": "2026-12-02",
-    "change": "今日 +702 星，仍在榜第 8 天"
+    "change": "今日 +702 星，仍在榜第 8 天",
+    "from": "2026-12-02-G02"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "长视频自动切成竖屏短片，带字幕和开场钩子",
+   "what": "开源版 OpusClip：按转写挑出片段，裁成 9:16，加字幕和封面，可导出到剪映、Premiere；也提供 MCP，让 Claude Code 驱动。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播长视频切成多条竖屏短片，发多平台。"
+    }
+   ],
+   "setup": "桌面安装包（Apple 芯片 macOS、Windows）自带 Python 和 FFmpeg；CLI 用 `uvx autoclip-mcp`",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：切短片发多平台",
+     "对 Claude 说「帮我把这期切 5 条」（通过 MCP）",
+     "导出到剪映再手工精修"
+    ],
+    "how": [
+     "从转写里挑片段，裁 9:16 并加字幕",
+     "Hook Studio 生成前 3 秒备选开场",
+     "可用本地模型、云 API，或零密钥走 Claude Code"
+    ],
+    "example": "uvx autoclip-mcp",
+    "effect": [
+     {
+      "text": "README：为对话类内容设计，可导出剪映、Premiere、DaVinci、Final Cut",
+      "url": "https://github.com/zhouxiaoka/autoclip"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "桌面应用，或 Python 3.10+ 和 FFmpeg",
+     "where": "他 Mac",
+     "cost": "免费，用云模型另算"
+    },
+    "steps": [
+     "下载桌面安装包或 `uvx autoclip-mcp`",
+     "选转写方式：本地 Whisper 或云 API",
+     "导入口播长视频，挑片段",
+     "导出或进剪映精修"
+    ],
+    "fit": "接在商务英语口播的剪辑之后，把成片切成多条短视频；省手工找片段（英语转写效果未实测）。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/creator-flow-en-light.png",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/source-timeline-dario-en.jpg",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/workbench-theo-en.jpg",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/style-cloner-bar.png"
+   ]
   },
   {
    "name": "markitdown",
@@ -406,9 +576,61 @@
    "stars_total": 199655,
    "repeat": {
     "first": "2026-12-03",
-    "change": "今日 +216 星，仍在榜"
+    "change": "今日 +216 星，仍在榜",
+    "from": "2026-11-30-G01"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "把 PDF、Word、PPT、Excel 转成 Markdown 喂给 AI",
+   "what": "微软出的 Python 小工具，把 PDF、PowerPoint、Word、Excel、图片、音频、HTML、YouTube 链接转成保留标题表格的 Markdown，给大模型读。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标书、客户发来的 PDF 先转 Markdown 再让 Claude 提要点"
+    },
+    {
+     "area": "创业",
+     "how": "外贸询盘附件批量转文本再分类"
+    }
+   ],
+   "install": "`pip install 'markitdown[all]'`",
+   "setup": "`pip install 'markitdown[all]'`，图片描述和语音转写要联网服务",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：把招标 PDF 转成 Markdown 让 Claude 逐条应答",
+     "汇报 PPT：把旧 PPT 转文本再重组",
+     "ai-radar 摘要环节清洗网页或文档素材"
+    ],
+    "how": [
+     "支持 PDF、Office、图片、音频、HTML、ZIP、EPub",
+     "保留标题、列表、表格、链接结构",
+     "命令行和 Python 接口都有"
+    ],
+    "example": "`markitdown 招标文件.pdf -o 招标文件.md`",
+    "effect": [
+     {
+      "text": "README 列明支持的格式，并提示按当前进程权限读文件、不可信输入要先清洗",
+      "url": "https://github.com/microsoft/markitdown"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3.10+、pip",
+     "where": "他 Mac、GitHub Actions",
+     "cost": "免费（图片描述等联网功能另计）"
+    },
+    "steps": [
+     "`pip install 'markitdown[all]'`",
+     "对一份旧 PDF 跑 `markitdown x.pdf -o x.md`",
+     "打开输出检查表格是否完整",
+     "再把 .md 交给 Claude 处理"
+    ],
+    "fit": "投标和 PPT 流程里先把原文件统一成 Markdown，Claude 读取更准，也省手工复制。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "firecrawl",
@@ -421,9 +643,66 @@
    "stars_total": 216109,
    "repeat": {
     "first": "2026-12-03",
-    "change": "今日 +969 星，仍在榜"
+    "change": "今日 +969 星，仍在榜",
+    "from": "2026-12-02-G05"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "让 Claude 搜索、抓取网页，每月 1000 次免费",
+   "what": "给代理用的网页抓取服务：搜索、抓取、整站爬取；可本地单文件运行，也可用云端，另有 MCP 和 CLI。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "抓海外同行网站和公开页面，做外贸线索和竞品整理。"
+    },
+    {
+     "area": "工作",
+     "how": "在 ai-radar 里补抓网页正文给 Claude 读。"
+    }
+   ],
+   "setup": "`npx -y firecrawl-cli@latest init --all --browser`，无密钥每月 1000 积分",
+   "license": "AGPL-3.0",
+   "safety": "黄",
+   "risk_brief": "会驱动浏览器并联网抓取",
+   "safety_note": "本地版和 MCP 会发起网络请求、驱动浏览器；全套自托管要 Docker、Redis、Postgres。防范：只抓公开页面，抓取前看对方 robots 和条款。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 抓网页正文",
+     "外贸官网：抓同行页面做对比",
+     "给 Claude Code 加搜索和抓取"
+    ],
+    "how": [
+     "搜索、抓取、整站爬取",
+     "本地单文件或云端 API",
+     "MCP 和 CLI 接入"
+    ],
+    "example": "npx -y firecrawl-cli@latest init --all --browser",
+    "effect": [
+     {
+      "text": "README：无密钥每月 1000 免费积分，支持 MCP",
+      "url": "https://github.com/firecrawl/firecrawl"
+     }
+    ],
+    "reviews": [
+     {
+      "kind": "讨论",
+      "text": "HN 旧帖（2022 年同名帖，可能不是本项目，未核实）",
+      "url": "https://news.ycombinator.com/item?id=30147652"
+     }
+    ],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node 22+",
+     "where": "他 Mac",
+     "cost": "免费额度内免费"
+    },
+    "steps": [
+     "运行 init 命令",
+     "重启 Claude Code",
+     "让它抓一个公开页面试试"
+    ],
+    "fit": "替换 ai-radar 里手写的网页抓取；AGPL 自用无碍，做托管卖要公开改动。"
+   }
   }
  ],
  "youtube": [

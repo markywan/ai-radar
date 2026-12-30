@@ -84,9 +84,66 @@
    "stars_total": 174824,
    "repeat": {
     "first": "2026-12-24",
-    "change": "连续第 6 天在榜"
+    "change": "连续第 6 天在榜",
+    "from": "2026-12-24-S01"
    },
-   "id": "S02"
+   "id": "S02",
+   "brief": "给网页出配色、字体、落地页版式的设计库",
+   "what": "把 194 套配色、74 组字体搭配、80 种界面风格、141 条 UX 规则做成可检索的技能，Claude 写页面前先查它，少出千篇一律的界面。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网的落地页、询盘表单版式，让 Claude 先按行业出一套设计方案"
+    },
+    {
+     "area": "宣传",
+     "how": "给汇报 PPT、社媒图配色和字体搭配"
+    }
+   ],
+   "install": "`/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要在本机跑 Python 脚本",
+   "safety_note": "会在 shell 里运行 `search.py`，README 称只用标准库、不联网、不要密钥。防范：装之前先读一遍 scripts 目录，只在项目目录里用。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网的首页和产品页版式",
+     "投标方案、汇报 PPT 的配色与字体",
+     "ai-radar 网站（web/）换一套更清爽的样式"
+    ],
+    "how": [
+     "按产品类型生成设计系统：风格、配色、字体、落地页结构",
+     "内置 UX 规则和反面案例，写页面时自动对照",
+     "覆盖 22 种技术栈的写法"
+    ],
+    "example": "对 Claude 说：「用 ui-ux-pro-max 给一个做工业阀门出口的外贸官网出设计方案，再写首页」",
+    "effect": [
+     {
+      "text": "README 给出的规模：194 套配色、74 组字体、141 条 UX 规则",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3、Claude Code",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Claude Code 里运行 `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`",
+     "再运行 `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`",
+     "对 Claude 说上面的示例，看它是否先调用技能再写页面"
+    ],
+    "fit": "接到外贸官网：先出设计方案再写页面，替换自己挑配色字体这一步，省来回改版式的时间。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/HEAD/screenshots/website.png",
+    "https://cdn.nextlevelbuilder.io/skills/3dviz/harness-village.gif"
+   ]
   },
   {
    "name": "linkedin-skills",
@@ -100,9 +157,31 @@
    "stars_today": 910,
    "repeat": {
     "first": "2026-12-27",
-    "change": "今日 +910 星，在榜第 4 天"
+    "change": "今日 +910 星，在榜第 4 天",
+    "from": "2026-12-27-S01"
    },
-   "id": "S03"
+   "id": "S03",
+   "brief": "12 个 LinkedIn 发帖评论 Skills，发前要你确认",
+   "what": "12 个 Claude Code / Codex 技能：按你的口吻写 LinkedIn 帖子、评论和回复，去掉 AI 腔，**发布前等你批准**。同一作者另有 X、Instagram、YouTube 等平台的同类包。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网和商务英语口播做海外 LinkedIn 内容，批量出草稿再人工发"
+    },
+    {
+     "area": "创业",
+     "how": "写触达海外买家的 LinkedIn 评论和私信草稿，替代手写"
+    }
+   ],
+   "install": "按仓库 README 把 skills 目录放进 `~/.claude/skills/`（我只读了 README，没核对具体命令）",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "涉及社媒账号，未读 SKILL.md",
+   "safety_note": "README 称发布前等你批准，但我没读 SKILL.md 核实是否执行脚本或读写账号。防范：只用生成草稿功能，不给账号凭证，手动复制发布。",
+   "images": [
+    "https://raw.githubusercontent.com/sergebulaev/linkedin-skills/HEAD/assets/linkedin-skills-hero.png"
+   ]
   },
   {
    "name": "marketingskills",
@@ -114,9 +193,60 @@
    ],
    "repeat": {
     "first": "2026-12-23",
-    "change": "仍在 Skills 话题，已在收藏夹待试"
+    "change": "仍在 Skills 话题，已在收藏夹待试",
+    "from": "2026-12-23-S01"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "SEO、文案、冷邮件一整套营销 Skill",
+   "what": "一组 markdown 营销 Skill：SEO 审计、AI 搜索可见度、程序化 SEO、文案润色、冷邮件、转化优化、定价等，装进 Claude Code 后按任务调用。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 seo-audit、ai-seo 查问题，再用 cold-email 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "copywriting、social 写海外社媒文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills -a claude-code`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网的 SEO 审计和结构数据检查",
+     "外贸官网的多语言文案润色",
+     "给外贸开发信起草多版冷邮件"
+    ],
+    "how": [
+     "seo-audit、ai-seo、schema、site-architecture 覆盖搜索和 AI 搜索可见度",
+     "copywriting、copy-editing、cold-email 管文案和邮件",
+     "cro、pricing、launch 管转化和上线"
+    ],
+    "example": "对 Claude 说：「用 seo-audit 检查 example.com 首页和产品页，列出前 5 个要改的」",
+    "effect": [
+     {
+      "text": "README 列出约 50 个技能，分 SEO、文案、转化、投放、增长几类",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Mac 终端运行 `npx skills add coreyhaines31/marketingskills -a claude-code`",
+     "打开 Claude Code，确认技能列表里有 seo-audit",
+     "对 Claude 说上面的示例，看审计结果是否有用"
+    ],
+    "fit": "接到外贸官网：先跑 seo-audit 和 ai-seo 出改进清单，再用 copywriting 改产品页；不用另找 SEO 工具。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "huashu-design",
@@ -128,9 +258,68 @@
    ],
    "repeat": {
     "first": "2026-12-24",
-    "change": "仍在 Skills 话题"
+    "change": "仍在 Skills 话题",
+    "from": "2026-12-23-S03"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "一句话出网页、PPTX、小红书图文",
+   "what": "设计 Skill：给六个方向、选三个做完。能出网页、App 原型、可编辑 PPTX、信息图 PDF、小红书 3:4 图文和 App Store 宣传图。核心流程本地跑，不要密钥。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案、汇报 PPT 直接出可编辑 PPTX"
+    },
+    {
+     "area": "宣传",
+     "how": "批量出小红书图文和海外宣传图"
+    }
+   ],
+   "install": "`npx skills add alchaincyf/huashu-design`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION",
+   "safety": "黄",
+   "risk_brief": "会写本地文件，云端功能要自备密钥",
+   "safety_note": "核心流程本地运行；`scripts/cloud/` 里的配音、视频审核要自备密钥，首次调用要加 `--yes`。许可证页面未标明。防范：不用云端功能，商用前看仓库许可说明。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案、汇报 PPT 出可编辑 PPTX",
+     "外贸官网产品图和信息图",
+     "海外社媒的图文套图"
+    ],
+    "how": [
+     "一句话出六个方向，选三个做成",
+     "导出 PPTX、PDF、PNG、MP4、GIF",
+     "92 种风格库带样图"
+    ],
+    "example": "对 Claude 说：「用 huashu-design 做一份 10 页的投标方案 PPT，主题是……」",
+    "effect": [
+     {
+      "text": "README 列出输出格式：HTML 和可编辑 PPTX、信息图、小红书 3:4 图文、App Store 宣传图",
+      "url": "https://github.com/alchaincyf/huashu-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）；可选自备图片生成 API",
+     "where": "他 Mac",
+     "cost": "免费，云端功能自备密钥另计"
+    },
+    "steps": [
+     "运行 `npx skills add alchaincyf/huashu-design`",
+     "只装进 SKILL.md 时先 `npm i -g skills@latest` 再重装",
+     "让 Claude 出一页 PPT 试试，检查 PPTX 能否在 Keynote 或 PowerPoint 里编辑"
+    ],
+    "fit": "接到汇报 PPT 和投标方案：用它出初稿 PPTX，替代手动排版，要先试中文字体和版式是否稳。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://img.youtube.com/vi/m-_BlUdcIvw/maxresdefault.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-east.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-app.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-xhs.jpg"
+   ]
   },
   {
    "name": "last30days-skill",
@@ -142,9 +331,31 @@
    ],
    "repeat": {
     "first": "2026-12-23",
-    "change": "仍在 Skills 话题"
+    "change": "仍在 Skills 话题",
+    "from": "2026-12-23-S02"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "一个话题，搜 Reddit、HN、YouTube 近 30 天讨论",
+   "what": "并行搜 Reddit、X、YouTube、HN 等来源近 30 天内容，按互动量排序，合成一份带引用的简报。Reddit、HN、GitHub 不要密钥。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "做外贸选品或行业调研，看海外圈子最近在聊什么"
+    },
+    {
+     "area": "宣传",
+     "how": "找海外社媒选题和热词"
+    }
+   ],
+   "install": "`/plugin marketplace add mvanhorn/last30days-skill`，再 `/plugin install last30days`",
+   "works_with": "Claude Code",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要多个平台密钥，会写本地文件和 Stop 钩子",
+   "safety_note": "可选接 X、TikTok 等密钥，配置存在 `~/.config/last30days/.env`，简报写入 `~/Documents/Last30Days/`，还装了 Stop 钩子自动存档。防范：只配用到的密钥，设 `LAST30DAYS_AUTO_CAPTURE=off` 关掉自动存档。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "claude-mem",
@@ -156,9 +367,27 @@
    ],
    "repeat": {
     "first": "2026-12-28",
-    "change": "仍在 Skills 话题"
+    "change": "仍在 Skills 话题",
+    "from": "2026-12-28-S01"
    },
-   "id": "S07"
+   "id": "S07",
+   "brief": "给 Claude Code 加跨会话记忆，装完自动记",
+   "what": "用钩子记录每次工具调用，AI 压缩成观察记录，下次开会话自动注入相关上下文；数据存本机 SQLite，有本地网页查看器。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar、投标方案这类跨天项目，不用每次重新交代背景。"
+    }
+   ],
+   "install": "`npx claude-mem install`",
+   "works_with": "Claude Code",
+   "license": "Apache-2.0",
+   "safety": "黄",
+   "risk_brief": "钩子读所有工具调用，遥测默认开",
+   "safety_note": "会通过钩子记录会话里的全部工具调用，跑本地 HTTP 服务，遥测和每日自动更新默认开启。防范：先 `npx claude-mem telemetry disable`，把 `CLAUDE_MEM_AUTO_UPDATE` 设为 false，别在含密钥的会话里用；云同步不要开。",
+   "images": [
+    "https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif"
+   ]
   },
   {
    "name": "humanizer",
@@ -170,9 +399,59 @@
    ],
    "repeat": {
     "first": "2026-12-26",
-    "change": "仍在 Skills 话题"
+    "change": "仍在 Skills 话题",
+    "from": "2026-12-26-S01"
    },
-   "id": "S08"
+   "id": "S08",
+   "brief": "把 AI 腔的英文改得像真人写的",
+   "what": "纯 Markdown 的 Skill，按 Wikipedia「AI 写作特征」清单逐条改写英文：去套话、去破折号、贴合读者语气。粘贴草稿说一句 Humanize this 即可。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播稿写完过一遍，去掉 AI 腔再进剪辑"
+    },
+    {
+     "area": "创业",
+     "how": "外贸开发信和官网英文文案改得不像模板"
+    }
+   ],
+   "install": "`npx skills add blader/humanizer`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：写稿后去 AI 腔",
+     "外贸官网英文页面润色",
+     "投标方案英文摘要"
+    ],
+    "how": [
+     "按 20 多条 AI 写作特征清单改写英文",
+     "只改文字，不联网不执行命令"
+    ],
+    "example": "对 Claude 说：Humanize this: We're excited to announce…（后面贴草稿）",
+    "effect": [
+     {
+      "text": "README 给出改写前后对照，例如把 Undo Send 公告压成两句平实的话",
+      "url": "https://github.com/blader/humanizer"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node 22 以上（npx）",
+     "where": "他 Mac 的 Claude Code",
+     "cost": "免费"
+    },
+    "steps": [
+     "运行 `npx skills add blader/humanizer`",
+     "在 Claude Code 里贴一段口播稿，说 Humanize this",
+     "对比改前改后，留下满意的版本"
+    ],
+    "fit": "接在商务英语口播的写稿之后、剪辑之前，替换手工去 AI 腔这一步。只管英文，中文稿不适用。",
+    "reviews_note": "还没人评价"
+   }
   }
  ],
  "tools": [
@@ -351,9 +630,69 @@
    "stars_today": 1853,
    "repeat": {
     "first": "2026-12-25",
-    "change": "今日 +1853 星，连续第 5 天在榜"
+    "change": "今日 +1853 星，连续第 5 天在榜",
+    "from": "2026-12-25-G01"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "自建 AI 新闻雷达，出中英文日报并推飞书",
+   "what": "多来源抓取（HN、RSS、Reddit、GitHub 等），AI 打分去重，生成中英文每日简报，可发布到 GitHub Pages，用 webhook 推飞书、钉钉。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "和 ai-radar 做同一件事，可参考它的打分去重和飞书推送写法"
+    },
+    {
+     "area": "创业",
+     "how": "给外贸客户做行业简报，当通讯内容来源"
+    }
+   ],
+   "setup": "Python 3.11+，`uv sync` 后 `uv run horizon-wizard`；要一个 AI 模型 Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要 AI Key，Twitter 要 Apify",
+   "safety_note": "只看了 README。需要模型 API Key，部分来源要第三方凭证。防范：Key 放环境变量，不提交仓库。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 的摘要和打分环节参考",
+     "ai-radar 的飞书 webhook 推送对照",
+     "给外贸客户出每日行业简报"
+    ],
+    "how": [
+     "按处理档（tech-news 等）设不同打分规则",
+     "分数阈值加话题去重和配额",
+     "输出 Markdown、Pages 站点、邮件和多种 webhook"
+    ],
+    "example": "`uv run horizon-wizard` 生成配置后 `uv run horizon --hours 24`",
+    "effect": [
+     {
+      "text": "README 列出的来源：HN、RSS、Reddit、Telegram、GitHub、GDELT、Google News，推送含飞书",
+      "url": "https://github.com/Thysrael/Horizon"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Python 3.11+、uv、AI 模型 Key",
+     "where": "GitHub Actions（README 提供工作流）",
+     "cost": "按模型用量，约几美元每月（推断）"
+    },
+    "steps": [
+     "克隆仓库，`uv sync`",
+     "`uv run horizon-wizard` 生成 data/config.json",
+     "在 .env 填模型 Key",
+     "`uv run horizon` 跑一次看输出",
+     "要定时就启用 Actions 工作流"
+    ],
+    "fit": "ai-radar 现在靠 Claude 一次写完，Horizon 的分档打分和话题去重可借来做抓取后的预筛；不建议整体替换。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/overview_en.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/one_news_en.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/terminal_log.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/feishu_en.png"
+   ]
   },
   {
    "name": "Agent-Reach",
@@ -367,9 +706,61 @@
    "stars_today": 2232,
    "repeat": {
     "first": "2026-12-28",
-    "change": "今日 +2232 星，在榜第 2 天"
+    "change": "今日 +2232 星，在榜第 2 天",
+    "from": "2026-12-28-G01"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "让 Claude 读小红书、B站、YouTube、V2EX",
+   "what": "命令行工具，装好后让本机 Agent 读取和搜索 B站、V2EX、GitHub、YouTube、网页（免密钥），登录类平台（小红书、Reddit、LinkedIn）需扫码或复用 Chrome 登录态。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸选题和竞品调研：让 Claude 搜 LinkedIn、Reddit 上的买家话题。"
+    },
+    {
+     "area": "宣传",
+     "how": "扫小红书和 B站同类内容找选题，给图文自媒体用。"
+    }
+   ],
+   "setup": "把 install.md 链接发给 Claude Code 自动装；要 Python 3.10+ 和 uv",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会复制 Chrome 登录态，有封号风险",
+   "safety_note": "首次访问需登录站点时会把 Chrome 的 cookie 复制到专用浏览器，且 Agent 要能跑本地命令；小红书、Twitter 反爬严，可能封号。防范：用小号登录，别用主账号；只认官方仓库，页面提醒有仿冒域名。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 日报：抓 B站、V2EX、YouTube 的补充素材",
+     "外贸选题：搜 LinkedIn、Reddit 上买家在聊什么",
+     "图文自媒体：扫小红书同类内容找选题"
+    ],
+    "how": [
+     "默认渠道（B站、V2EX、GitHub、YouTube、网页）免密钥",
+     "可选渠道（小红书、LinkedIn、Reddit）靠扫码或复用 Chrome 登录态"
+    ],
+    "example": "对 Claude Code 说：用 Agent-Reach 搜 B站和 V2EX 上最近关于 AI 外贸获客的讨论，列出 10 条",
+    "effect": [
+     {
+      "text": "README 称只读、不发帖不评论，登录态只存本机（作者自述，未验证代码）",
+      "url": "https://github.com/Panniantong/Agent-Reach"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Python 3.10+、uv；语音转文字另需 Groq 或 OpenAI 密钥",
+     "where": "他 Mac",
+     "cost": "免费（语音转文字按量计费）"
+    },
+    "steps": [
+     "把 README 里的 install.md 链接发给 Claude Code，让它安装",
+     "先只用免密钥渠道试 B站和 V2EX",
+     "需要小红书时用小号扫码登录",
+     "让 Claude 跑上面的示例，看输出"
+    ],
+    "fit": "补 ai-radar 抓不到的中文平台素材，也能给外贸官网做选题调研；别用 pip 装同名包。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "reverse-api-engineer",
@@ -383,9 +774,31 @@
    "stars_today": 843,
    "repeat": {
     "first": "2026-12-23",
-    "change": "今日 +843 星，连续第 8 天在榜"
+    "change": "今日 +843 星，连续第 8 天在榜",
+    "from": "2026-12-22-G03"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "浏览网站，自动生成它用的 API 客户端",
+   "what": "你给网址和目标，浏览器（人或 AI 驱动）访问时抓流量存成 HAR，再让模型读流量写出 Python 等语言的 API 客户端。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 ai-radar 抓没有官方接口的榜单页，省去手翻 DevTools"
+    },
+    {
+     "area": "创业",
+     "how": "外贸里抓公开的招标、供应商列表前先摸清它的接口"
+    }
+   ],
+   "setup": "`pip install reverse-api-engineer`，Python 3.11+，要配一个模型的 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "浏览器自动化，抓取要守站点条款",
+   "safety_note": "会驱动浏览器并读取网络流量，登录态的请求可能带出 Cookie。防范：不要在登录自己重要账号的浏览器里用；抓取前看目标站的服务条款。",
+   "images": [
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/HEAD/assets/rae-desktop-demo.gif"
+   ]
   },
   {
    "name": "anarlog",
@@ -399,9 +812,30 @@
    "stars_total": 15165,
    "repeat": {
     "first": "2026-12-23",
-    "change": "连续第 4 天在榜，会议纪要本地笔记"
+    "change": "连续第 4 天在榜，会议纪要本地笔记",
+    "from": "2026-12-22-G01"
    },
-   "id": "G07"
+   "id": "G07",
+   "brief": "不拉机器人进会的本地 AI 会议纪要",
+   "what": "开源版 Granola。听本机音频做转写，笔记存本地 SQLite，不往会议里派机器人；可以自带模型密钥（BYOK），桌面端 Rust 写成。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "开会时自动出纪要和待办，替代手写会议纪要，音频不用上传别人的服务器"
+    },
+    {
+     "area": "生活",
+     "how": "线上课程、英语听力当笔记用，转写后留本地"
+    }
+   ],
+   "setup": "官网下载桌面端安装；转写可在本机跑，要云端模型时自带 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要读系统音频和麦克风权限",
+   "safety_note": "桌面应用，需要系统音频和麦克风授权，笔记存本地。我只看了 README，没读源码。防范：先用本机转写，不填云端密钥；只在自己的会议上用，录音前告知对方。",
+   "images": [
+    "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/assets/readme/anarlog-2.0-demo.gif"
+   ]
   },
   {
    "name": "hyperframes",
@@ -416,9 +850,31 @@
    "stars_today": 674,
    "repeat": {
     "first": "2026-12-23",
-    "change": "今日 +674 星，已在收藏夹待试"
+    "change": "今日 +674 星，已在收藏夹待试",
+    "from": "2026-10-23-S02"
    },
-   "id": "G08"
+   "id": "G08",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   }
  ],
  "youtube": [

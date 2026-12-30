@@ -159,6 +159,10 @@ jobs:
           echo "::error::Claude 没写出日报（主令牌${{ env.BACKUP_KEY == 'true' && '和备用密钥都' || '' }}失败了）"
           exit 1
 
+      - name: 连续在榜的沿用第一次的介绍
+        if: steps.day.outputs.skip != 'true'
+        run: python3 scripts/carry_over.py "data/daily/${{ steps.day.outputs.date }}.json" || echo "沿用介绍失败，跳过"
+
       - name: 从 README 配图
         if: steps.day.outputs.skip != 'true'
         run: python3 scripts/enrich.py "data/daily/${{ steps.day.outputs.date }}.json" || echo "配图失败，跳过"

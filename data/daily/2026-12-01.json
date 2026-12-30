@@ -51,11 +51,33 @@
    ],
    "repeat": {
     "first": "2026-11-27",
-    "change": "今日 +763 星，总星 78215"
+    "change": "今日 +763 星，总星 78215",
+    "from": "2026-11-30-S02"
    },
    "stars_total": 78215,
    "days_on_list": 6,
-   "id": "S02"
+   "id": "S02",
+   "brief": "一键查某话题近 30 天 Reddit、X、HN 上的真实讨论",
+   "what": "让 Claude 同时搜 Reddit、X、YouTube、HN 等平台近 30 天的内容，按点赞和讨论量打分后汇总，不靠编辑选稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写海外推广文案前先查目标话题近一个月大家在聊什么"
+    },
+    {
+     "area": "创业",
+     "how": "外贸选品和关键词调研，看海外买家真实抱怨"
+    }
+   ],
+   "install": "`npx skills add mvanhorn/last30days-skill -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可配 X、Reddit 登录态和各平台密钥",
+   "safety_note": "README 说明可带自己的 API Key 和浏览器登录态去搜各平台，免密钥的来源也不少。防范：只开免密钥来源，不要把真实账号 cookie 交给它。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ]
   },
   {
    "name": "diagram-design",
@@ -68,11 +90,35 @@
    ],
    "repeat": {
     "first": "2026-11-30",
-    "change": "今日 +683 星，总星 76201"
+    "change": "今日 +683 星，总星 76201",
+    "from": "2026-11-30-S03"
    },
    "stars_total": 76201,
    "days_on_list": 6,
-   "id": "S03"
+   "id": "S03",
+   "brief": "让 Claude 画出编辑级排版的流程图和架构图",
+   "what": "给 Claude Code、Codex、Cursor 等用的图表设计 Skill，出图风格统一、偏杂志排版，适合放进文档和幻灯片。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案和汇报 PPT 里的流程图、架构图直接让 Claude 出"
+    },
+    {
+     "area": "宣传",
+     "how": "给图文内容配统一风格的说明图"
+    }
+   ],
+   "install": "`npx skills add cathrynlavery/diagram-design -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "images": [
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/hero/hero-light.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/architecture.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/it-state.webp",
+    "https://raw.githubusercontent.com/cathrynlavery/diagram-design/HEAD/docs/screenshots/thumbs/flowchart.webp"
+   ]
   },
   {
    "name": "obsidian-skills",
@@ -85,10 +131,29 @@
    ],
    "repeat": {
     "first": "2026-11-30",
-    "change": "近 7 天 +1673 星，总星 55342"
+    "change": "近 7 天 +1673 星，总星 55342",
+    "from": "2026-11-30-S04"
    },
    "stars_total": 55342,
-   "id": "S04"
+   "id": "S04",
+   "brief": "Obsidian 官方出的 Skill，教 Claude 读写笔记库",
+   "what": "Obsidian 官方仓库，教 agent 使用 Markdown、Bases、JSON Canvas 等开放格式，让 Claude 直接整理你的笔记库。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "把零散笔记交给 Claude 归类、补链接、做周回顾"
+    },
+    {
+     "area": "工作",
+     "how": "会议纪要和方案草稿存进 Obsidian 库统一检索"
+    }
+   ],
+   "install": "`npx skills add obsidianmd/obsidian-skills -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会读写本地笔记文件",
+   "safety_note": "Skill 本身是格式说明，但用起来会让 Claude 读写笔记库。防范：先用一个测试库，笔记库先做备份。"
   },
   {
    "name": "ffmpeg-skill",
@@ -101,10 +166,74 @@
    ],
    "repeat": {
     "first": "2026-11-30",
-    "change": "近 7 天 +2227 星，总星 13030"
+    "change": "近 7 天 +2227 星，总星 13030",
+    "from": "2026-11-30-S01"
    },
    "stars_total": 13030,
-   "id": "S05"
+   "id": "S05",
+   "brief": "让 Claude 用本地 FFmpeg 剪视频，不要 API Key",
+   "what": "41 个本地 FFmpeg 工具（12 个稳定），Claude Code、Cursor、Codex 或任何 MCP 客户端都能调；剪完自己量时长、分辨率、响度来校验。纯 Python 标准库。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播：让 Claude 按稿子切静音、统一响度到 -14 LUFS、导竖屏 1080x1920"
+    },
+    {
+     "area": "工作",
+     "how": "批量把会议录屏裁剪压缩后再归档"
+    }
+   ],
+   "install": "`npx ffmpeg-skill setup`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "会读写本地视频文件、运行本地命令",
+   "safety_note": "本地执行 FFmpeg，读写你指定的视频文件，README 称无云端、无 API Key，并有 SECURITY.md 说明安装会碰哪些东西。防范：先在复制出来的素材目录里试，别给整个磁盘权限。",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：稿子定了之后让 Claude 自动剪静音、统一音量",
+     "导出竖屏短视频版本发多平台",
+     "ai-radar 若以后出视频摘要，可用它合成"
+    ],
+    "how": [
+     "41 个本地 FFmpeg 工具，12 个标稳定",
+     "剪完自动测量时长、分辨率、帧率和响度并校验",
+     "提供 MCP 接口，也能当 Skill 装"
+    ],
+    "example": "对 Claude 说：「把 raw.mp4 里超过 0.8 秒的静音剪掉，响度调到 -14 LUFS，导出 1080x1920。」",
+    "effect": [
+     {
+      "text": "README 展示示例：final.mp4 实测 59.98 秒、1080x1920、30fps、-14.0 LUFS 并校验通过",
+      "url": "https://github.com/kajisho5/ffmpeg-skill"
+     },
+     {
+      "text": "IT咖啡馆「Github 一周热点 140 期」提到该仓库",
+      "url": "https://www.youtube.com/watch?v=JZcIzxi3zwk"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）、本机已装 FFmpeg",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "确认 Mac 已装 FFmpeg（`brew install ffmpeg`）",
+     "运行 `npx ffmpeg-skill setup`",
+     "重开 Claude Code，让它列出可用工具",
+     "拿一段 30 秒样片跑上面的最小示例",
+     "满意后再接进口播剪辑流程"
+    ],
+    "fit": "替换口播视频里手写的 FFmpeg 命令，剪静音和响度统一交给 Claude，省下反复查参数的时间。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/brand/og.png",
+    "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/site/media/showcase_talk_en.jpg",
+    "https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/site/media/review_en.png"
+   ]
   },
   {
    "name": "ui-design（UX Pilot）",
@@ -116,10 +245,64 @@
    ],
    "repeat": {
     "first": "2026-11-30",
-    "change": "安装 33300 到 39400，趋势榜第 1"
+    "change": "安装 33300 到 39400，趋势榜第 1",
+    "from": "2026-11-30-S05"
    },
    "installs": 39400,
-   "id": "S06"
+   "id": "S06",
+   "brief": "先在画布上设计页面，再让 Claude 按你的栈写代码",
+   "what": "通过 UX Pilot 的 MCP 在在线画布上出页面设计，你确认后再落成项目代码，避免千篇一律的页面。需要登录 UX Pilot（有免费档）。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网落地页先出几版设计再动手"
+    },
+    {
+     "area": "宣传",
+     "how": "活动页、产品页的视觉稿快速试版"
+    }
+   ],
+   "install": "`npx skills add uxpilot-ai/frontend-design-skill --skill ui-design -a claude-code`",
+   "works_with": "两者",
+   "license": "Apache-2.0",
+   "safety": "黄",
+   "risk_brief": "要接第三方 MCP 并登录账号",
+   "safety_note": "SKILL.md 要求先 `claude mcp add` 接 UX Pilot 的远程 MCP 并登录，设计内容会传到对方服务器。防范：别用含客户资料的页面试，先看免费档额度。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网：改版落地页前先出 2–3 版设计",
+     "新品页、询盘页的版式对比",
+     "ai-radar 站点首页的视觉优化"
+    ],
+    "how": [
+     "先检查 UX Pilot MCP 是否已接",
+     "在画布上生成屏幕设计，可在线编辑",
+     "选定后按项目自己的技术栈实现"
+    ],
+    "example": "对 Claude 说：「用 ui-design 给我的外贸官网做一个带询盘表单的首页，先出三版。」",
+    "effect": [
+     {
+      "text": "SKILL.md 写明流程：先画布设计、再按用户技术栈落代码，附 Claude Code、Cursor 的接入命令",
+      "url": "https://skills.sh/uxpilot-ai/frontend-design-skill/ui-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Node、UX Pilot 账号",
+     "where": "他 Mac",
+     "cost": "免费档，超额付费（价格页未核实）"
+    },
+    "steps": [
+     "`npx skills add uxpilot-ai/frontend-design-skill --skill ui-design -a claude-code`",
+     "运行 `claude mcp add --transport http uxpilot https://mcp.uxpilot.net/mcp`",
+     "在 Claude Code 里 `/mcp` 登录 UX Pilot",
+     "让 Claude 为官网首页出三版设计"
+    ],
+    "fit": "外贸官网改版时先在画布出稿再写代码，少走来回改版的弯路；先试免费档。",
+    "reviews_note": "还没人评价"
+   }
   }
  ],
  "tools": [
@@ -256,11 +439,63 @@
    ],
    "repeat": {
     "first": "2026-11-26",
-    "change": "今日 +149 星，近 7 天 +873，总星 199154"
+    "change": "今日 +149 星，近 7 天 +873，总星 199154",
+    "from": "2026-11-30-G01"
    },
    "stars_total": 199154,
    "days_on_list": 6,
-   "id": "G05"
+   "id": "G05",
+   "brief": "把 PDF、Word、PPT、Excel 转成 Markdown 喂给 AI",
+   "what": "微软出的 Python 小工具，把 PDF、PowerPoint、Word、Excel、图片、音频、HTML、YouTube 链接转成保留标题表格的 Markdown，给大模型读。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标书、客户发来的 PDF 先转 Markdown 再让 Claude 提要点"
+    },
+    {
+     "area": "创业",
+     "how": "外贸询盘附件批量转文本再分类"
+    }
+   ],
+   "install": "`pip install 'markitdown[all]'`",
+   "setup": "`pip install 'markitdown[all]'`，图片描述和语音转写要联网服务",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：把招标 PDF 转成 Markdown 让 Claude 逐条应答",
+     "汇报 PPT：把旧 PPT 转文本再重组",
+     "ai-radar 摘要环节清洗网页或文档素材"
+    ],
+    "how": [
+     "支持 PDF、Office、图片、音频、HTML、ZIP、EPub",
+     "保留标题、列表、表格、链接结构",
+     "命令行和 Python 接口都有"
+    ],
+    "example": "`markitdown 招标文件.pdf -o 招标文件.md`",
+    "effect": [
+     {
+      "text": "README 列明支持的格式，并提示按当前进程权限读文件、不可信输入要先清洗",
+      "url": "https://github.com/microsoft/markitdown"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3.10+、pip",
+     "where": "他 Mac、GitHub Actions",
+     "cost": "免费（图片描述等联网功能另计）"
+    },
+    "steps": [
+     "`pip install 'markitdown[all]'`",
+     "对一份旧 PDF 跑 `markitdown x.pdf -o x.md`",
+     "打开输出检查表格是否完整",
+     "再把 .md 交给 Claude 处理"
+    ],
+    "fit": "投标和 PPT 流程里先把原文件统一成 Markdown，Claude 读取更准，也省手工复制。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "marketingskills",
@@ -272,10 +507,26 @@
    ],
    "repeat": {
     "first": "2026-11-27",
-    "change": "星数 63613，仍在 Skills 话题"
+    "change": "星数 63613，仍在 Skills 话题",
+    "from": "2026-11-27-S01"
    },
    "stars_total": 63613,
-   "id": "G06"
+   "id": "G06",
+   "brief": "营销全套：文案、社媒、邮件、开发信",
+   "what": "按场景拆成多个 Skill：写落地页文案、LinkedIn 和 X 的内容策划与发帖日历、邮件序列、B2B 开发信。发布前要你确认，不自动发。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "用 `social` 把产品资料排成一周英文 LinkedIn 帖子日历"
+    },
+    {
+     "area": "外贸",
+     "how": "用 `cold-email` 起草开发信序列"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills --skill social copywriting cold-email -a claude-code`",
+   "works_with": "两者",
+   "safety": "绿"
   }
  ],
  "youtube": [

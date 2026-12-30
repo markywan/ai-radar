@@ -283,9 +283,31 @@
    "days_on_list": 2,
    "repeat": {
     "first": "2026-12-22",
-    "change": "第 2 天，今日 +457 星"
+    "change": "第 2 天，今日 +457 星",
+    "from": "2026-12-22-G03"
    },
-   "id": "G03"
+   "id": "G03",
+   "brief": "浏览网站，自动生成它用的 API 客户端",
+   "what": "你给网址和目标，浏览器（人或 AI 驱动）访问时抓流量存成 HAR，再让模型读流量写出 Python 等语言的 API 客户端。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 ai-radar 抓没有官方接口的榜单页，省去手翻 DevTools"
+    },
+    {
+     "area": "创业",
+     "how": "外贸里抓公开的招标、供应商列表前先摸清它的接口"
+    }
+   ],
+   "setup": "`pip install reverse-api-engineer`，Python 3.11+，要配一个模型的 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "浏览器自动化，抓取要守站点条款",
+   "safety_note": "会驱动浏览器并读取网络流量，登录态的请求可能带出 Cookie。防范：不要在登录自己重要账号的浏览器里用；抓取前看目标站的服务条款。",
+   "images": [
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/HEAD/assets/rae-desktop-demo.gif"
+   ]
   },
   {
    "name": "freefall",
@@ -299,9 +321,33 @@
    "stars_total": 25295,
    "repeat": {
     "first": "2026-12-18",
-    "change": "AI LABS 本周也讲了，星数持平"
+    "change": "AI LABS 本周也讲了，星数持平",
+    "from": "2026-12-18-G03"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "Mac 上说话就点屏幕的语音智能体",
+   "what": "开源语音加屏幕智能体：持续看屏幕、听你说话，边说边动手，可接 OpenAI、Claude、Gemini 或本地模型；定位 OpenAI Skydive 的开源替代。Mac 要 macOS 14、Apple 芯片。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "动口代替鼠标操作日常桌面任务"
+    },
+    {
+     "area": "工作",
+     "how": "口述让它在 Mac 上做重复点击"
+    }
+   ],
+   "setup": "下载 0.3.0 安装包，填模型 Key，授权屏幕和麦克风",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "建仓 3 天；要屏幕录制和麦克风权限",
+   "safety_note": "仓库 12-15 才建，会持续读取屏幕、语音并发给所选模型。防范：用本地模型或不开敏感窗口，先看权限说明。",
+   "images": [
+    "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/assets/freefall-feature-how-it-works.png",
+    "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/assets/freefall-readme-hero-light.png",
+    "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/assets/freefall-app-popover-light.png",
+    "https://raw.githubusercontent.com/walidboulanouar/freefall/HEAD/assets/freefall-app-onboarding-light.png"
+   ]
   },
   {
    "name": "anarlog",
@@ -316,9 +362,30 @@
    "days_on_list": 2,
    "repeat": {
     "first": "2026-12-22",
-    "change": "第 2 天，今日 +803 星"
+    "change": "第 2 天，今日 +803 星",
+    "from": "2026-12-22-G01"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "不拉机器人进会的本地 AI 会议纪要",
+   "what": "开源版 Granola。听本机音频做转写，笔记存本地 SQLite，不往会议里派机器人；可以自带模型密钥（BYOK），桌面端 Rust 写成。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "开会时自动出纪要和待办，替代手写会议纪要，音频不用上传别人的服务器"
+    },
+    {
+     "area": "生活",
+     "how": "线上课程、英语听力当笔记用，转写后留本地"
+    }
+   ],
+   "setup": "官网下载桌面端安装；转写可在本机跑，要云端模型时自带 API Key",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "要读系统音频和麦克风权限",
+   "safety_note": "桌面应用，需要系统音频和麦克风授权，笔记存本地。我只看了 README，没读源码。防范：先用本机转写，不填云端密钥；只在自己的会议上用，录音前告知对方。",
+   "images": [
+    "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/assets/readme/anarlog-2.0-demo.gif"
+   ]
   },
   {
    "name": "coneshare",
@@ -331,9 +398,33 @@
    "stars_total": 108,
    "repeat": {
     "first": "2026-12-22",
-    "change": "阮一峰周刊提了，仍是小项目"
+    "change": "阮一峰周刊提了，仍是小项目",
+    "from": "2026-12-22-G02"
    },
-   "id": "G06"
+   "id": "G06",
+   "brief": "自托管版 DocSend，看客户读到哪页",
+   "what": "开源自托管的文档分享和虚拟数据室：分享链接能看对方是否打开、每页停留多久，带动态水印、NDA 门槛，还有给 Claude 等 AI 用的远程 MCP。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸给客户发报价单、产品目录，看对方有没有读、读到哪页，判断跟进时机"
+    },
+    {
+     "area": "工作",
+     "how": "投标方案发出去后看评审是否翻过关键页"
+    }
+   ],
+   "setup": "Docker Compose 部署，要一台自己的服务器；也可导入 Google Drive、Dropbox",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "建仓不到 4 个月，存客户文件",
+   "safety_note": "自托管后文件在自己服务器上，但项目只有 108 星，较新。防范：先放不敏感的样品文件试，别放合同原件；服务器只开必要端口。",
+   "images": [
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/feat-vdr-viewer.png",
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/feat-analytics.png",
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/preview-pdf.png",
+    "https://raw.githubusercontent.com/coneshare/coneshare/HEAD/portal/public/screenshots/agent-poster.jpg"
+   ]
   },
   {
    "name": "hyperframes",
@@ -347,9 +438,31 @@
    "stars_total": 112138,
    "repeat": {
     "first": "2026-12-17",
-    "change": "星数 10.8 万升到 11.2 万，趋势榜仍在"
+    "change": "星数 10.8 万升到 11.2 万，趋势榜仍在",
+    "from": "2026-10-23-S02"
    },
-   "id": "G07"
+   "id": "G07",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   }
  ],
  "youtube": [

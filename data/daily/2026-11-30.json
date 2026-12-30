@@ -486,9 +486,25 @@
    "stars_total": 63458,
    "repeat": {
     "first": "2026-11-29",
-    "change": "星数 63166 到 63458，仍在 Skills 话题"
+    "change": "星数 63166 到 63458，仍在 Skills 话题",
+    "from": "2026-11-27-S01"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "营销全套：文案、社媒、邮件、开发信",
+   "what": "按场景拆成多个 Skill：写落地页文案、LinkedIn 和 X 的内容策划与发帖日历、邮件序列、B2B 开发信。发布前要你确认，不自动发。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "用 `social` 把产品资料排成一周英文 LinkedIn 帖子日历"
+    },
+    {
+     "area": "外贸",
+     "how": "用 `cold-email` 起草开发信序列"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills --skill social copywriting cold-email -a claude-code`",
+   "works_with": "两者",
+   "safety": "绿"
   }
  ],
  "youtube": [

@@ -152,9 +152,31 @@
    "installs": 1900000,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +3188 星，7 天 +8363，趋势榜连续 7 天"
+    "change": "今日 +3188 星，7 天 +8363，趋势榜连续 7 天",
+    "from": "2026-10-23-S02"
    },
-   "id": "S04"
+   "id": "S04",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ]
   },
   {
    "name": "skills（mattpocock）",
@@ -168,9 +190,29 @@
    "stars_total": 344700,
    "repeat": {
     "first": "2026-12-11",
-    "change": "今日 +904 星，grilling、tdd 等多个技能在趋势榜"
+    "change": "今日 +904 星，grilling、tdd 等多个技能在趋势榜",
+    "from": "2026-12-11-S02"
    },
-   "id": "S05"
+   "id": "S05",
+   "brief": "动手前让 Claude 追问你，直到方案没漏洞",
+   "what": "一个访谈式技能：针对你的方案或设计逐条追问，直到每个分支都定下来。非代码场景也能用；`grill-with-docs` 会顺带更新术语表和决策记录。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "写投标方案、汇报 PPT 大纲前先让它追问一轮，补漏洞。"
+    },
+    {
+     "area": "生活",
+     "how": "做重大决定前拿来梳理利弊。"
+    }
+   ],
+   "install": "`npx skills add mattpocock/skills --skill grill-me -a claude-code`",
+   "works_with": "两者",
+   "license": "MIT",
+   "safety": "绿",
+   "images": [
+    "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png"
+   ]
   },
   {
    "name": "context-mode",
@@ -185,9 +227,30 @@
    "stars_total": 36032,
    "repeat": {
     "first": "2026-12-10",
-    "change": "今日 +970 星，在榜第 5 天，两个博主又提"
+    "change": "今日 +970 星，在榜第 5 天，两个博主又提",
+    "from": "2026-12-10-S02"
    },
-   "id": "S06"
+   "id": "S06",
+   "brief": "把工具输出挡在上下文外，省 Claude Code 上下文",
+   "what": "本地插件，工具输出放进沙箱和 SQLite 索引，只把摘要给模型。README 称 36 项基准输出体积中位数降 **99.4%**（自测）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "长会话里跑抓取、日志类命令时少撑爆上下文，ai-radar 跑脚本调试时用得上。"
+    }
+   ],
+   "install": "`claude plugin marketplace add mksglu/context-mode` 再 `claude plugin install context-mode@context-mode`",
+   "works_with": "Claude Code",
+   "license": "NOASSERTION（README 为 Elastic License 2.0）",
+   "safety": "黄",
+   "risk_brief": "沙箱工具在本机以你的权限执行代码",
+   "safety_note": "数据留本地、README 称零遥测；但 `ctx_execute` 以你的用户权限跑代码。防范：保持 Claude Code 的权限确认不关，不开付费 Gateway。需要 Node 24.15+。",
+   "images": [
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/stargazers-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-saving-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/fig-flow-light.png",
+    "https://raw.githubusercontent.com/mksglu/context-mode/HEAD/docs/assets/readme/gateway/live.webp"
+   ]
   },
   {
    "name": "agent-browser",
@@ -202,9 +265,28 @@
    "installs": 2100000,
    "repeat": {
     "first": "2026-12-11",
-    "change": "安装 210 万，趋势榜连续 7 天"
+    "change": "安装 210 万，趋势榜连续 7 天",
+    "from": "2026-12-11-S03"
    },
-   "id": "S07"
+   "id": "S07",
+   "brief": "给 Claude 一个能点网页的命令行浏览器",
+   "what": "Rust 写的浏览器自动化命令行：`snapshot` 把页面变成带编号的文字，Claude 逐条命令操作。靠 Chrome DevTools 协议控制。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "批量查竞品官网、外贸站的询盘表单是否正常。"
+    },
+    {
+     "area": "工作",
+     "how": "自动填网页表单、截图存档。"
+    }
+   ],
+   "install": "`npx skills add vercel-labs/agent-browser`",
+   "works_with": "Claude Code",
+   "license": "Apache-2.0",
+   "safety": "黄",
+   "risk_brief": "能控浏览器、读登录状态、执行页面脚本",
+   "safety_note": "可连到你正在用的 Chrome，等于拿到所有已登录账号，还能 `eval` 页面脚本；浏览不可信页面有提示词注入风险。防范：只用独立的无头浏览器，不用 `--auto-connect`，限制可访问域名。"
   }
  ],
  "tools": [
@@ -331,9 +413,29 @@
    "stars_total": 184954,
    "repeat": {
     "first": "2026-12-12",
-    "change": "周增 2 万星，在榜第 3 天，IT咖啡馆 141 期介绍"
+    "change": "周增 2 万星，在榜第 3 天，IT咖啡馆 141 期介绍",
+    "from": "2026-12-12-G02"
    },
-   "id": "G03"
+   "id": "G03",
+   "brief": "同时开多个 Claude Code 的桌面 IDE",
+   "what": "开源 agent IDE：每个任务一个独立 worktree，并行跑多个 Claude Code 或 Codex，可审 diff，手机端配对收通知。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 里抓取、推送、建站三块同时让 Claude 并行改。"
+    }
+   ],
+   "setup": "`brew install --cask stablyai/orca/orca`，用自己的 Claude 订阅",
+   "license": "MIT",
+   "safety": "黄",
+   "risk_brief": "可接 Slack、GitHub，带 Computer Use 高权限",
+   "safety_note": "README 说明 Computer Use 能查看并操作桌面应用，机器人入口授权范围文档里才有。防范：先别开 Computer Use 和 Slack 接入，只用 worktree 并行。",
+   "images": [
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/bots.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/orchestration.poster.jpg"
+   ]
   },
   {
    "name": "markitdown",
@@ -346,9 +448,61 @@
    "stars_total": 200667,
    "repeat": {
     "first": "2026-12-10",
-    "change": "今日 +299 星，又上日榜"
+    "change": "今日 +299 星，又上日榜",
+    "from": "2026-11-30-G01"
    },
-   "id": "G04"
+   "id": "G04",
+   "brief": "把 PDF、Word、PPT、Excel 转成 Markdown 喂给 AI",
+   "what": "微软出的 Python 小工具，把 PDF、PowerPoint、Word、Excel、图片、音频、HTML、YouTube 链接转成保留标题表格的 Markdown，给大模型读。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标书、客户发来的 PDF 先转 Markdown 再让 Claude 提要点"
+    },
+    {
+     "area": "创业",
+     "how": "外贸询盘附件批量转文本再分类"
+    }
+   ],
+   "install": "`pip install 'markitdown[all]'`",
+   "setup": "`pip install 'markitdown[all]'`，图片描述和语音转写要联网服务",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：把招标 PDF 转成 Markdown 让 Claude 逐条应答",
+     "汇报 PPT：把旧 PPT 转文本再重组",
+     "ai-radar 摘要环节清洗网页或文档素材"
+    ],
+    "how": [
+     "支持 PDF、Office、图片、音频、HTML、ZIP、EPub",
+     "保留标题、列表、表格、链接结构",
+     "命令行和 Python 接口都有"
+    ],
+    "example": "`markitdown 招标文件.pdf -o 招标文件.md`",
+    "effect": [
+     {
+      "text": "README 列明支持的格式，并提示按当前进程权限读文件、不可信输入要先清洗",
+      "url": "https://github.com/microsoft/markitdown"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3.10+、pip",
+     "where": "他 Mac、GitHub Actions",
+     "cost": "免费（图片描述等联网功能另计）"
+    },
+    "steps": [
+     "`pip install 'markitdown[all]'`",
+     "对一份旧 PDF 跑 `markitdown x.pdf -o x.md`",
+     "打开输出检查表格是否完整",
+     "再把 .md 交给 Claude 处理"
+    ],
+    "fit": "投标和 PPT 流程里先把原文件统一成 Markdown，Claude 读取更准，也省手工复制。",
+    "reviews_note": "还没人评价"
+   }
   },
   {
    "name": "autoclip",
@@ -361,9 +515,62 @@
    "stars_total": 23397,
    "repeat": {
     "first": "2026-12-09",
-    "change": "IT咖啡馆 141 期再次介绍"
+    "change": "IT咖啡馆 141 期再次介绍",
+    "from": "2026-12-02-G02"
    },
-   "id": "G05"
+   "id": "G05",
+   "brief": "长视频自动切成竖屏短片，带字幕和开场钩子",
+   "what": "开源版 OpusClip：按转写挑出片段，裁成 9:16，加字幕和封面，可导出到剪映、Premiere；也提供 MCP，让 Claude Code 驱动。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播长视频切成多条竖屏短片，发多平台。"
+    }
+   ],
+   "setup": "桌面安装包（Apple 芯片 macOS、Windows）自带 Python 和 FFmpeg；CLI 用 `uvx autoclip-mcp`",
+   "license": "MIT",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：切短片发多平台",
+     "对 Claude 说「帮我把这期切 5 条」（通过 MCP）",
+     "导出到剪映再手工精修"
+    ],
+    "how": [
+     "从转写里挑片段，裁 9:16 并加字幕",
+     "Hook Studio 生成前 3 秒备选开场",
+     "可用本地模型、云 API，或零密钥走 Claude Code"
+    ],
+    "example": "uvx autoclip-mcp",
+    "effect": [
+     {
+      "text": "README：为对话类内容设计，可导出剪映、Premiere、DaVinci、Final Cut",
+      "url": "https://github.com/zhouxiaoka/autoclip"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "桌面应用，或 Python 3.10+ 和 FFmpeg",
+     "where": "他 Mac",
+     "cost": "免费，用云模型另算"
+    },
+    "steps": [
+     "下载桌面安装包或 `uvx autoclip-mcp`",
+     "选转写方式：本地 Whisper 或云 API",
+     "导入口播长视频，挑片段",
+     "导出或进剪映精修"
+    ],
+    "fit": "接在商务英语口播的剪辑之后，把成片切成多条短视频；省手工找片段（英语转写效果未实测）。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/creator-flow-en-light.png",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/source-timeline-dario-en.jpg",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/workbench-theo-en.jpg",
+    "https://raw.githubusercontent.com/zhouxiaoka/autoclip/HEAD/docs/images/v1.6/style-cloner-bar.png"
+   ]
   }
  ],
  "youtube": [

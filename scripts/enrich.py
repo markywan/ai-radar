@@ -170,7 +170,7 @@ def main(path, check=True):
     doc = json.loads(p.read_text("utf-8"))
     for key in ("tools", "skills"):
         for item in doc.get(key) or []:
-            if item.get("images") or item.get("repeat"):  # 连续在榜的只有一行，不配图
+            if item.get("images"):  # 连续在榜的先由 carry_over.py 抄第一次的配图，没有的这里补
                 continue
             repo = repo_of(item)
             if not repo:

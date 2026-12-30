@@ -321,6 +321,8 @@
     var gid = d.date + "-" + it.id, bid = "b-" + it.id, imgs = images(gid, it.images);
     var name, sub, meta = [], v4 = d.format === 4, rep = v4 && it.repeat;
     /* 2026-11-30 起新版也用这套 Skills / GitHub 介绍格式，只多了对上的项目、介绍卡、在哪出现、连续在榜 */
+    /* 连续在榜的介绍是从第一次写它那天沿用的（carry_over.py），这里标出第一次写的日期和这几天的变化 */
+    if (rep) meta.push('<span class="why">连续在榜 · ' + esc(shortDate(rep.first)) + "首次" + (rep.change ? "：" + esc(plain(rep.change)) : "") + "</span>");
     if (it.project) meta.push('<span class="prj">对上：' + esc(it.project) + "</span>");
     if (it.card) meta.push('<span class="stage">有介绍卡</span>');
     if (kind === "tools") {
@@ -345,7 +347,7 @@
     var areas = (it.uses || []).map(function (u) { return u.area; });
     if (!areas.length) areas = it.area ? [it.area] : it.tags || [];
     areas = areas.filter(function (x, i, a) { return x && a.indexOf(x) === i; });
-    var brief = rep ? "第一次写于 " + shortDate(rep.first) + "：" + plain(rep.change) : plain(briefOf(it));
+    var brief = rep && !(it.brief || it.what) ? "第一次写于 " + shortDate(rep.first) + "：" + plain(rep.change) : plain(briefOf(it));
     var head = '<button class="row-h" aria-expanded="false" aria-controls="' + bid + '">' + cover(gid, imgs) +
       '<span class="t">' + esc(name) + (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</span>" +
       '<span class="brief">' + esc(brief) + "</span>" +
@@ -372,10 +374,11 @@
     if (v4 && (it.on || []).length) facts.push(["在哪出现", esc(it.on.join(" · "))]);
     var factsHtml = facts.length ? '<dl class="facts">' + facts.map(function (f) { return "<dt>" + f[0] + "</dt><dd>" + f[1] + "</dd>"; }).join("") + "</dl>" : "";
     var red = it.safety === "红";  /* 红色条目点开后先看风险 */
-    var deep = v4 && hasDeep(gid) ? '<details data-deep="' + esc(gid) + '"><summary>深挖介绍</summary><div class="deep" id="deep-' + esc(gid) + '"><p class="empty">加载中……</p></div></details>' : "";
+    var did = hasDeep(gid) ? gid : rep && rep.from && hasDeep(rep.from) ? rep.from : "";  /* 连续在榜的显示第一次那条的深挖 */
+    var deep = v4 && did ? '<details data-deep="' + esc(did) + '"><summary>深挖介绍</summary><div class="deep" id="deep-' + esc(did) + '"><p class="empty">加载中……</p></div></details>' : "";
     var extra = v4 ? (it.card ? cardHtml(it.card) : "") + deep : "";
     var body = '<div class="row-b" id="' + bid + '" hidden>' + (red ? riskBox(it) : "") + biz + (it.what ? '<p class="what">' + rich(it.what) + "</p>" : "") + strip(gid, imgs) + uses + demand + factsHtml + (red ? "" : riskBox(it)) + extra +
-      actBtns(gid, v4 ? !hasDeep(gid) && !it.card : true, link(kind === "tools" ? "GitHub ↗" : /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "看仓库 ↗", it.url, "btn")) + FOLD + "</div>";
+      actBtns(gid, v4 ? !did && !it.card : true, link(kind === "tools" ? "GitHub ↗" : /skills\.sh/.test(it.url || "") ? "skills.sh ↗" : "看仓库 ↗", it.url, "btn")) + FOLD + "</div>";
     return '<li class="row item' + (imgs.length ? " has-img" : "") + '"' + (v4 ? ' data-area="' + esc(areas.join(" ")) + '"' : "") + ">" + head + risk + body + "</li>";
   }
   function renderItems(kind) {
