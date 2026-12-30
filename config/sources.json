@@ -2,10 +2,14 @@
  "_说明": "日报的抓取来源。2026-11-29 起（format 4）只抓 GitHub 榜单和 Skills 榜单，外加讲榜单的 YouTube 博主；机会池、今日机会和它们的来源都停了（仓库主人定），停用的配置挪到最下面的 stopped 里，脚本不再读。改这里就能增删信源，不用改代码。抓不到的来源会记进 errors，不会让整个任务失败。不用 TikHub，不抓 AI 新闻。 2026-11-30 起只从锚定源挑过的条目里选（仓库主人定）：官方日榜和 Skills 话题当底数，按 github.gate 过滤，够格的才进候选。 2026-12-30 起主线换成「按方向找」（needs），热榜只当补充。",
  "feeds": [],
  "needs": {
-  "_说明": "2026-12-30 起的主线：按仓库主人的方向去 GitHub 上搜，不等项目自己上热榜。查过 12 月的 25 期：热榜和博主提到的 973 个项目里只有约 3% 和生意有关；同样的方向直接搜能搜到 2000 多个还在更新的，其中 72 个上过榜。每天轮 per_day 个方向（三天轮完一圈），每个方向先列 shortlist 个没写过的给 AI 初筛（prompts/pick.md），挑最多 per_need 个取详情：new_days 天内新建涨得快的、老牌的（开源替代品清单收过的优先）、中文关键词搜到的，三组轮流取。queries 是 GitHub 搜索语法，中文关键词的星数门槛低（外贸这类项目常只有几十上百星，永远上不了热榜）。want 写给日报 AI 看。加方向、换词只改这里。",
-  "per_day": 4,
+  "_说明": "2026-12-30 起的主线：按仓库主人的方向去 GitHub 上搜，不等项目自己上热榜。查过 12 月的 25 期：热榜和博主提到的 973 个项目里只有约 3% 和生意有关；同样的方向直接搜能搜到 2000 多个还在更新的，其中 72 个上过榜。方向分两组，groups 写每组每天轮几个，从 start 那天起按 list 的顺序往下排（仓库主人 12-30：「不一定非要做生意相关的，提高我自身效率、工作办公，还有一些相关的都可以」）。每个方向先列 shortlist 个没写过的给 AI 初筛（prompts/pick.md），挑最多 per_need 个取详情：new_days 天内新建涨得快的、老牌的（开源替代品清单收过的优先）、中文关键词搜到的，三组轮流取。queries 是 GitHub 搜索语法，中文关键词的星数门槛低（外贸这类项目常只有几十上百星，永远上不了热榜）。want 写给日报 AI 看。加方向、换词只改这里。",
+  "start": "2026-12-30",
+  "groups": {
+   "效率办公生活": 3,
+   "生意和互联网": 3
+  },
   "per_need": 8,
-  "shortlist": 40,
+  "shortlist": 34,
   "new_days": 270,
   "min_stars": 200,
   "new_min_stars": 60,
@@ -13,97 +17,58 @@
   "pushed_days": 45,
   "list": [
    {
-    "name": "外贸获客",
-    "want": "找海外客户：谷歌地图、展会、海关数据找公司和邮箱，写开发信，管客户",
+    "name": "个人效率",
+    "group": "效率办公生活",
+    "want": "让自己和电脑更快：笔记、待办、剪贴板、截图、找文件、启动器、稍后读，Mac 小工具优先",
     "queries": [
-     "topic:lead-generation",
-     "topic:cold-email",
-     "topic:outreach",
-     "topic:sales-automation",
-     "topic:google-maps-scraper",
-     "topic:crm",
-     "外贸 in:name,description",
-     "获客 in:name,description",
-     "\"cold email\" in:name,description"
+     "topic:productivity",
+     "topic:note-taking",
+     "topic:todo",
+     "topic:clipboard-manager",
+     "topic:macos-app",
+     "topic:read-it-later",
+     "topic:screenshot",
+     "topic:menubar",
+     "效率 in:name,description",
+     "\"productivity app\" in:name,description"
     ]
    },
    {
-    "name": "社媒内容",
-    "want": "图文选题、写稿、排版、一稿多发：公众号、小红书、LinkedIn、X、邮件通讯",
+    "name": "办公提速",
+    "group": "效率办公生活",
+    "want": "Excel、Word、邮件、日程、文件转换，把重复的办公活自动做掉",
     "queries": [
-     "topic:social-media",
-     "topic:social-media-automation",
-     "topic:newsletter",
-     "topic:content-creation",
-     "topic:xiaohongshu",
-     "topic:linkedin",
-     "小红书 in:name,description",
-     "公众号 in:name,description",
-     "自媒体 in:name,description",
-     "\"social media\" skill in:name,description"
+     "topic:excel",
+     "topic:spreadsheet",
+     "topic:office",
+     "topic:email-client",
+     "topic:calendar",
+     "topic:docx",
+     "excel skill in:name,description",
+     "办公 in:name,description",
+     "文件转换 in:name,description",
+     "\"file converter\" in:name,description"
     ]
    },
    {
-    "name": "设计演示",
-    "want": "PPT、海报、长图、信息图、品牌和网页设计",
+    "name": "AI 助手和 Skills",
+    "group": "效率办公生活",
+    "want": "让 Claude Code 更好用、替他多干活的：Skills、插件、MCP、记忆、语音输入、AI 桌面客户端",
     "queries": [
-     "topic:presentation",
-     "topic:pptx",
-     "topic:infographic",
-     "topic:design-tools",
-     "topic:design-system",
-     "PPT in:name,description",
-     "海报 in:name,description",
-     "design skill in:name,description"
-    ]
-   },
-   {
-    "name": "一人公司",
-    "want": "一个人做产品和生意：找点子、验证、定价、记账、看数据、现成的打法和清单",
-    "queries": [
-     "topic:solopreneur",
-     "topic:indie-hacker",
-     "topic:startup",
-     "topic:web-analytics",
-     "topic:survey",
-     "topic:scheduling",
-     "一人公司 in:name,description",
-     "独立开发 in:name,description",
-     "副业 in:name,description",
-     "startup skill in:name,description"
-    ]
-   },
-   {
-    "name": "SEO 和 AI 搜索",
-    "want": "谷歌排名、关键词、外链、网站体检，让 ChatGPT 这类 AI 搜索提到自己",
-    "queries": [
-     "topic:seo",
-     "topic:seo-tools",
-     "topic:generative-engine-optimization",
-     "topic:ai-visibility",
-     "topic:keyword-research",
-     "topic:programmatic-seo",
-     "seo skill in:name,description",
-     "backlink in:name,description",
-     "\"AI search\" visibility in:name,description"
-    ]
-   },
-   {
-    "name": "聊单客服",
-    "want": "WhatsApp、微信、企业微信、网站在线客服和工单",
-    "queries": [
-     "topic:whatsapp",
-     "topic:whatsapp-api",
-     "topic:live-chat",
-     "topic:customer-support",
-     "topic:helpdesk",
-     "客服 in:name,description",
-     "企业微信 in:name,description",
-     "whatsapp agent in:name,description"
+     "topic:claude-skills",
+     "topic:claude-code-plugin",
+     "topic:claude-code",
+     "topic:mcp-server",
+     "topic:voice-input",
+     "topic:ai-assistant",
+     "\"claude skills\" in:name,description",
+     "语音输入 in:name,description",
+     "skill 中文 claude in:name,description"
     ]
    },
    {
     "name": "文档会议",
+    "group": "效率办公生活",
     "want": "合同、报价、标书、会议纪要、PDF、OCR、翻译、知识库",
     "queries": [
      "topic:pdf",
@@ -119,6 +84,7 @@
    },
    {
     "name": "自动化",
+    "group": "效率办公生活",
     "want": "把重复的活串起来自动跑：n8n、浏览器自动化、飞书机器人",
     "queries": [
      "topic:workflow-automation",
@@ -132,22 +98,104 @@
     ]
    },
    {
-    "name": "电商收款",
-    "want": "开独立站卖货、选品、出商品图、收款、开票、对账",
+    "name": "生活学习",
+    "group": "效率办公生活",
+    "want": "学英语、读书、记账理财、出行、健康、家庭：平时生活里用得上的",
     "queries": [
-     "topic:ecommerce",
-     "topic:shopify",
-     "topic:invoice",
-     "topic:billing",
-     "topic:payments",
-     "topic:accounting",
-     "跨境 in:name,description",
-     "电商 in:name,description",
-     "独立站 in:name,description"
+     "topic:language-learning",
+     "topic:english-learning",
+     "topic:personal-finance",
+     "topic:expense-tracker",
+     "topic:ebook-reader",
+     "topic:travel",
+     "topic:habit-tracker",
+     "学英语 in:name,description",
+     "记账 in:name,description",
+     "家庭 in:name,description"
+    ]
+   },
+   {
+    "name": "设计演示",
+    "group": "效率办公生活",
+    "want": "PPT、海报、长图、信息图、品牌和网页设计",
+    "queries": [
+     "topic:presentation",
+     "topic:pptx",
+     "topic:infographic",
+     "topic:design-tools",
+     "topic:design-system",
+     "PPT in:name,description",
+     "海报 in:name,description",
+     "design skill in:name,description"
+    ]
+   },
+   {
+    "name": "外贸获客",
+    "group": "生意和互联网",
+    "want": "找海外客户：谷歌地图、展会、海关数据找公司和邮箱，写开发信，管客户",
+    "queries": [
+     "topic:lead-generation",
+     "topic:cold-email",
+     "topic:outreach",
+     "topic:sales-automation",
+     "topic:google-maps-scraper",
+     "topic:crm",
+     "外贸 in:name,description",
+     "获客 in:name,description",
+     "\"cold email\" in:name,description"
+    ]
+   },
+   {
+    "name": "SEO 和 AI 搜索",
+    "group": "生意和互联网",
+    "want": "SEO 和 GEO：谷歌排名、关键词、外链、网站体检，让 ChatGPT 这类 AI 搜索提到自己",
+    "queries": [
+     "topic:seo",
+     "topic:seo-tools",
+     "topic:generative-engine-optimization",
+     "topic:ai-visibility",
+     "topic:keyword-research",
+     "topic:programmatic-seo",
+     "seo skill in:name,description",
+     "backlink in:name,description",
+     "\"AI search\" visibility in:name,description"
+    ]
+   },
+   {
+    "name": "建站",
+    "group": "生意和互联网",
+    "want": "官网、落地页、表单、多语言、内容管理",
+    "queries": [
+     "topic:landing-page",
+     "topic:website-builder",
+     "topic:cms",
+     "topic:form-builder",
+     "topic:page-builder",
+     "建站 in:name,description",
+     "website skill in:name,description",
+     "\"landing page\" in:name,description"
+    ]
+   },
+   {
+    "name": "社媒内容",
+    "group": "生意和互联网",
+    "want": "图文选题、写稿、排版、一稿多发：公众号、小红书、LinkedIn、X、邮件通讯",
+    "queries": [
+     "topic:social-media",
+     "topic:social-media-automation",
+     "topic:newsletter",
+     "topic:content-creation",
+     "topic:xiaohongshu",
+     "topic:linkedin",
+     "小红书 in:name,description",
+     "公众号 in:name,description",
+     "自媒体 in:name,description",
+     "\"social media\" skill in:name,description"
     ]
    },
    {
     "name": "数据情报",
+    "group": "生意和互联网",
     "want": "抓网页、盯竞品和价格、市场调研、热点监控",
     "queries": [
      "topic:web-scraping",
@@ -162,21 +210,56 @@
     ]
    },
    {
-    "name": "建站",
-    "want": "官网、落地页、表单、多语言、内容管理",
+    "name": "一人公司",
+    "group": "生意和互联网",
+    "want": "一个人做产品和生意：找点子、验证、定价、记账、看数据、现成的打法和清单",
     "queries": [
-     "topic:landing-page",
-     "topic:website-builder",
-     "topic:cms",
-     "topic:form-builder",
-     "topic:page-builder",
-     "建站 in:name,description",
-     "website skill in:name,description",
-     "\"landing page\" in:name,description"
+     "topic:solopreneur",
+     "topic:indie-hacker",
+     "topic:startup",
+     "topic:web-analytics",
+     "topic:survey",
+     "topic:scheduling",
+     "一人公司 in:name,description",
+     "独立开发 in:name,description",
+     "副业 in:name,description",
+     "startup skill in:name,description"
+    ]
+   },
+   {
+    "name": "聊单客服",
+    "group": "生意和互联网",
+    "want": "WhatsApp、微信、企业微信、网站在线客服和工单",
+    "queries": [
+     "topic:whatsapp",
+     "topic:whatsapp-api",
+     "topic:live-chat",
+     "topic:customer-support",
+     "topic:helpdesk",
+     "客服 in:name,description",
+     "企业微信 in:name,description",
+     "whatsapp agent in:name,description"
+    ]
+   },
+   {
+    "name": "电商收款",
+    "group": "生意和互联网",
+    "want": "开独立站卖货、选品、出商品图、收款、开票、对账",
+    "queries": [
+     "topic:ecommerce",
+     "topic:shopify",
+     "topic:invoice",
+     "topic:billing",
+     "topic:payments",
+     "topic:accounting",
+     "跨境 in:name,description",
+     "电商 in:name,description",
+     "独立站 in:name,description"
     ]
    },
    {
     "name": "产品底座",
+    "group": "生意和互联网",
     "want": "改一改就能当产品卖的：SaaS 模板、付费软件的开源替代",
     "queries": [
      "topic:saas-boilerplate",
@@ -194,7 +277,7 @@
   "_说明": "backlog：补漏队列（config/backlog.txt）每天直接进几个；lists：榜单、周刊、视频里每天初筛最多挑几个；lists_shown：给初筛看最多多少个。初筛没选的写在网站底部，还在榜上的话第二天再看。",
   "backlog": 8,
   "lists": 20,
-  "lists_shown": 160
+  "lists_shown": 140
  },
  "openalternative": {
   "_说明": "开源替代品清单（openalternative.co 的仓库 README）：人工收录、按用途分类的约 900 个开源软件。只用来给「按方向找」里的老牌项目加分：同名而且星数对得上的算收录过。",

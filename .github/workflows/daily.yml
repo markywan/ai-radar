@@ -10,8 +10,8 @@ on:
   # 所以改由 Cloudflare Worker 的定时器（准点）在北京时间 1:23、3:23、5:23 发 repository_dispatch「daily_tick」来启动，下面的 GitHub 定时留着兜底。
   # 2026-11-29 起（format 4）日报只抓 GitHub 榜单和 Skills 榜单：留下对他生活、工作、创业、宣传有帮助的，每条初步分析，
   # 对上他项目的最多 5 个写完整介绍卡（prompts/daily.md）。机会池、今日机会和每天的 opus 深挖都停了。
-  # 2026-12-31 起主线换成「按方向找」：每天轮 4 个方向去 GitHub 上搜（config/sources.json 的 needs），热榜只当补充；
-  # AI 分两步：先初筛（只看一句话介绍，挑 60 个左右），再读 README 写介绍。
+  # 2026-12-31 起主线换成「按方向找」：效率办公生活、生意和互联网两组方向每天各轮 3 个去 GitHub 上搜（config/sources.json 的 needs），热榜只当补充；
+  # AI 分两步：先初筛（只看一句话介绍，挑 80 个左右），再读 README 写介绍。
   # 项目清单放仓库变量 MY_PROJECTS（仓库公开，不进仓库），抓取时写进 data/raw（不提交）给写日报的模型看。
   # 主令牌（CLAUDE_CODE_OAUTH_TOKEN）失败时，配了 ANTHROPIC_API_KEY 就自动用它重写一次（11-08 到 11-25 令牌被吊销，日报停了 18 天）。
   schedule:

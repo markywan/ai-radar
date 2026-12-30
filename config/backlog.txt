@@ -1,12 +1,22 @@
 # 补漏队列：一行一个 owner/repo，每天取前面几个（config/sources.json 的 quota.backlog）没写过的交给日报 AI。
 # 2026-12-30 从 12 月 25 期过滤掉的项目里逐条挑回来的，按新标准（跟创业相关、能拿去用）当时不该跳过。
 # 写过的、AI 看完仍跳过的会自动不再排，不用手动删。想让日报写某个仓库，加到最上面就行。
+larksuite/cli
+vorssaint/vorssaint-utils
 squirrelscan/skills
 Gitruck/cli
 LingyiChen-AI/huiyi
 ferdinandobons/startup-skill
 nyllon-software/SignuDoc
 apify/apify-mcp-server
+floccusaddon/floccus
+anomalyco/darkline
+netease-youdao/LobsterAI
+daedlock/hyperbox
+taylorotwell/tables
+gelenmedya/rustyfiles
+s1dashu/quiet-md
+theNetworkChuck/the-burrow
 twentyhq/twenty
 apidojo-io/social-media-skills
 abhinavxd/libredesk
