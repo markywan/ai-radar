@@ -23,6 +23,7 @@ SKIPS = HARD_SKIPS + (LATER, "和别的条目重复")
 VAGUE = {"cli", "skills", "skill", "agent", "agents", "app", "apps", "web", "server", "docs", "core", "weekly", "plugins", "plugin", "mcp",
          "everything", "awesome", "tools", "templates", "examples", "website"}
 MAX_PER_SECTION = 99    # 编号两位数（收藏和深挖靠「日期-编号」找条目）
+TOP = 8                 # 「先看这几个」一天最多几个
 AI_FIELDS = ("name", "brief", "what", "uses", "project", "safety", "risk_brief", "safety_note", "setup", "install",
              "works_with", "why_today", "card", "need")
 
@@ -108,6 +109,22 @@ def build(c, ai):
     return section, it, ai.get("value") == "高"
 
 
+def limit_high(items, needs_today, n=TOP):
+    """「先看这几个」一天最多 n 个：AI 分批写，每批都会标几个「高」，合起来常有二三十个。
+    按方向轮流取，今天重点找的方向在前，免得全被一个方向占满；其余的去掉「高」。"""
+    groups = {k: [] for k in needs_today}
+    for it in items:
+        if it.get("value") == "高":
+            groups.setdefault(it.get("need") or "其他", []).append(it)
+    keep = []
+    while len(keep) < n and any(groups.values()):
+        keep += [g.pop(0) for g in groups.values() if g]
+    ids = {id(it) for it in keep[:n]}
+    for it in items:
+        if id(it) not in ids:
+            it.pop("value", None)
+
+
 def repeat_entry(c):
     section = c["section"]
     it = facts(c, section)
@@ -156,7 +173,11 @@ def main(date, final=False):
         c = new[k]
         section, it, high = build(c, ai)
         ranked.append(((not high, not it.get("project"), -len(c["on"]), -(c.get("stars_today") or c.get("stars_week") or 0)), section, it))
-    for _, section, it in sorted(ranked, key=lambda x: x[0]):
+    ranked.sort(key=lambda x: x[0])
+    needs_today = [n["name"] for n in index.get("needs_today") or []]
+    limit_high([it for _, _, it in ranked], needs_today)
+    ranked.sort(key=lambda x: not x[2].get("value"))
+    for _, section, it in ranked:
         sections[section].append(it)
     for c in sorted(pool["repeats"], key=lambda c: (-(c.get("stars_today") or 0), -(c.get("stars_total") or 0))):
         section, it = repeat_entry(c)
@@ -166,7 +187,7 @@ def main(date, final=False):
     kept = saved(date)
     urls = {repo_key(it["url"]) for it in kept.values()}
     for name, prefix in (("skills", "S"), ("tools", "G")):
-        mine = [{"need": "其他", **it} for i, it in kept.items() if i.startswith(prefix)]
+        mine = [{"need": "其他", **{k: v for k, v in it.items() if k != "value"}} for i, it in kept.items() if i.startswith(prefix)]
         sections[name] = ([it for it in mine if not it.get("repeat")] + [it for it in sections[name] if repo_key(it["url"]) not in urls]
                           + [it for it in mine if it.get("repeat")])
 
@@ -176,7 +197,7 @@ def main(date, final=False):
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(microsecond=0).isoformat()
     doc = {"date": date, "generated_at": now, "assembled": True, "headline": head.get("headline") or [],
            "skills": sections["skills"][:MAX_PER_SECTION], "tools": sections["tools"][:MAX_PER_SECTION],
-           "needs_today": [n["name"] for n in index.get("needs_today") or []], "passed": pool.get("passed") or [],
+           "needs_today": needs_today, "passed": pool.get("passed") or [],
            "seen": index.get("total"),
            "youtube": head.get("youtube") or [], "dropped_note": head.get("dropped_note") or "", "dropped": dropped}
     out = ROOT / "data/daily" / f"{date}.json"
