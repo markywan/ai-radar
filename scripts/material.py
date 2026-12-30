@@ -32,7 +32,7 @@ import fetch  # noqa: E402
 from validate import AREAS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BATCH = 12              # 每批几个候选
+BATCH = 8               # 每批几个候选
 CONFIG = ROOT / "config/sources.json"
 QUOTA = {"backlog": 8, "lists": 20, "lists_shown": 160}   # 默认名额，config 的 quota 能改
 README_CHARS = 2200
@@ -42,7 +42,7 @@ COVERED_DAYS = 45       # 热榜上的条目：最近一次写它超过这么多
 REJECT_DAYS = 60        # 这些天里 AI 以硬理由跳过的，不再重复判断
 PASSED_DAYS = 120       # 按方向找时初筛没选的，这么多天后才再给看一次（项目会变）
 HISTORY_DAYS = 3650     # 写过没有，查全部老日报
-HARD_SKIPS = ("和创业无关", "游戏或纯学术", "质量差", "纯底层库", "视频生意", "疑似刷量", "有更好的同类", "只适合别的国家")
+HARD_SKIPS = ("工作生活都用不上", "游戏或纯学术", "质量差", "纯底层库", "视频生意", "疑似刷量", "有更好的同类", "只适合别的国家")
 LATER = "今天放不下"
 PASSED = "初筛没选"
 RANK_LISTS = {"GitHub 日榜", "GitHub 周榜", "GitHub 月榜", "中文日榜", "Skills 话题", "skills.sh 总榜", "Trendshift"}
