@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-30-S06",
+ "date": "2026-12-30",
+ "type": "skills",
+ "library": "工具库",
+ "status": "待试",
+ "saved_at": "2026-12-30T09:28:42+00:00",
+ "item": {
+  "name": "claude-mem",
+  "url": "https://github.com/thedotmack/claude-mem",
+  "on": [
+   "Skills 话题"
+  ],
+  "repo": "thedotmack/claude-mem",
+  "stars_total": 124604,
+  "license": "Apache-2.0",
+  "license_tier": "能托管来卖",
+  "area": "工作",
+  "repeat": {
+   "first": "2026-12-16",
+   "change": "Skills 话题推荐",
+   "from": "2026-12-28-S01"
+  },
+  "id": "S06",
+  "brief": "给 Claude Code 加跨会话记忆，装完自动记",
+  "what": "用钩子记录每次工具调用，AI 压缩成观察记录，下次开会话自动注入相关上下文；数据存本机 SQLite，有本地网页查看器。",
+  "uses": [
+   {
+    "area": "工作",
+    "how": "ai-radar、投标方案这类跨天项目，不用每次重新交代背景。"
+   }
+  ],
+  "install": "`npx claude-mem install`",
+  "works_with": "Claude Code",
+  "safety": "黄",
+  "risk_brief": "钩子读所有工具调用，遥测默认开",
+  "safety_note": "会通过钩子记录会话里的全部工具调用，跑本地 HTTP 服务，遥测和每日自动更新默认开启。防范：先 `npx claude-mem telemetry disable`，把 `CLAUDE_MEM_AUTO_UPDATE` 设为 false，别在含密钥的会话里用；云同步不要开。",
+  "images": [
+   "https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif"
+  ]
+ },
+ "deepdive": "pending"
+}
