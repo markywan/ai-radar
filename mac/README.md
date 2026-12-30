@@ -8,13 +8,13 @@
 bash mac/install.sh "$HOME/AI项目"
 ```
 
-参数是总目录，里面会建「精选skills」，第一次搭项目时再建「GitHub试用-Trials」。更新就再运行一次，卸载用 `bash mac/install.sh --uninstall`。
+参数是总目录，里面会建「精选skills」，第一次搭项目时再建「GitHub试用-Trials」。双击 `~/Applications/AI雷达助手.app` 会打开「精选skills」。更新就再运行一次，卸载用 `bash mac/install.sh --uninstall`。
 
 ## 装到 Mac（Skills）
 
 1. 按日报编号查到仓库，下载源码包，找出这条说的是哪个 Skill；说不准就列出来让你勾。
 2. 检查：带程序或压缩包、下载脚本直接运行、读密钥和钥匙串、藏了看不见的字符、安装量和星数对不上。查到就弹窗，默认不装。
-3. 只复制文件到 `精选skills/<名字>/`，不运行仓库里的东西；写一份 `来源说明.md`，更新 `精选skills/目录.md`。
+3. 只复制文件到 `精选skills/<名字>/`，不运行仓库里的东西；写一份 `说明.txt`（是干嘛的、有什么用、怎么用），深挖过的再存一份 `完整介绍.md`，更新 `精选skills/目录.md`。
 4. 在 `~/.claude/skills`（有 Codex 的话还有 `~/.agents/skills`）放一个指过去的链接，不用重启就能用。原来有同名 Skill 的不动，会告诉你。
 
 不想要了，删掉 `精选skills` 里那个文件夹就行，链接下次安装时自动清掉。更新时旧版挪到 `精选skills/.旧版本/`。
