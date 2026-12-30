@@ -732,6 +732,8 @@
   /* 先看这几个：推荐先看的单独列在最上面，一行一个，点了跳到那条 */
   function picksHtml(d) {
     var l = (d.tools || []).concat(d.skills || []).filter(function (it) { return it.value === "高" && !it.repeat; });
+    var today = d.needs_today || [], at = function (it) { var i = today.indexOf(it.need); return i < 0 ? 99 : i; };
+    l.sort(function (a, b) { return at(a) - at(b); });
     if (!l.length) return "";
     return '<div class="pk"><p class="grp-l">先看这 ' + Math.min(l.length, 8) + " 个</p><ol>" + l.slice(0, 8).map(function (it) {
       return '<li><button data-goto="' + esc(it.id) + '"><b>' + esc(plain(it.brief)) + "</b><span>" + esc(/^[\w.-]+\/[\w.-]+$/.test(it.name) ? it.name.split("/")[1] : it.name) + "</span></button></li>";

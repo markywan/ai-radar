@@ -3,8 +3,8 @@
  "generated_at": "2026-12-30T17:47:54+08:00",
  "assembled": true,
  "headline": [
-  "今天最值得先看：iofficeai/officecli（让 Claude 直接改 Word、Excel、PPT）、yetone/magpie（额度用完自动换套餐）和 ayangweb/ecopaste（Mac 剪贴板历史），再加两个外贸获客的：Google Maps 线索抓取器和 awesome 外贸获客清单。",
-  "今天 SEO 和 AI 搜索这一路出了不少免费的 GEO 体检工具和 Skill（geo-doctor、marmalade、seo-ops），官网做 AI 可见度检查不用再花钱。"
+  "今天最值得先看：OfficeCLI（让 Claude 直接改 Word、Excel、PPT）、magpie（一个套餐额度用完自动换下一个）和 EcoPaste（剪贴板历史），再加两个外贸获客的：Google Maps 客户线索抓取器和外贸找客户工具大全。",
+  "今天 SEO 和 AI 搜索这一路出了不少免费的 GEO 体检工具和 Skill（geo-doctor、Marmalade、seo-ops），官网做 AI 可见度检查不用再花钱。"
  ],
  "skills": [
   {
@@ -44,7 +44,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 133,346，519,700 次安装",
-   "value": "高",
    "id": "S01"
   },
   {
@@ -118,8 +117,8 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 34,385",
-   "value": "高",
-   "id": "S03"
+   "id": "S03",
+   "value": "高"
   },
   {
    "name": "squirrelscan（网站体检 Skill）",
@@ -157,7 +156,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 117",
-   "value": "高",
    "id": "S04"
   },
   {
@@ -198,7 +196,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 23,138",
-   "value": "高",
    "id": "S05"
   },
   {
@@ -236,7 +233,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 28,872",
-   "value": "高",
    "id": "S07"
   },
   {
@@ -276,7 +272,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 129,526，700,200 次安装",
-   "value": "高",
    "id": "S08"
   },
   {
@@ -312,7 +307,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 32,423",
-   "value": "高",
    "id": "S09"
   },
   {
@@ -347,7 +341,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 8,791",
-   "value": "高",
    "id": "S10"
   },
   {
@@ -384,7 +377,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 67,151",
-   "value": "高",
    "id": "S11"
   },
   {
@@ -422,7 +414,6 @@
    "hot": "新晋热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 365",
-   "value": "高",
    "id": "S12"
   },
   {
@@ -460,7 +451,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 12,603",
-   "value": "高",
    "id": "S13"
   },
   {
@@ -497,7 +487,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 3,262",
-   "value": "高",
    "id": "S14"
   },
   {
@@ -538,7 +527,6 @@
    "hot": "长期热门",
    "works_with": "Claude Code",
    "popularity_note": "★ 863",
-   "value": "高",
    "id": "S15"
   },
   {
@@ -1631,7 +1619,6 @@
     "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.github/images/readme/knowledge-light-en.webp"
    ],
    "why_today": "老牌项目，还在更新",
-   "value": "高",
    "id": "G02"
   },
   {
@@ -1739,7 +1726,6 @@
     "https://raw.githubusercontent.com/tw93/Mole/HEAD/docs/img/mole-love.png"
    ],
    "why_today": "老牌项目，还在更新",
-   "value": "高",
    "id": "G05"
   },
   {
@@ -1770,7 +1756,6 @@
     "https://raw.githubusercontent.com/521xueweihan/img5/main/hellogithub/129/799527113.png"
    ],
    "why_today": "补漏推荐",
-   "value": "高",
    "id": "G06"
   },
   {
@@ -1808,7 +1793,6 @@
     "https://raw.githubusercontent.com/xingkongliang/skills-manager/HEAD/assets/demo/agent-workspace.png"
    ],
    "why_today": "Skills 话题推荐",
-   "value": "高",
    "id": "G07"
   },
   {
@@ -1845,7 +1829,6 @@
     "https://raw.githubusercontent.com/joewongjc/type4me/HEAD/docs/screenshots/ios-scan-sync.jpg"
    ],
    "why_today": "新项目，建仓 283 天",
-   "value": "高",
    "id": "G08"
   },
   {
@@ -1882,8 +1865,8 @@
     "https://raw.githubusercontent.com/yetone/magpie/HEAD/site/public/img/masking-zh-light.png"
    ],
    "why_today": "新项目，建仓 98 天",
-   "value": "高",
-   "id": "G09"
+   "id": "G09",
+   "value": "高"
   },
   {
    "name": "Filee（拖拽文件转换器）",
@@ -1917,7 +1900,6 @@
     "https://raw.githubusercontent.com/KnifeLemon/Filee/HEAD/docs/media/banner-en.jpg"
    ],
    "why_today": "新项目，建仓 92 天",
-   "value": "高",
    "id": "G10"
   },
   {
@@ -1953,7 +1935,6 @@
     "https://raw.githubusercontent.com/ayangweb/EcoPaste/HEAD/docs/assets/readme/panel-linux-zh-CN-light.png"
    ],
    "why_today": "老牌项目，还在更新",
-   "value": "高",
    "id": "G11"
   },
   {
@@ -2029,7 +2010,6 @@
     "https://raw.githubusercontent.com/chefroger/smart-trade-ai/HEAD/docs/screenshot-4.png"
    ],
    "why_today": "新项目，建仓 231 天",
-   "value": "高",
    "id": "G13"
   },
   {
@@ -2062,7 +2042,6 @@
     "https://opengraph.githubassets.com/1/Lowlp86/awesome-waimao-kaifa-kehu"
    ],
    "why_today": "新项目，建仓 186 天",
-   "value": "高",
    "id": "G14"
   },
   {
@@ -2133,7 +2112,6 @@
     "https://raw.githubusercontent.com/AlexjComeau/marmalade/HEAD/docs/demo.gif"
    ],
    "why_today": "新项目，建仓 31 天",
-   "value": "高",
    "id": "G16"
   },
   {
@@ -2207,7 +2185,6 @@
     "https://raw.githubusercontent.com/LingyiChen-AI/huiyi/HEAD/docs/images/panel-notes.png"
    ],
    "why_today": "补漏推荐",
-   "value": "高",
    "id": "G18"
   },
   {
@@ -2244,7 +2221,6 @@
     "https://raw.githubusercontent.com/521xueweihan/img5/main/hellogithub/129/1179087934.png"
    ],
    "why_today": "HelloGitHub推荐",
-   "value": "高",
    "id": "G19"
   },
   {
@@ -6392,7 +6368,7 @@
   "kept": 107,
   "selected": 107,
   "cards": 0,
-  "chars": 15535,
+  "chars": 15526,
   "read_minutes": 32
  },
  "nudge": {
