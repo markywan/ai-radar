@@ -557,12 +557,15 @@ def homepage(repo):
     meta = api(f"repos/{repo}")
     if meta:
         return site_of(meta.get("homepage"))
-    try:  # 接口额度用完时读仓库网页右边栏的网址
+    try:  # 接口额度用完时读仓库网页里嵌的数据
         page = fetch(f"https://github.com/{repo}", timeout=20, tries=1).decode("utf-8", "replace")
     except (OSError, Stop, http.client.HTTPException):
         return ""
-    m = re.search(r'<a title="(https?://[^"]+)" role="link"[^>]*class="text-bold"', page)
-    return site_of(html.unescape(m.group(1))) if m else ""
+    m = re.search(r'"website":("(?:[^"\\]|\\.)*")', page)
+    try:
+        return site_of(json.loads(m.group(1))) if m else ""
+    except ValueError:
+        return ""
 
 
 TASK = """请帮我在这台 Mac 上把开源项目 {repo} 跑起来试用。我不写代码，全程用中文，说人话。
@@ -659,17 +662,18 @@ exec /usr/bin/env -i HOME="$HOME" USER="$USER" LOGNAME="$USER" PATH="$P" SHELL=/
 
 def allow_web():
     on = listening()
-    text = "放行以后，这个项目的程序能开网页，也能连到你电脑上正开着的所有本机服务。没设密码的数据库，它可以读、可以改。\n\n"
+    text = "放行以后，这个项目的程序能开网页，也能连到你电脑上正开着的所有本机服务。没设密码的数据库，它可以读、可以改，还可能借数据库在你电脑上做别的事，等于没有沙盒。\n\n"
     if on:
         text += "现在开着：" + "、".join(f"{n} {p}" for n, p in on[:8]) + (f" 等 {len(on)} 个" if len(on) > 8 else "") + "\n\n"
-    return dialog(text + "只对信得过的项目放行，只管这一次。", ["放行这一次", "先不放行"], icon="caution") == "放行这一次"
+    return dialog(text + "只对信得过的项目放行，能先关掉数据库更稳妥。只管这一次。", ["放行这一次", "先不放行"], icon="caution") == "放行这一次"
 
 
 FIRST = '"$(cat 试用任务.md)"'
 
 
 def build(it, repo, trials):
-    folder = trials / repo.split("/")[1]
+    owner, name = repo.split("/")
+    folder = trials / f"{name}-{owner}"  # 带上作者，重名的项目不混在一起
     if folder.exists():
         # Claude Code 按文件夹路径存对话；一次都没聊过就从头开始
         chats = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(folder))

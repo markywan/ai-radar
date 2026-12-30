@@ -171,23 +171,30 @@ class Try(Case):
             ar = self.pack({"README.md": "x"})
             with mock.patch.object(radar, "download", lambda *a: ar):
                 radar.do_try(self.item(try_it={}), "2026-12-30-G02")
-        d = self.root / "试用/r"
-        cmd = self.root / "trials/试用 r.command"
+        d = self.root / "试用/r-o"
+        cmd = self.root / "trials/试用 r-o.command"
         self.assertEqual(self.said[-1], ("open", str(cmd)))
         self.assertIn("env -i HOME=", cmd.read_text("utf-8"))
         self.assertTrue((d / "源码/README.md").exists() and "o/r" in (d / "试用任务.md").read_text("utf-8"))
-        conf = json.loads((self.root / "trials/r.json").read_text())
+        conf = json.loads((self.root / "trials/r-o.json").read_text())
         self.assertTrue(conf["permissions"]["blockReadsOutsideWorkingDirectories"] and not conf["sandbox"]["allowUnsandboxedCommands"])
         self.assertFalse(conf["sandbox"]["network"]["allowLocalBinding"])
         self.assertIn("127.0.0.1 5432，应该连不上", (d / "试用任务.md").read_text("utf-8"))
 
+    def test_homepage_without_api(self):
+        page = b'<script>{"repo":{"website":"https:\\u002F\\u002Fa.io\\/x"}}</script>'
+        with mock.patch.object(radar, "api", lambda p: None), mock.patch.object(radar, "fetch", lambda u, **k: page):
+            self.assertEqual(radar.homepage("o/r"), "https://a.io/x")
+        with mock.patch.object(radar, "api", lambda p: None), mock.patch.object(radar, "fetch", lambda u, **k: b"none"):
+            self.assertEqual(radar.homepage("o/r"), "")
+
     def test_web_needs_second_yes(self):
-        folder = self.root / "试用/r"
+        folder = self.root / "试用/r-o"
         folder.mkdir(parents=True)
-        web = lambda: json.loads((self.root / "trials/r.json").read_text())["sandbox"]["network"]["allowLocalBinding"]  # noqa: E731
+        web = lambda: json.loads((self.root / "trials/r-o.json").read_text())["sandbox"]["network"]["allowLocalBinding"]  # noqa: E731
         self.answer = "接着上次的"
         radar.build(self.item(), "o/r", self.root / "试用")
-        self.assertNotIn("--continue", (self.root / "trials/试用 r.command").read_text("utf-8"))  # 没聊过，从头开始
+        self.assertNotIn("--continue", (self.root / "trials/试用 r-o.command").read_text("utf-8"))  # 没聊过，从头开始
         chats = self.home / ".claude/projects" / radar.re.sub(r"[^A-Za-z0-9]", "-", str(folder))
         chats.mkdir(parents=True)
         (chats / "a.jsonl").write_text("")
@@ -196,7 +203,7 @@ class Try(Case):
                 radar.build(self.item(), "o/r", self.root / "试用")
             self.assertIn("postgres 5432", f.call_args[0][0])
             self.assertEqual(web(), want)
-        self.assertIn("--continue", (self.root / "trials/试用 r.command").read_text("utf-8"))
+        self.assertIn("--continue", (self.root / "trials/试用 r-o.command").read_text("utf-8"))
 
     def test_launch_drops_secrets(self):
         """真跑一遍启动脚本，用假的 claude 看它拿到了哪些变量和参数。"""
