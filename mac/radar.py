@@ -2,6 +2,7 @@
 """AI 雷达助手：装在 Mac 上，接日报网站的「装到 Mac」「试用」按钮。
 
   radar.py ai-radar://skill/2026-12-30-S01   把这个 Skill 下载、检查、放进「精选skills」，并让 Claude Code、Codex 能用
+  radar.py library                           打开精选skills 文件夹（双击小助手就是这个）
   radar.py ai-radar://try/2026-12-30-G28     试用这个 GitHub 项目：下载 Mac 版、打开官网，或让 Claude Code 搭起来
 
 安装方法见同目录 README.md。只用 Python 标准库，兼容 macOS 自带的 /usr/bin/python3（3.9）。
@@ -370,42 +371,64 @@ def link_skill(dest, lib, dirs):
 
 def same_tree(a, b):
     def tree(root):
-        return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file() and p.name not in (NOTE, ".DS_Store")}
+        return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file() and str(p.relative_to(root)) not in OWN}
     return tree(a) == tree(b)
 
 
-NOTE = "来源说明.md"
+NOTE, DEEP = "说明.txt", "完整介绍.md"
+OWN = (NOTE, DEEP, "来源说明.md", ".DS_Store")  # 助手自己写的，比较新旧时不算；「来源说明.md」是 12-30 头几个小时的旧名字
 
 
-def cell(s):
-    return re.sub(r"\s+", " ", str(s or "")).replace("|", "／").strip()
+def clean(s):
+    return re.sub(r"\s+", " ", re.sub(r"\*\*|`", "", str(s or ""))).strip()
 
 
 def write_index(lib):
     rec = json.loads((lib / ".installed.json").read_text("utf-8"))
     rows = [r for r in rec.values() if (lib / r["name"] / "SKILL.md").exists()]
     rows.sort(key=lambda r: r["at"], reverse=True)
-    lines = ["# 精选 Skills 目录", "", "在日报网站点「装到 Mac」装的都在这里，Claude Code 和 Codex 里直接能用。不想要哪个，删掉它的文件夹就行。", "",
-             "| Skill | 做什么 | 怎么叫它 | 来源 | 哪天装的 | 安全 |", "|---|---|---|---|---|---|"]
-    lines += [f"| {r['name']} | {cell(r['brief'])} | `/{r['name']}` | [{r['repo']}](https://github.com/{r['repo']}) | {r['at'][:10]} | {cell(r['safety'])} |" for r in rows]
-    (lib / "目录.md").write_text("\n".join(lines) + "\n", "utf-8")
+    lines = [f"# 精选 Skills 目录（{len(rows)} 个）", "", "在日报网站点「装到 Mac」装的都在这里。每个文件夹里的「说明.txt」写了它是干嘛的、怎么用。不想要哪个，删掉它的文件夹就行。", ""]
+    for r in rows:
+        lines += [f"## {r['name']}", "", f"- 干嘛的：{clean(r['brief'])}", f"- 怎么用：在 Claude Code 里输入 /{r['name']}",
+                  f"- {r['at'][:10]} 装的，来自 https://github.com/{r['repo']}", ""]
+    (lib / "目录.md").write_text("\n".join(lines), "utf-8")
+
+
+def write_note(folder, title, it, fid, how, extra=(), own=""):
+    """给人看的说明，纯文本，双击就能看。带 BOM，免得「文本编辑」和快速查看认错编码。
+    收藏时深挖过的，把那份完整介绍也存一份在旁边。own 是一个仓库装好几个 Skill 时，这一个自己的说明。"""
+    uses = [f"  · {clean(u.get('area'))}：{clean(u.get('how'))}" for u in it.get("uses") or [] if u.get("how")]
+    deep = None
+    try:
+        deep = fetch(f"https://markywan.github.io/ai-radar/data/deepdive/{fid}.md", timeout=12, tries=1).decode("utf-8")
+        (folder / DEEP).write_text(deep, "utf-8")
+    except (OSError, ValueError, Stop, http.client.HTTPException):
+        pass
+    lines = [title, "", "【这是干嘛的】"]
+    lines += [f"  {clean(own)}", "", "  它所在的整套："] if own else []
+    lines += [f"  {x}" for x in (clean(it.get("brief")), clean(it.get("what"))) if x]
+    lines += ["", "【对你有什么用】", *uses] if uses else []
+    lines += ["", "【怎么用】", *[f"  {x}" for x in how]]
+    lines += ["", "【想进一步了解】", *([f"  同一个文件夹里的「{DEEP}」是完整介绍"] if deep or (folder / DEEP).exists() else []),
+              f"  GitHub：https://github.com/{repo_of(it)}", f"  日报收藏页：https://markywan.github.io/ai-radar/?tab=fav（编号 {fid}）"]
+    lines += ["", "【安全和版本】", *[f"  {x}" for x in extra], ""]
+    (folder / NOTE).write_text("\n".join(lines), "utf-8-sig")
 
 
 def install_one(ar, s, it, repo, fid, lib, dirs, safety, warn, multi):
     dest = lib / s["name"]
     now = dt.datetime.now()
+    rec_p = lib / ".installed.json"
+    rec = json.loads(rec_p.read_text("utf-8")) if rec_p.exists() else {}
     with tempfile.TemporaryDirectory(dir=lib, prefix=".new-") as t:
         new = Path(t) / s["name"]
         new.mkdir()
         ar.extract(s["folder"], new)
         # 一个仓库装了好几个时，日报的介绍说的是整个仓库，单个的用它自己的说明
         brief = s["description"][:120] if multi else it.get("brief") or s["description"][:120]
-        uses = [f"- {u.get('area')}：{u.get('how')}" for u in it.get("uses") or []]
-        note = [f"# {s['name']}", "", brief, "", str(it.get("what") or ""), "", *uses, "",
-                f"- 来源：https://github.com/{repo}" + (f"（{s['folder']}）" if s["folder"] else ""), f"- 版本：{ar.commit or '未知'}",
-                f"- 日报：{fid}", f"- 安全：{safety}", *[f"  - 提醒过：{w}" for w in warn], f"- 装于：{now:%Y-%m-%d %H:%M}", ""]
         if dest.exists() and same_tree(dest, new):
             state = "已经是最新"
+            now = dt.datetime.fromisoformat((rec.get(s["name"]) or {}).get("at") or now.isoformat())  # 没变就留着原来的安装时间
         else:
             state = "装好"
             if dest.exists():  # 旧版不删，挪到旁边
@@ -414,9 +437,11 @@ def install_one(ar, s, it, repo, fid, lib, dirs, safety, warn, multi):
                 dest.rename(old / f"{s['name']}-{now:%Y%m%d-%H%M%S}")
                 state = "更新好"
             new.rename(dest)
-        (dest / NOTE).write_text("\n".join(note), "utf-8")
-    rec_p = lib / ".installed.json"
-    rec = json.loads(rec_p.read_text("utf-8")) if rec_p.exists() else {}
+        (dest / "来源说明.md").unlink(missing_ok=True)
+        how = [f"在 Claude Code 里输入 /{s['name']}，后面接着写要做的事；或者直接说要做的事，它会自己用上。", "Codex 里也能用。" if len(dirs) > 1 else ""]
+        write_note(dest, s["name"], it, fid, [x for x in how if x],
+                   [safety, *[f"提醒过：{w}" for w in warn], f"版本 {ar.commit or '未知'}" + (f"，在仓库的 {s['folder']}" if s["folder"] else ""), f"{now:%Y-%m-%d %H:%M} 装的"],
+                   own=s["description"] if multi else "")
     rec[s["name"]] = {"name": s["name"], "brief": brief, "repo": repo, "folder": s["folder"], "commit": ar.commit, "id": fid,
                       "safety": safety, "at": now.isoformat(timespec="seconds")}
     rec_p.write_text(json.dumps(rec, ensure_ascii=False, indent=1), "utf-8")
@@ -484,7 +509,7 @@ def do_skill(it, fid, ar=None):
                 open_(f"https://github.com/{repo}")
             if a != "照样装":
                 return
-        base = {"绿": "日报绿", "黄": "日报黄", "红": "日报红"}.get(it.get("safety"), "日报没标")
+        base = f"日报标了{it['safety']}色" if it.get("safety") in ("绿", "黄", "红") else "日报没标安全级别"
         safety = base + ("；" + str(it["risk_brief"]) if it.get("risk_brief") else "") + (f"；提醒过 {len(warn)} 处，你选了照样装" if warn else "；文件检查没发现问题")
         done, kept = [], []
         for s in picked:
@@ -502,8 +527,9 @@ def do_skill(it, fid, ar=None):
         text += "\n\n留意：" + "；".join(tips)
     if kept:
         text += "\n\n这些位置原来就有同名的 Skill，没有动，用的还是原来的：\n" + "\n".join(str(k).replace(str(Path.home()), "~") for k in kept)
-    if dialog(text, ["打开文件夹", "好"], timeout=60) == "打开文件夹":
-        open_(lib / done[0][0])
+    a = dialog(text, ["打开文件夹", "看说明", "好"], timeout=60)
+    if a in ("打开文件夹", "看说明"):
+        open_(lib / done[0][0] / (NOTE if a == "看说明" else ""))
 
 
 # ---------- 试用 GitHub 项目 ----------
@@ -671,7 +697,7 @@ def allow_web():
 FIRST = '"$(cat 试用任务.md)"'
 
 
-def build(it, repo, trials):
+def build(it, repo, trials, fid):
     owner, name = repo.split("/")
     folder = trials / f"{name}-{owner}"  # 带上作者，重名的项目不混在一起
     if folder.exists():
@@ -696,6 +722,9 @@ def build(it, repo, trials):
             port = f"；运行 nc -z -w 3 127.0.0.1 {on[0][1]}，应该连不上" if on else ""
             (new / "试用任务.md").write_text(TASK.format(port=port, repo=repo, brief=it.get("brief") or "", what=it.get("what") or "",
                                                      setup=it.get("setup") or it.get("install") or "没写", commit=ar.commit or "最新"), "utf-8")
+            write_note(new, repo, it, fid, ["在日报网站再点一次「试用」，选「接着上次的」。Claude Code 搭好后，细节写在「怎么用.md」。"],
+                       [f"日报标了{it['safety']}色" + (f"：{it['risk_brief']}" if it.get("risk_brief") else "") if it.get("safety") else "日报没标安全级别",
+                        f"版本 {ar.commit or '未知'}，{dt.datetime.now():%Y-%m-%d} 下载"])
             new.rename(folder)
     run_claude(folder, FIRST)
 
@@ -724,7 +753,7 @@ def do_try(it, fid):
         opts.append((f"下载 Mac 版（{mac['name']}{size}）", lambda: open_(mac["url"])))
     if home:
         opts.append((f"打开官网，看有没有在线版（{urllib.parse.urlsplit(home).netloc}）", lambda: open_(home)))
-    opts.append(("让 Claude Code 在这台 Mac 上搭起来", lambda: build(it, repo, trials)))
+    opts.append(("让 Claude Code 在这台 Mac 上搭起来", lambda: build(it, repo, trials, fid)))
     if n_skill:
         opts.append((f"当作 Skill 装进精选skills（里面有 {n_skill} 个）", lambda: do_skill(it, fid)))
     text = f"{title}：{it.get('brief') or ''}\n"
@@ -750,6 +779,9 @@ def log(msg):
 
 def main(argv):
     url = argv[1] if len(argv) > 1 else ""
+    if url == "library":  # 双击小助手
+        open_(config().get("library") or SUPPORT)
+        return 0
     m = URL.match(url)
     log(f"收到 {url[:120]}")
     try:

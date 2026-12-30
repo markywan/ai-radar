@@ -44,13 +44,18 @@ class Case(unittest.TestCase):
         (self.root / "config.json").write_text(json.dumps({"library": str(self.lib), "trials": str(self.root / "试用"), "links": [str(self.cc), str(self.ag)]}))
         self.said, self.answer = [], None
         for name, new in {"SUPPORT": self.root, "notify": lambda t: None, "open_": lambda t: self.said.append(("open", str(t))),
-                          "dialog": self.dialog, "choose": self.choose, "log": lambda m: None, "listening": lambda: [("postgres", "5432"), ("node", "7420")]}.items():
+                          "dialog": self.dialog, "choose": self.choose, "log": lambda m: None, "fetch": self.fetch, "listening": lambda: [("postgres", "5432"), ("node", "7420")]}.items():
             p = mock.patch.object(radar, name, new)
             p.start()
             self.addCleanup(p.stop)
         p = mock.patch.dict(os.environ, {"HOME": str(self.home)})
         p.start()
         self.addCleanup(p.stop)
+
+    def fetch(self, url, **kw):
+        if "/deepdive/2026-12-30-S01.md" in url:
+            return "深挖".encode()
+        raise radar.urllib.error.URLError("自测不联网")
 
     def dialog(self, text, buttons, default=None, icon="note", timeout=0):
         self.said.append((icon, text))
@@ -76,11 +81,20 @@ class Skills(Case):
         for d in (self.cc, self.ag):
             self.assertTrue((d / "demo").is_symlink())
             self.assertIn("Does demo", (d / "demo/SKILL.md").read_text())
-        self.assertIn("| demo | 一句话 | `/demo` |", (self.lib / "目录.md").read_text("utf-8"))
-        self.assertIn("abcdef123456", (self.lib / "demo/来源说明.md").read_text("utf-8"))
+        self.assertIn("## demo\n\n- 干嘛的：一句话\n- 怎么用：在 Claude Code 里输入 /demo", (self.lib / "目录.md").read_text("utf-8"))
+        note = (self.lib / "demo/说明.txt").read_text("utf-8-sig")
+        for w in ("【这是干嘛的】\n  一句话", "【怎么用】\n  在 Claude Code 里输入 /demo", "abcdef123456", "完整介绍"):
+            self.assertIn(w, note)
+        self.assertEqual((self.lib / "demo/完整介绍.md").read_text("utf-8"), "深挖")
+        (self.lib / "demo/来源说明.md").write_text("旧名字")
+        rec = json.loads((self.lib / ".installed.json").read_text("utf-8"))
+        rec["demo"]["at"] = "2026-01-02T03:04:05"
+        (self.lib / ".installed.json").write_text(json.dumps(rec), "utf-8")
         self.assertTrue(self.said[-1][1].startswith("装好：demo"))
         radar.do_skill(self.item(), "2026-12-30-S01", ar)
         self.assertTrue(self.said[-1][1].startswith("已经是最新：demo"))
+        self.assertFalse((self.lib / "demo/来源说明.md").exists())
+        self.assertIn("2026-01-02 03:04 装的", (self.lib / "demo/说明.txt").read_text("utf-8-sig"))
 
     def test_update_keeps_old_and_prunes_dead_links(self):
         radar.do_skill(self.item(), "a", self.pack({"SKILL.md": SKILL.format("demo")}))
@@ -179,6 +193,7 @@ class Try(Case):
         conf = json.loads((self.root / "trials/r-o.json").read_text())
         self.assertTrue(conf["permissions"]["blockReadsOutsideWorkingDirectories"] and not conf["sandbox"]["allowUnsandboxedCommands"])
         self.assertFalse(conf["sandbox"]["network"]["allowLocalBinding"])
+        self.assertIn("接着上次的", (d / "说明.txt").read_text("utf-8-sig"))
         self.assertIn("127.0.0.1 5432，应该连不上", (d / "试用任务.md").read_text("utf-8"))
 
     def test_homepage_without_api(self):
@@ -193,14 +208,14 @@ class Try(Case):
         folder.mkdir(parents=True)
         web = lambda: json.loads((self.root / "trials/r-o.json").read_text())["sandbox"]["network"]["allowLocalBinding"]  # noqa: E731
         self.answer = "接着上次的"
-        radar.build(self.item(), "o/r", self.root / "试用")
+        radar.build(self.item(), "o/r", self.root / "试用", "2026-12-30-G01")
         self.assertNotIn("--continue", (self.root / "trials/试用 r-o.command").read_text("utf-8"))  # 没聊过，从头开始
         chats = self.home / ".claude/projects" / radar.re.sub(r"[^A-Za-z0-9]", "-", str(folder))
         chats.mkdir(parents=True)
         (chats / "a.jsonl").write_text("")
         for yes, want in (("先不放行", False), ("放行这一次", True)):
             with mock.patch.object(radar, "dialog", side_effect=["放行网页服务", yes]) as f:
-                radar.build(self.item(), "o/r", self.root / "试用")
+                radar.build(self.item(), "o/r", self.root / "试用", "2026-12-30-G01")
             self.assertIn("postgres 5432", f.call_args[0][0])
             self.assertEqual(web(), want)
         self.assertIn("--continue", (self.root / "trials/试用 r-o.command").read_text("utf-8"))

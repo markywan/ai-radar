@@ -58,9 +58,9 @@
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
     return null;
   }
-  function toast(msg) {
+  function toast(msg, ms) {
     toastEl.textContent = msg; toastEl.hidden = false;
-    clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.hidden = true; }, 3200);
+    clearTimeout(toast.t); toast.t = setTimeout(function () { toastEl.hidden = true; }, ms || 3200);
   }
   function weekday(d) { return "日一二三四五六".charAt(new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10))).getUTCDay()); }
   function shortDate(d) { return Number(d.slice(5, 7)) + " 月 " + Number(d.slice(8, 10)) + " 日"; }
@@ -243,7 +243,7 @@
 
   /* ---------- 装到 Mac / 试用 ----------
      网页不能往电脑里写文件，按钮打开 ai-radar:// 链接，由 Mac 上的助手（仓库 mac/）下载、检查、安装。
-     手机和别的电脑上点了先收藏，回到 Mac 在收藏页再点。装 Skill 时顺便收藏 */
+     手机和别的电脑上点了先收藏，回到 Mac 在收藏页再点。装和试用都顺便收藏，方便以后回头看 */
   var ON_MAC = /Mac/.test(navigator.platform || "") && !(navigator.maxTouchPoints > 1);  /* iPad 也自称 Mac */
   function macBtn(fid, it) {
     var kind = /-S\d\d$/.test(fid) ? "skill" : /-G\d\d$/.test(fid) ? "try" : "";
@@ -262,8 +262,10 @@
       return;
     }
     location.href = "ai-radar://" + kind + "/" + fid;
-    toast("已交给 Mac 上的助手。浏览器问要不要打开时，勾上「始终允许」");
-    if (kind === "skill" && !saved && worker() && store("radar-key")) doAction(fav, "正在安装，也收藏好了");
+    var hint = "已交给 Mac 上的助手。浏览器问要不要打开时，勾上「始终允许」";
+    if (saved) toast(hint);
+    else if (!store("radar-key")) toast("已交给 Mac 上的助手，但没收藏上：这个浏览器里没有口令。从飞书卡片的「打开今日日报」进一次网站，以后就会自动收藏", 9000);
+    else { toast(hint); doAction(fav, kind === "skill" ? "正在安装，也收藏好了" : "正在打开，也收藏好了"); }
   }
 
   /* ---------- 配图：右侧一张封面，点开后一排缩略图，点任意一张看大图 ---------- */

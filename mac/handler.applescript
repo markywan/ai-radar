@@ -5,5 +5,7 @@ on open location theURL
 end open location
 
 on run
-	display dialog "这个小程序不用自己打开。在日报网站上点「装到 Mac」或「试用」，它会自动出来。" with title "AI 雷达助手" buttons {"好"} default button 1 with icon note
+	-- 双击打开：直接看装过的 Skill
+	set base to POSIX path of (path to home folder) & "Library/Application Support/ai-radar/"
+	do shell script "/usr/bin/python3 " & quoted form of (base & "radar.py") & " library >/dev/null 2>&1 &"
 end run

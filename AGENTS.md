@@ -47,7 +47,7 @@
   - Skills 条目有「装到 Mac」，GitHub 条目有「试用」，日报和收藏页都有。按钮打开 `ai-radar://skill/<日期-编号>` 或 `ai-radar://try/<日期-编号>`，由他 Mac 上的助手（`mac/`，说明见 `mac/README.md`）处理。手机上点了先收藏，回 Mac 在收藏页再点。
   - 链接里只有编号，仓库地址由助手从自己的日报里查，不要改成把仓库地址或命令放进链接：任何网页都能打开这个链接。
   - 装 Skill 只复制文件、不运行，也不调用 `npx skills add`；先做静态检查，命中就弹窗，默认不装；同名的不覆盖。原因：2026-12 skills.sh 上有大批带木马的假 Skill。
-  - 放在 `AI项目/精选skills`（他定的），`~/.claude/skills` 和 `~/.agents/skills` 里只放链接；试用放在 `AI项目/GitHub试用-Trials`。
+  - 放在 `AI项目/精选skills`（他定的），`~/.claude/skills` 和 `~/.agents/skills` 里只放链接；试用放在 `AI项目/GitHub试用-Trials`。每个文件夹里有一份「说明.txt」，写它是干嘛的、有什么用；点「装到 Mac」或「试用」同时进收藏夹（2026-12-30：「生成一个说明性的文本文件」「点安装的时候，也保存到我的收藏」「非常简单地去做」）。
   - 「搭起来」是打开终端里的 Claude Code 照 `试用任务.md` 做，命令在沙盒里跑，要密钥、花钱、装系统软件时停下来问。启动用 `env -i` 只带几个变量，沙盒挡住整个主目录，默认不放行网页服务（`allowLocalBinding` 在 macOS 上会连带放行本机所有端口，他本机有没设密码的数据库），要用时单独弹窗问。2026-12-30 实测他的终端配置导出了密钥，原来的写法第三方程序读得到。改启动方式或沙盒设置后，先看 `test_launch_drops_secrets` 过不过。
   - 助手不自动更新：改了 `mac/` 要在他 Mac 上重新跑一次 `mac/install.sh`。自测 `python3 mac/test_radar.py`。
 
