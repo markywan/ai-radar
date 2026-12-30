@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from material import HARD_SKIPS, LATER  # noqa: E402
+from validate import repo_key, saved  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIPS = HARD_SKIPS + (LATER, "和别的条目重复")
@@ -160,6 +161,14 @@ def main(date, final=False):
     for c in sorted(pool["repeats"], key=lambda c: (-(c.get("stars_today") or 0), -(c.get("stars_total") or 0))):
         section, it = repeat_entry(c)
         sections[section].append(it)
+
+    # 同一天重跑：今天已经收藏过的原样留着（编号由 validate.py 保持不变），这次重写的同一条不要
+    kept = saved(date)
+    urls = {repo_key(it["url"]) for it in kept.values()}
+    for name, prefix in (("skills", "S"), ("tools", "G")):
+        mine = [{"need": "其他", **it} for i, it in kept.items() if i.startswith(prefix)]
+        sections[name] = ([it for it in mine if not it.get("repeat")] + [it for it in sections[name] if repo_key(it["url"]) not in urls]
+                          + [it for it in mine if it.get("repeat")])
 
     dropped = [{"name": c.get("repo") or c["name"], "url": c["url"], "on": c["on"], "why": c["why"]} for c in pool["skipped"]]
     dropped += [{"name": new[k].get("repo") or new[k]["name"], "url": new[k]["url"], "on": new[k]["on"], "why": s["why"],

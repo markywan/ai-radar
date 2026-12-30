@@ -29,7 +29,10 @@
      "topic:read-it-later",
      "topic:screenshot",
      "topic:menubar",
-     "效率 in:name,description",
+     "效率工具 in:name,description",
+     "剪贴板 in:name,description",
+     "待办 in:name,description",
+     "截图 in:name,description",
      "\"productivity app\" in:name,description"
     ]
    },
@@ -46,7 +49,9 @@
      "topic:docx",
      "excel skill in:name,description",
      "办公 in:name,description",
-     "文件转换 in:name,description",
+     "文档转换 in:name,description",
+     "PDF 工具 in:name,description",
+     "Word 格式 in:name,description",
      "\"file converter\" in:name,description"
     ]
    },

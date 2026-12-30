@@ -117,6 +117,7 @@ jobs:
       # 初筛没做成不要紧，下一步会改用脚本的排序；所以这里不接备用密钥，也不报错
       - name: 列初筛名单
         if: steps.day.outputs.skip != 'true'
+        continue-on-error: true
         run: python3 scripts/material.py "data/raw/${{ steps.day.outputs.date }}.json" --shortlist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -197,7 +198,11 @@ jobs:
       # AI 写在 out/ 里的都在，这里再拼一次：漏了几个候选、写错几个 key，也先把写好的发出去，剩下的明天再排
       - name: 拼日报（兜底）
         if: steps.day.outputs.skip != 'true'
-        run: python3 scripts/merge.py "${{ steps.day.outputs.date }}" --final
+        run: |
+          # 先取一份最新的收藏：同一天重跑时，收藏过的条目原样留着、编号不变（validate.py 的 saved）
+          mkdir -p data/raw/saved
+          { git fetch -q origin main && git archive origin/main data/favorites | tar -x -C data/raw/saved; } || echo "取最新收藏失败，用开跑时的"
+          python3 scripts/merge.py "${{ steps.day.outputs.date }}" --final
 
       - name: 连续在榜的沿用第一次的介绍
         if: steps.day.outputs.skip != 'true'
