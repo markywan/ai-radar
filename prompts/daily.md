@@ -75,10 +75,9 @@
 1. 读 `index.json`。
 2. **按顺序一批一批来**：`Read` 一个批次文件 → 逐个看 README 判断 → 把这一批的结果写到 `data/raw/<日期>/out/01.json`（批次号对应）→ 再读下一批。每个候选要么在 `items`，要么在 `skip`，一个不漏。
 3. README 看不出是做什么的、要放进来但缺安装方式的，用 `WebFetch` 打开项目页或官网看清楚再写。Skill 没有 `skill_md` 的，打开 SKILL.md 看安全。
-4. 全部批次写完后，从有 `project` 的里挑最有用的 **2–5 个写介绍卡 `card`**，补进它所在的 `out/NN.json`（打开 README、文档、HN 帖、博主视频页核实）。一个 `project` 都没有的话，先回头看一遍标「高」的能接到哪个项目上。
-5. 写 `out/head.json`（头条和博主视频）。
-6. 运行 `python3 scripts/merge.py <日期>`，按提示补齐；再运行 `python3 scripts/validate.py data/daily/<日期>.json`。
-7. 校验不过：改 `out/` 里对应的文件（按 `name` 找），重新运行 merge.py 和 validate.py，直到通过。**不要直接改 `data/daily/`。**
+4. 写 `out/head.json`（头条和博主视频）。
+5. 运行 `python3 scripts/merge.py <日期>`，按提示补齐；再运行 `python3 scripts/validate.py data/daily/<日期>.json`。
+6. 校验不过：改 `out/` 里对应的文件（按 `name` 找），重新运行 merge.py 和 validate.py，直到通过。**不要直接改 `data/daily/`。**
 
 ## 每条写什么
 
@@ -98,22 +97,6 @@
 | `name` | 他说过「看名字看不出来什么意思」。有中文名或产品名的写在前面，如「麦田（mdldm-maitian）」「会译（huiyi）」；要带出品方的写「seo-skills（SE Ranking）」；本来就看得懂的不写 |
 | `project` | 可选：对上的项目名（照抄清单里的名字）。说得出「接在那个项目的哪一步、替掉什么」才写，沾边的不写（沉浸式翻译不算外贸官网的工具；给官网做 GEO 体检的、给标书统一排版的、把会议录音写成纪要的，都算对得上） |
 | `safety` | 绿 / 黄 / 红。会拿到权限或凭证的（浏览器自动化、MCP、要账号、爬虫、读写本地文件）或建仓不到 30 天的给黄，其余绿；红只给热度很高且风险明确的。黄红写 `risk_brief`（30 字以内）和 `safety_note`（结论、依据、「防范：」，200 字以内） |
-| `card` | 可选，见下 |
-
-## 完整介绍卡（card，最多 5 张，只给有 `project` 的）
-
-| 字段 | 写什么 |
-|---|---|
-| `uses` | 2–3 个场景（字符串），至少一个点名他的项目（如「ai-radar 的飞书推送」） |
-| `how` | 1–3 条核心功能 |
-| `example` | 最小示例：一条命令或一句对 Claude 说的话 |
-| `effect` | 1–3 条，每条 `text` 和 `url`：官方演示、博主实测结论（视频链接）、数字 |
-| `reviews` | 0–4 条，每条 `kind`（好评 / 差评 / 坑 / 讨论）、`text`、`url`：HN 帖、开着的热门 issue、博主评价、X。**找不到就写空数组，不许猜** |
-| `deploy` | `level`（一行装好 / 半小时 / 要服务器）、`tools`（Node、Python、Docker、API 密钥、付费服务）、`where`（他 Mac、GitHub Actions、VPS、Cloudflare）、`cost`（每月大概多少，免费写免费） |
-| `steps` | 2–6 步，照着就能装上、跑通最小示例 |
-| `fit` | 80 字以内：接到哪个项目、替换哪一步、省什么 |
-
-「效果」和「别人怎么说」每句都要是你打开过的页面，搜索摘要不算。
 
 ## 博主这周在聊（youtube，0–8 条）
 
@@ -137,10 +120,7 @@
 ```json
 {"items": [{"key": "owner/name", "section": "tools", "need": "外贸获客", "value": "高",
    "brief": "", "what": "", "uses": [{"area": "创业", "how": ""}], "setup": "", "install": "",
-   "project": "可选", "safety": "绿", "risk_brief": "", "safety_note": "",
-   "card": {"uses": ["", ""], "how": [""], "example": "", "effect": [{"text": "", "url": ""}],
-     "reviews": [{"kind": "好评", "text": "", "url": ""}], "deploy": {"level": "一行装好", "tools": "", "where": "", "cost": "免费"},
-     "steps": ["", ""], "fit": ""}}],
+   "project": "可选", "safety": "绿", "risk_brief": "", "safety_note": ""}],
  "skip": [{"key": "owner/name", "why": "纯底层库"}, {"key": "owner/name2", "why": "有更好的同类", "note": "同类里 owner/name 更全"}]}
 ```
 

@@ -9,7 +9,7 @@ on:
   # 2026-11-27：GitHub 定时晚得越来越多（11-23 到 11-26 晚 6 到 8 小时，11-27 的 1:23 到北京时间 8:30 一次都没开始），
   # 所以改由 Cloudflare Worker 的定时器（准点）在北京时间 1:23、3:23、5:23 发 repository_dispatch「daily_tick」来启动，下面的 GitHub 定时留着兜底。
   # 2026-11-29 起（format 4）日报只抓 GitHub 榜单和 Skills 榜单：留下对他生活、工作、创业、宣传有帮助的，每条初步分析，
-  # 对上他项目的最多 5 个写完整介绍卡（prompts/daily.md）。机会池、今日机会和每天的 opus 深挖都停了。
+  # 对上他项目的最多 3 个写完整介绍卡（prompts/card.md）。机会池、今日机会和每天的 opus 深挖都停了。
   # 2026-12-31 起主线换成「按方向找」：效率办公生活、生意和互联网两组方向每天各轮 3 个去 GitHub 上搜（config/sources.json 的 needs），热榜只当补充；
   # AI 分两步：先初筛（只看一句话介绍，挑 80 个左右），再读 README 写介绍。
   # 项目清单放仓库变量 MY_PROJECTS（仓库公开，不进仓库），抓取时写进 data/raw（不提交）给写日报的模型看。
@@ -203,6 +203,35 @@ jobs:
           mkdir -p data/raw/saved
           { git fetch -q origin main && git archive origin/main data/favorites | tar -x -C data/raw/saved; } || echo "取最新收藏失败，用开跑时的"
           python3 scripts/merge.py "${{ steps.day.outputs.date }}" --final
+
+      # 介绍卡单独写（2026-12-31：和七八十条介绍放在一步里，连着两天一张没写）。写不成不影响日报
+      - name: 挑几条写介绍卡
+        if: steps.day.outputs.skip != 'true'
+        continue-on-error: true
+        run: python3 scripts/cards.py pick "data/daily/${{ steps.day.outputs.date }}.json"
+
+      - name: Claude 写介绍卡
+        if: steps.day.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ env.CLAUDE_TOKEN }}
+          anthropic_api_key: ${{ env.CLAUDE_TOKEN == '' && (secrets.ANTHROPIC_API_KEY || (env.ANTHROPIC_BASE_URL != '' && secrets.OPENROUTER_API_KEY)) || '' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            今天是 ${{ steps.day.outputs.date }}（北京时间）。请严格按 prompts/card.md 写介绍卡。
+            要写的：data/raw/${{ steps.day.outputs.date }}/cards-todo.json
+            输出文件：data/raw/${{ steps.day.outputs.date }}/cards.json
+          claude_args: >-
+            --model ${{ vars.DAILY_MODEL || 'sonnet' }}
+            --max-turns 60
+            --allowedTools "Read,Write,Edit,WebFetch,WebSearch"
+
+      - name: 放进介绍卡
+        if: steps.day.outputs.skip != 'true'
+        continue-on-error: true
+        run: python3 scripts/cards.py apply "data/daily/${{ steps.day.outputs.date }}.json"
 
       - name: 连续在榜的沿用第一次的介绍
         if: steps.day.outputs.skip != 'true'
