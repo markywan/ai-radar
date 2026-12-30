@@ -135,7 +135,7 @@ def fetch_trending(url):
         desc = re.search(r'<p class="col-9[^"]*"[^>]*>(.*?)</p>', block, re.S)
         lang = re.search(r'itemprop="programmingLanguage">([^<]+)<', block)
         total = re.search(r'href="/%s/stargazers"[^>]*>.*?([\d,]+)\s*</a>' % re.escape(name), block, re.S)
-        gain = re.search(r'([\d,]+)\s+stars? (today|this week)', block)
+        gain = re.search(r'([\d,]+)\s+stars? (today|this week|this month)', block)
         gain_n = int(gain.group(1).replace(",", "")) if gain else None
         repos.append({
             "repo": name,
@@ -145,6 +145,7 @@ def fetch_trending(url):
             "stars_total": int(total.group(1).replace(",", "")) if total else None,
             "stars_today": gain_n if gain and gain.group(2) == "today" else None,
             "stars_week": gain_n if gain and gain.group(2) == "this week" else None,
+            "stars_month": gain_n if gain and gain.group(2) == "this month" else None,
             "on_page": url.split("github.com/")[-1],
         })
     return repos
@@ -253,13 +254,13 @@ def screen_trending(repos, date, days=7):
             continue
         if d0 - dt.timedelta(days=days) <= d < d0:
             for it in json.loads(p.read_text("utf-8")):
-                if "weekly" in (it.get("on_page") or ""):  # 周榜一挂就是好几天，只数日榜
+                if "since=daily" not in (it.get("on_page") or "since=daily"):  # 周榜、月榜一挂就是好几天，只数日榜
                     continue
                 history.setdefault(it["repo"].lower(), []).append((p.stem, it.get("stars_total")))
     limit = len(repos) if os.environ.get("GITHUB_TOKEN") else 25
     for i, r in enumerate(repos):
         past = history.get(r["repo"].lower(), [])
-        r["days_on_list"] = len(past) + ("weekly" not in r["on_page"])
+        r["days_on_list"] = len(past) + ("since=daily" in r["on_page"])
         if past:
             r["first_seen"] = past[0][0]
             if past[0][1] and r.get("stars_total"):
@@ -500,7 +501,7 @@ def fetch_issue_demand(cfg, date):
 
 
 
-SKILLS_PAGES = {"all-time": "https://skills.sh/", "trending": "https://skills.sh/trending", "hot": "https://skills.sh/hot"}
+SKILLS_PAGES = {"all-time": "https://skills.sh/"}
 
 
 def parse_skills_page(page):
@@ -521,16 +522,16 @@ def parse_skills_page(page):
 
 
 def fetch_skills_sh(cfg, date):
-    """skills.sh 的总榜、近 24 小时趋势、Hot（最近一小时对比昨天同一小时）。接口要 Vercel 的令牌，所以解析网页。
-    每天存一份快照，标出今天新进总榜的（new_on_all_time）和前 7 天在趋势榜上几天（days_trending）。
-    某一页认不出来就记进 errors，由模型自己打开网页。"""
+    """skills.sh 的总榜。2026-12-22 起网站撤掉了趋势榜和 Hot 页（假 Skill 刷榜），接口要 Vercel 的令牌，
+    原地址会返回总榜，所以只抓总榜，「涨得快」自己算：每天存一份带安装量的快照，和 7 天内最早的一份比。
+    页面认不出来就记进 errors。"""
     out = {}
     for name, url in (cfg.get("pages") or SKILLS_PAGES).items():
         try:
             rows = parse_skills_page(get(url, {"Accept": "text/html"}))
             if not rows:
                 raise ValueError("页面里没认出榜单")
-            out[name] = rows[:cfg.get("limit", 40)]
+            out[name] = rows[:cfg.get("limit", 200)]
         except Exception as e:  # noqa: BLE001
             errors.append(f"skills.sh {name}: {e}（请用 WebFetch 打开 {url} 看榜单）")
     snap_dir = ROOT / "data/trending/skills"
@@ -548,15 +549,17 @@ def fetch_skills_sh(cfg, date):
                 continue
     if past and out.get("all-time"):
         before = set(past[-1].get("all-time") or [])
-        if before:
-            for r in out["all-time"]:
-                if r["id"] not in before:
-                    r["new_on_all_time"] = True
-    for r in out.get("trending") or []:
-        r["days_trending"] = 1 + sum(r["id"] in (s.get("trending") or []) for s in past)
+        base = next((s["installs"] for s in past if s.get("installs")), {})
+        for r in out["all-time"]:
+            if before and r["id"] not in before:
+                r["new_on_all_time"] = True
+            if r.get("installs") and base.get(r["id"]):
+                r["installs_7d"] = r["installs"] - base[r["id"]]
     if out:
         snap_dir.mkdir(parents=True, exist_ok=True)
-        (snap_dir / f"{date}.json").write_text(json.dumps({k: [r["id"] for r in v] for k, v in out.items()}, ensure_ascii=False), "utf-8")
+        snap = {k: [r["id"] for r in v] for k, v in out.items()}
+        snap["installs"] = {r["id"]: r["installs"] for r in out.get("all-time") or [] if r.get("installs")}
+        (snap_dir / f"{date}.json").write_text(json.dumps(snap, ensure_ascii=False), "utf-8")
     return out
 
 
@@ -681,10 +684,36 @@ def fetch_ruanyf(cfg):
             if not t:
                 continue
             desc = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", part.strip()[t.end():])
+            pic = re.search(r"!\[[^\]]*\]\((https?://[^)\s]+)", part)
             out.append({"channel": cfg.get("name", "阮一峰周刊"), "section": head.strip(), "issue": int(m.group(3)),
+                        "image": pic.group(1) if pic else None,
                         "issue_url": issue_url, "title": t.group(1), "url": t.group(2),
                         "description": strip_tags(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", desc), 300),
                         "repos": [r for r in repos_in(t.group(2) + " " + desc) if r.lower() != "ruanyf/weekly"][:5]})
+    return out
+
+
+def fetch_hellogithub(cfg):
+    """HelloGitHub 月刊（每月 28 号）：读仓库里最新一期的 markdown，每个项目带中文介绍和截图。
+    以前只抓 RSS 的几百字摘要，一个月里没有一条出自它。"""
+    base = cfg.get("base", "https://raw.githubusercontent.com/521xueweihan/HelloGitHub/master/")
+    nums = [int(n) for n in re.findall(r"HelloGitHub(\d+)\.md", get(base + "README.md"))]
+    if not nums:
+        raise ValueError("README 里没找到最新一期")
+    issue = max(nums)
+    text = get(f"{base}content/HelloGitHub{issue}.md")
+    out = []
+    for part in re.split(r"\n(?=\d+、\[)", text)[1:]:
+        t = re.match(r"\d+、\[([^\]]+)\]\((\S+?)\)[：:](.*)", part.strip())
+        if not t:
+            continue
+        url = urllib.parse.parse_qs(urllib.parse.urlparse(t.group(2)).query).get("target", [t.group(2)])[0]
+        pic = re.search(r"<img[^>]+src=['\"](https?://[^'\"]+)", part)
+        out.append({"channel": cfg.get("name", "HelloGitHub"), "issue": issue,
+                    "issue_url": f"https://github.com/521xueweihan/HelloGitHub/blob/master/content/HelloGitHub{issue}.md",
+                    "title": t.group(1), "url": url, "image": pic.group(1) if pic else None,
+                    "description": strip_tags(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t.group(3).split("来自 [@")[0]), 300),
+                    "repos": repos_in(url)[:1]})
     return out
 
 
@@ -986,7 +1015,8 @@ def main():
             for r in fetch_trending(url):
                 if r["repo"] in seen:
                     old = next(x for x in raw["github_trending"] if x["repo"] == r["repo"])
-                    old["stars_week"] = r["stars_week"]
+                    old["stars_week"] = r["stars_week"] or old.get("stars_week")
+                    old["stars_month"] = r["stars_month"] or old.get("stars_month")
                 else:
                     seen.add(r["repo"])
                     raw["github_trending"].append(r)
@@ -1027,11 +1057,11 @@ def main():
     raw["curated"] = []
     for c in cfg.get("curated", []):
         try:
-            raw["curated"] += fetch_ruanyf(c)
+            raw["curated"] += (fetch_hellogithub if c.get("type") == "hellogithub" else fetch_ruanyf)(c)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{c.get('name', '锚定源')}: {e}")
     raw["curated_repos"] = attach_youtube(raw["curated"], [raw["github_trending"], raw["skill_repos"], raw["youtube_repos"]],
-                                          10, field="curated")
+                                          cfg.get("curated_max_repos", 80), field="curated")
     screen_more([raw["github_trending"], raw["youtube_repos"]], cfg["github"].get("star_history") or {})
 
     # 别人怎么说：HN 首页和 Show HN 标 also_on，候选仓库再按链接搜 HN 讨论

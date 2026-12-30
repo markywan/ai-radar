@@ -111,6 +111,13 @@ jobs:
           TWITTERAPI_IO_KEY: ${{ secrets.TWITTERAPI_IO_KEY }}
           MY_PROJECTS: ${{ vars.MY_PROJECTS }}
 
+      # 把每个候选的 README、SKILL.md、截图取好，分批给 AI 读（2026-12-30：之前 AI 只看清单，十来步就写完）
+      - name: 整理候选档案
+        if: steps.day.outputs.skip != 'true'
+        run: python3 scripts/material.py "data/raw/${{ steps.day.outputs.date }}.json"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # 有主令牌时只用主令牌；没有主令牌才用 ANTHROPIC_API_KEY 或 OpenRouter。失败了不马上停，下一步看能不能用备用密钥
       - name: Claude 写日报
         id: claude
@@ -123,12 +130,12 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             今天是 ${{ steps.day.outputs.date }}（北京时间）。请严格按 prompts/daily.md 写今天的日报。
-            原始素材：data/raw/${{ steps.day.outputs.date }}.json
+            候选档案：data/raw/${{ steps.day.outputs.date }}/index.json 和同目录的 batch-*.json，一批都不能漏读
             输出文件：data/daily/${{ steps.day.outputs.date }}.json
           claude_args: >-
             --model ${{ vars.DAILY_MODEL || 'sonnet' }}
-            --max-turns 150
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(python3 scripts/validate.py:*)"
+            --max-turns 250
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(python3 scripts/merge.py:*),Bash(python3 scripts/validate.py:*)"
 
       - name: 查 Claude 出错原因
         id: claude_err
@@ -145,12 +152,12 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             今天是 ${{ steps.day.outputs.date }}（北京时间）。请严格按 prompts/daily.md 写今天的日报。
-            原始素材：data/raw/${{ steps.day.outputs.date }}.json
+            候选档案：data/raw/${{ steps.day.outputs.date }}/index.json 和同目录的 batch-*.json，一批都不能漏读
             输出文件：data/daily/${{ steps.day.outputs.date }}.json
           claude_args: >-
             --model ${{ vars.DAILY_MODEL || 'sonnet' }}
-            --max-turns 150
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(python3 scripts/validate.py:*)"
+            --max-turns 250
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Bash(python3 scripts/merge.py:*),Bash(python3 scripts/validate.py:*)"
 
       - name: 日报没写出来就停
         if: steps.claude.outcome == 'failure' && steps.claude2.outcome != 'success'

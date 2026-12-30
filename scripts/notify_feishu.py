@@ -224,6 +224,9 @@ def item_line(it):
             + (f"　<font color='grey'>{nums}</font>" if nums else ""))
 
 
+CARD_NEW, CARD_REPEAT = 15, 5
+
+
 def daily_card_v4(date, doc):
     """2026-11-29 起：GitHub 和 Skills 榜单。留下的每条一行（名字、用途类、一句话），有介绍卡的打星；
     再是收藏夹待试的那一个，点进网站看分析。"""
@@ -243,8 +246,15 @@ def daily_card_v4(date, doc):
         f"读完约 {st['read_minutes']} 分钟" if st.get("read_minutes") else ""] if x)))
     for title, lst in (("Skills 榜", skills), ("GitHub 榜", tools)):
         if lst:
+            # 2026-12-30 起一天可能上百条，飞书卡片有大小上限：新的最多列 CARD_NEW 条、连续在榜 CARD_REPEAT 条，其余在网站看
+            fresh = [it for it in lst if not it.get("repeat")]
+            again = [it for it in lst if it.get("repeat")]
+            rows = [item_line(it) for it in fresh[:CARD_NEW] + again[:CARD_REPEAT]]
+            rest = len(lst) - len(rows)
+            if rest:
+                rows.append(f"<font color='grey'>还有 {rest} 条，打开日报看</font>")
             els.append({"tag": "hr"})
-            els.append(md(f"**{title}**（{len(lst)}）\n" + "\n".join(item_line(it) for it in lst)))
+            els.append(md(f"**{title}**（新 {len(fresh)}，连续在榜 {len(again)}）\n" + "\n".join(rows)))
     yt = doc.get("youtube") or []
     if yt:
         els.append({"tag": "hr"})

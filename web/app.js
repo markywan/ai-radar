@@ -323,13 +323,14 @@
     /* 2026-11-30 起新版也用这套 Skills / GitHub 介绍格式，只多了对上的项目、介绍卡、在哪出现、连续在榜 */
     /* 连续在榜的介绍是从第一次写它那天沿用的（carry_over.py），这里标出第一次写的日期和这几天的变化 */
     if (rep) meta.push('<span class="why">连续在榜 · ' + esc(shortDate(rep.first)) + "首次" + (rep.change ? "：" + esc(plain(rep.change)) : "") + "</span>");
+    if (it.value === "高") meta.push('<span class="hot">推荐先看</span>');
     if (it.project) meta.push('<span class="prj">对上：' + esc(it.project) + "</span>");
     if (it.card) meta.push('<span class="stage">有介绍卡</span>');
     if (kind === "tools") {
       var parts = String(it.repo || "").split("/");
       name = parts[1] || it.name || it.repo; sub = parts[1] ? parts[0] : "";
       if (it.why_today) meta.push('<span class="why">' + esc(it.why_today) + "</span>");
-      meta.push("<span>★ " + wan(it.stars_total) + "</span>");
+      if (it.stars_total != null) meta.push("<span>★ " + wan(it.stars_total) + "</span>");
       if (it.stars_today != null && !/今日/.test(it.why_today || "")) meta.push('<span class="up">今日 +' + num(it.stars_today) + "</span>");
       if (it.stars_7d != null && !/7 ?天 ?\+/.test(it.why_today || "")) meta.push("<span>7 天 +" + num(it.stars_7d) + "</span>");
       if (it.days_on_list > 1) meta.push("<span>在榜第 " + num(it.days_on_list) + " 天</span>");
@@ -351,6 +352,8 @@
     var head = '<button class="row-h" aria-expanded="false" aria-controls="' + bid + '">' + cover(gid, imgs) +
       '<span class="t">' + esc(name) + (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</span>" +
       '<span class="brief">' + esc(brief) + "</span>" +
+      /* 2026-12-30：列表里直接露出简单介绍，只看名字和一句话看不出是什么；点开后这段换成完整的 */
+      (v4 && it.what ? '<span class="intro">' + esc(plain(it.what)) + "</span>" : "") +
       '<span class="m">' + meta.join("") + "</span>" +
       '<span class="areas"><span class="a">' + (areas.length ? "用在：" + esc(areas.join(" · ")) : "") + '</span><span class="more-l">详情</span></span></button>';
     var risk = it.safety === "红" ? '<p class="risk-line"><b>⚠ 风险高</b>' + esc(it.risk_brief || "点开看风险说明") + "</p>" : "";
@@ -671,7 +674,7 @@
     { key: "youtube", title: "博主这周在聊", short: "博主", data: "trends" },
     { key: "nudge", title: "收藏夹待试", short: "待试", data: "todo" }
   ];
-  var AREAS4 = ["生活", "工作", "创业", "宣传"];
+  var AREAS4 = ["生活", "工作", "创业", "宣传", "科技"];
   function cardHtml(c) {
     var li = function (l) { return (l || []).map(function (x) { return "<li>" + rich(x) + "</li>"; }).join(""); };
     var refs = function (l) {
@@ -722,9 +725,9 @@
   function droppedHtml(d) {
     var ls = d.dropped || [];
     if (!ls.length && !d.dropped_note) return "";
-    return '<section class="sec" data-k="done"><details class="leads"><summary>今天过滤掉 ' + num((d.stats || {}).dropped != null ? d.stats.dropped : ls.length) + " 条<small>对你帮助不大，觉得漏了就告诉我</small></summary>" +
+    return '<section class="sec" data-k="done"><details class="leads"><summary>今天过滤掉 ' + num((d.stats || {}).dropped != null ? d.stats.dropped : ls.length) + " 条<small>点开看原因，觉得漏了就告诉我</small></summary>" +
       (d.dropped_note ? '<p class="dn">' + rich(d.dropped_note) + "</p>" : "") +
-      "<ul>" + ls.map(function (x) { return "<li>" + link(x.name, x.url) + "<span>" + esc((x.on || []).join(" · ")) + "</span></li>"; }).join("") + "</ul></details></section>";
+      "<ul>" + ls.map(function (x) { return "<li>" + link(x.name, x.url) + "<span>" + esc((x.why ? [x.why] : []).concat(x.on || []).join(" · ")) + "</span></li>"; }).join("") + "</ul></details></section>";
   }
   function renderTodayV4(d) {
     state.gallery = {};
