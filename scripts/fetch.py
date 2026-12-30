@@ -484,10 +484,12 @@ def fetch_openalternative(cfg):
 
 
 def todays_needs(cfg, date):
-    """今天轮到哪几个方向：按日期往下排，per_day 个一组。"""
-    lst, n = cfg["list"], cfg.get("per_day", 4)
-    i = dt.date.fromisoformat(date).toordinal() * n % len(lst)
-    return [lst[(i + j) % len(lst)] for j in range(min(n, len(lst)))]
+    """今天轮到哪几个方向：每组各自从 start 那天起按顺序往下排，每天 groups[组] 个。"""
+    days, out = (dt.date.fromisoformat(date) - dt.date.fromisoformat(cfg["start"])).days, []
+    for group, n in cfg["groups"].items():
+        lst = [x for x in cfg["list"] if x["group"] == group]
+        out += [lst[(days * n + j) % len(lst)] for j in range(min(n, len(lst)))]
+    return out
 
 
 def looks_fake(r):
