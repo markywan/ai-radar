@@ -16,6 +16,7 @@
 | 整理候选档案：给挑中的 60 个左右取 README（中文优先，后半段提到安装、平台、价格的几行另放 `readme_more`）、SKILL.md、网页文字、截图，同一个方向一批，写到 `data/raw/<日期>/` | `scripts/material.py` | 否 | `GITHUB_TOKEN` |
 | **写日报**：逐批读档案，每个候选写介绍或给跳过原因，写到 `data/raw/<日期>/out/`，运行 `merge.py`、`validate.py` | `prompts/daily.md` | **是**，要能读写文件、打开网页、运行这两个脚本 | Claude 令牌（见 `docs/setup.md` 第 3 步） |
 | 拼日报：星数、链接、配图、连续在榜由脚本填，漏了候选会报错；AI 写完后工作流再带 `--final` 拼一次兜底 | `scripts/merge.py` | 否 | — |
+| 从对得上他项目的里挑最多 3 条写完整介绍卡，合格的放进日报；写不成不影响日报 | `scripts/cards.py`、`prompts/card.md` | 是（默认 sonnet） | 同写日报 |
 | 连续在榜的沿用第一次写它时的介绍（brief、what、uses、安装、安全、配图、介绍卡），`repeat.from` 记抄自哪条 | `scripts/carry_over.py` | 否 | — |
 | 还没图的从 README 配图（连续在榜的先沿用第一次的图） | `scripts/enrich.py` | 否 | — |
 | 查 GitHub 项目怎么试：官网、最新发布里的 Mac 安装包，写进每条的 `try_it`（查不到不影响出日报） | `scripts/try_links.py` | 否 | Actions 自带的 `GITHUB_TOKEN` |
@@ -75,7 +76,7 @@
   - 不精选几个：榜上对他生活、工作、创业、宣传有帮助的都列，每条初步分析；帮助不大或拿不准的不放（11-27 他嫌 80–120 条太多）。
   - 每条照原来 Skills / GitHub 栏目的介绍格式写和显示（11-30 他定的：「格式按之前的 Skills 和 GitHub 仓库介绍的格式来」）：`brief` 一句、`what`、`uses`（area 换成生活/工作/创业/宣传）、Skills 的 `hot`/`installs`/`popularity_note`/`install`、GitHub 的 `why_today`/增星/`setup`、安全、README 配图；网站用同一个 `itemRow`。校验上限 35 条，预计每天 10–25 条。过滤掉的由脚本列在网站底部。
   - 默认不放：编程框架和底层库、只服务某种语言的开发工具、游戏、学术和模型训练、硬件、视频生意、没许可证或已归档的；对上他具体项目时例外。
-  - 对上他项目的最多 5 个写完整介绍卡，「效果」「别人怎么说」每条带打开过的链接，找不到写「还没人评价」。项目清单放仓库变量 `MY_PROJECTS`（仓库公开，不进仓库），没填时用 `prompts/daily.md` 里的默认清单。
+  - 对上他项目的每天写最多 3 张完整介绍卡（2026-12-31 起单独一步，和写日报分开），「效果」「别人怎么说」每条带打开过的链接，找不到写「还没人评价」。项目清单放仓库变量 `MY_PROJECTS`（仓库公开，不进仓库），没填时用 `prompts/daily.md` 里的默认清单。
   - 固定来源（11-27 在他 Mac 上核实）：GitHub Trending（总榜、Python、TypeScript、中文区日榜和周榜）、增星历史接口、Trendshift（AI 打开）、HelloGitHub；skills.sh 总榜/趋势/Hot、GitHub Skills 话题、anthropics/skills、ClaudeMarketplaces；YouTube：Github Awesome、IT咖啡馆「Github 一周热点」、AI LABS（洛克船长备选）。评价：HN、GitHub issue、YouTube、skills.sh 审核、X。不用：SkillsMP、ClawHub、Forkcast、GitHub Trending Digest、TikHub。
   - 停了：机会池、今日机会、7 条门槛和 100 分、按星期轮主线、每天的 opus 深挖、Product Hunt、V2EX、TrustMRR、TED、SAM.gov、Apify、issue 需求榜、行业话题搜索、新项目雷达。配置挪到 `config/sources.json` 的 `stopped`，脚本和 `data/opportunities/` 留着不删。
   - 一键搭建（复制给 Claude Code 的指令、Mac 上的 `/try`、云端试装）不做。（2026-12-30 他改了主意，见最上面「装到 Mac 和试用」。）

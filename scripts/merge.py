@@ -25,7 +25,7 @@ VAGUE = {"cli", "skills", "skill", "agent", "agents", "app", "apps", "web", "ser
 MAX_PER_SECTION = 99    # 编号两位数（收藏和深挖靠「日期-编号」找条目）
 TOP = 8                 # 「先看这几个」一天最多几个
 AI_FIELDS = ("name", "brief", "what", "uses", "project", "safety", "risk_brief", "safety_note", "setup", "install",
-             "works_with", "why_today", "card", "need")
+             "works_with", "why_today", "need")
 
 
 def load_out(folder):
