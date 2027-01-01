@@ -1,0 +1,6812 @@
+{
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T07:03:49+08:00",
+ "assembled": true,
+ "headline": [
+  "今天最值得看：做外贸官网的「seo-audit-skill」（给官网做 400 多条规则的 SEO 和 AI 搜索体检）、做客户开发的「AI Hunter」，还有 Mac 上本地转写会议录音的「Vein」。",
+  "各方向里看出一件事：SEO 和 AI 搜索这块已经有好几个免费的体检和 llms.txt 生成工具，不用再付 Semrush 这类订阅。"
+ ],
+ "skills": [
+  {
+   "name": "seo-audit-skill（SEOmator 网站体检）",
+   "url": "https://github.com/seo-skills/seo-audit-skill",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "seo-skills/seo-audit-skill",
+   "stars_total": 1340,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "扫 400 多条规则的网站 SEO 体检，可当 Claude 技能用",
+   "what": "SEOmator 的命令行工具加 Claude Code 技能，对任意网站按 20 类规则体检：技术 SEO、核心网页指标、结构化数据、安全头，还包括 AI 搜索（GEO）可读性，输出按优先级排好的修复报告。也有桌面版和浏览器界面（`npx` 即开）。MIT 许可证。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网做一次完整体检，按优先级列修复项"
+    },
+    {
+     "area": "创业",
+     "how": "检查官网对 ChatGPT 这类 AI 搜索是否友好"
+    }
+   ],
+   "project": "外贸官网",
+   "safety": "绿",
+   "setup": "`npm install -g @seomator/seo-audit`，对网址运行",
+   "install": "npm install -g @seomator/seo-audit",
+   "card": {
+    "uses": [
+     "外贸官网上线前跑一遍体检，按优先级列修复项",
+     "检查官网对 ChatGPT 这类 AI 搜索是否可读，做 GEO 基础"
+    ],
+    "how": [
+     "按 20 类规则扫描技术 SEO、核心网页指标、结构化数据、安全头",
+     "提供命令行、桌面应用和 Claude Code 技能三种用法，输出按优先级排好的报告"
+    ],
+    "example": "npx -y @seomator/seo-audit@latest serve",
+    "effect": [
+     {
+      "text": "README 称按 20 类规则检查，覆盖 AI/GEO 搜索就绪度，生成可执行的优先级报告",
+      "url": "https://github.com/seo-skills/seo-audit-skill"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node、npm",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "`npm install -g @seomator/seo-audit` 安装",
+     "对外贸官网网址运行体检命令，或用 `serve` 打开浏览器界面",
+     "按报告优先级让 Claude Code 逐条修",
+     "改完重新扫一次对比分数"
+    ],
+    "fit": "接到外贸官网：上线前和每次改版后扫一遍，替掉手动逐项查 SEO 清单，并顺带检查 AI 搜索可读性。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/seo-skills/seo-audit-skill/HEAD/docs/assets/cli-demo.gif",
+    "https://raw.githubusercontent.com/seo-skills/seo-audit-skill/HEAD/docs/assets/desktop-app.gif"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 1,340",
+   "value": "高",
+   "id": "S01"
+  },
+  {
+   "name": "huashu-motion（花叔产品宣传片）",
+   "url": "https://github.com/alchaincyf/huashu-motion",
+   "on": [
+    "按方向找",
+    "补漏"
+   ],
+   "repo": "alchaincyf/huashu-motion",
+   "stars_total": 4013,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "AI 助手和 Skills",
+   "brief": "对 Claude Code 说一句话就出产品发布片的技能",
+   "what": "说一句「给我的产品做个 30 秒发布片」，Claude Code 先读你的产品，给三个方向挑，写出整支片子、自己作曲配乐，再在浏览器打开编辑器，哪里不满意就在画面上点一下写修改意见，只改那一处。导出在本机跑，要 Node、Chrome、FFmpeg；口播可用 Mac 系统音色。MIT 许可证。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网和新产品做 30 秒介绍短片用于海外投放"
+    },
+    {
+     "area": "工作",
+     "how": "给 ai-radar 或项目汇报做动画演示片"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会执行本机命令、导出渲染",
+   "safety_note": "结论：可用。依据：技能要在本机跑脚本、调用浏览器和 FFmpeg。防范：在单独项目文件夹里用，先看它给的安装命令再确认。",
+   "setup": "装 Node、Chrome、FFmpeg，再用 npx 装技能",
+   "install": "npx skills add alchaincyf/huashu-motion",
+   "images": [
+    "https://raw.githubusercontent.com/alchaincyf/huashu-motion/HEAD/docs/media/hero.gif",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-motion/HEAD/docs/media/score-first.gif",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-motion/HEAD/docs/media/sixteen-cuts.gif",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-motion/HEAD/docs/media/grok-bot.gif"
+   ],
+   "hot": "新晋热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 4,013",
+   "value": "高",
+   "id": "S02"
+  },
+  {
+   "name": "agent-skills（Addy Osmani 工程技能）",
+   "url": "https://github.com/addyosmani/agent-skills",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找"
+   ],
+   "repo": "addyosmani/agent-skills",
+   "stars_total": 127875,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "brief": "10 个命令覆盖从定规格到上线的工程技能",
+   "what": "谷歌工程师 Addy Osmani 做的一套工程技能，配 10 个斜杠命令，对应开发流程，如 `/spec` 先写规格再动手，把资深工程师的质量检查项固化给代理。适合让 Claude Code 做网站和脚本时流程更规范。MIT 许可证，12 万多星。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude Code 维护 ai-radar 时先写规格再改"
+    },
+    {
+     "area": "创业",
+     "how": "做小产品时让代理按流程走，少出烂代码"
+    }
+   ],
+   "project": "ai-radar 日报",
+   "safety": "绿",
+   "setup": "在 Claude Code 里加市场并安装插件",
+   "install": "/plugin marketplace add addyosmani/agent-skills && /plugin install agent-skills@addy-agent-skills",
+   "need": "AI 助手和 Skills",
+   "images": [
+    "https://addyosmani.com/assets/images/addys-agent-skills.jpg"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 127,875",
+   "id": "S03"
+  },
+  {
+   "name": "wshobson/agents（插件合集）",
+   "url": "https://github.com/wshobson/agents",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "wshobson/agents",
+   "stars_total": 44339,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "AI 助手和 Skills",
+   "brief": "一套 Claude Code 插件、代理和技能的大合集",
+   "what": "一个插件市场仓库，用 Markdown 写一份，就能适配 Claude Code、Codex、Cursor 等多个工具，收了大量代理、技能和命令。按需选装某个插件即可，不必全装。作者同时在推一个付费的 Verified 产品，README 里有广告。MIT 许可证，4.4 万星。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "只挑文档、代码审查类插件装给 Claude Code"
+    },
+    {
+     "area": "科技",
+     "how": "参考它怎么把一份技能适配到多个代理"
+    }
+   ],
+   "safety": "绿",
+   "setup": "在 Claude Code 里加市场，再按名字装单个插件",
+   "install": "/plugin marketplace add wshobson/agents",
+   "images": [
+    "https://opengraph.githubassets.com/1/wshobson/agents"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 44,339",
+   "id": "S04"
+  },
+  {
+   "name": "prompt-master（提示词生成技能）",
+   "url": "https://github.com/nidhinjs/prompt-master",
+   "on": [
+    "按方向找",
+    "补漏"
+   ],
+   "repo": "nidhinjs/prompt-master",
+   "stars_total": 17673,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "AI 助手和 Skills",
+   "brief": "为任意 AI 工具写准确提示词的 Claude 技能",
+   "what": "一个 Claude 技能：你说要做什么，它针对目标工具（ChatGPT、Claude Code、Midjourney、Cursor 等）写出结构准确的提示词，列了常见错误（如事实类任务没有要求来源），减少来回重试。MIT 许可证，1.7 万星。README 推荐在 Claude.ai 网页上传使用，Claude Code 可复制技能文件夹。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 Claude Code 写复杂任务的指令，少返工"
+    },
+    {
+     "area": "宣传",
+     "how": "给绘图和视频工具写出稳定的提示词"
+    }
+   ],
+   "safety": "绿",
+   "setup": "下载技能文件夹放进 ~/.claude/skills/",
+   "install": "git clone https://github.com/nidhinjs/prompt-master ~/.claude/skills/prompt-master",
+   "images": [
+    "https://i.postimg.cc/kG03s7tk/prompt-banner.png"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 17,673",
+   "id": "S05"
+  },
+  {
+   "name": "last30days-cn（中文全网研究）",
+   "url": "https://github.com/Jesseovo/last30days-skill-cn",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "Jesseovo/last30days-skill-cn",
+   "stars_total": 2471,
+   "license": "NOASSERTION",
+   "need": "AI 助手和 Skills",
+   "brief": "让 AI 查近 30 天中文网络在聊什么的研究技能",
+   "what": "一个给 Claude Code 等 AI 代理用的研究技能：输入话题，它去微博、小红书、B站、知乎、抖音等 8 个中文平台检索近期讨论，按相关性和互动排序，附原始链接，输出 Markdown 或离线 HTML 报告。另带每天更新三次的全网热榜页。需要登录的平台要自己登录。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写选题前查某个话题最近在中文平台怎么被讨论"
+    },
+    {
+     "area": "创业",
+     "how": "调研一个产品在国内用户口中的评价，当竞品调研"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要登录社媒账号，没有许可证文件",
+   "safety_note": "结论：可试用但谨慎。依据：需要平台登录态、会跑爬取脚本；许可证为 NOASSERTION。防范：用小号登录，先看脚本再授权。",
+   "setup": "把仓库地址发给 Claude Code，让它安装并检查数据源",
+   "install": "帮我安装并配置 last30days-cn（https://github.com/Jesseovo/last30days-skill-cn）",
+   "images": [
+    "https://opengraph.githubassets.com/1/Jesseovo/last30days-skill-cn"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 2,471",
+   "id": "S06"
+  },
+  {
+   "name": "not-just-x（去 AI 味改写）",
+   "url": "https://github.com/farrashaykar/not-just-x",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "farrashaykar/not-just-x",
+   "stars_total": 1203,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "AI 助手和 Skills",
+   "brief": "把 AI 写的文字改得不像 AI 的写作技能",
+   "what": "一个纯 Markdown 加小脚本的技能，找出文字里的 AI 腔（如「不只是X，而是Y」），解释原因并改写，事实不变。覆盖产品页、社媒文案、文章、邮件等 46 类写作，英文和印尼文最完整，中文是 beta。零依赖，带 453 项测试。建仓才 5 天。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网、海外社媒文案去掉 AI 味"
+    },
+    {
+     "area": "工作",
+     "how": "润色投标方案和邮件里的生硬套话"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓才 5 天，星数涨得快",
+   "safety_note": "结论：可试，先看再装。依据：仓库 5 天，1200 星；内容是 Markdown 和 Node 小脚本。防范：装前浏览 SKILL.md 和脚本，不运行不懂的命令。",
+   "setup": "用 Claude 插件命令装，或复制技能文件夹",
+   "install": "claude plugin marketplace add farrashaykar/not-just-x && claude plugin install not-just-x@not-just-x",
+   "images": [
+    "https://raw.githubusercontent.com/farrashaykar/not-just-x/HEAD/docs/assets/demo.png"
+   ],
+   "hot": "新晋热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 1,203",
+   "id": "S07"
+  },
+  {
+   "name": "Ryze Open SEO（SEO/GEO 技能）",
+   "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+   "stars_total": 13247,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "让 Claude 做 SEO 体检、查词、看 AI 引荐流量的技能",
+   "what": "MIT 许可的 SEO 和 GEO 技能，让 Claude 做站点体检、关键词研究、排名跟踪和 AI 引荐分析。只给 Search Console 导出文件也能用；要看实时数据得连接 Ryze AI 的托管 MCP，有免费试用，约 10 美元/月起。作者是做这个付费服务的公司，有引流成分。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "用 Search Console 导出给外贸官网做 SEO 体检"
+    },
+    {
+     "area": "创业",
+     "how": "看 ChatGPT 这类 AI 搜索给官网带来多少访问"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要连谷歌账号的托管 MCP，有引流",
+   "safety_note": "结论：只用导出文件模式最稳。依据：实时数据要把 Search Console、GA4 授权给第三方托管服务。防范：只给只读权限，先用导出文件。",
+   "setup": "装插件；要实时数据得授权 Search Console 和 GA4",
+   "install": "claude plugin install open-seo-mcp-skills@ryze-open-seo",
+   "images": [
+    "https://raw.githubusercontent.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/HEAD/assets/features/skill-and-ryze.gif"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 13,247",
+   "id": "S08"
+  },
+  {
+   "name": "influencer-discovery（找博主和联系方式）",
+   "url": "https://github.com/tigerless-labs/influencer-discovery",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "tigerless-labs/influencer-discovery",
+   "stars_total": 230,
+   "need": "外贸获客",
+   "brief": "在 15 个渠道找博主并把联系方式追加到谷歌表格的技能",
+   "what": "Claude Code 技能：在 15 个渠道里找有自己受众的创作者（粉丝、读者、订阅者），抓他们公开的联系方式，追加到 Google 表格，自己做产品的人会被过滤掉。只用 Python 标准库，各平台要的凭证在文档里有说明。没有许可证文件，只能参考。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给海外推广找垂类博主做合作名单"
+    },
+    {
+     "area": "创业",
+     "how": "找行业媒体和测评人，建外贸品牌背书名单"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要多平台凭证，没有许可证",
+   "safety_note": "结论：先读 SKILL.md 再用。依据：会调用多个平台接口并写谷歌表格，需凭证。防范：只给最小权限的 API 密钥，联系方式用于正当商务。",
+   "setup": "复制技能目录，按文档配各平台 API 凭证和谷歌表格",
+   "install": "把仓库里 skills/influencer-discovery 文件夹复制到 ~/.claude/skills/",
+   "images": [
+    "https://opengraph.githubassets.com/1/tigerless-labs/influencer-discovery"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 230",
+   "id": "S09"
+  },
+  {
+   "name": "B2B Fast Builder（外贸 AI 站群）",
+   "url": "https://github.com/jackzhang1314/b2b-fast-builder",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "jackzhang1314/b2b-fast-builder",
+   "stars_total": 105,
+   "need": "建站",
+   "brief": "按搜索需求生成外贸静态站并接通询盘的技能",
+   "what": "一个给 AI 代理用的建站技能：按海外客户的长尾搜索需求规划页面，生成完整静态 HTML，询盘先存档再发邮件通知，适合做多个细分产品站或小语种站，免费额度起步，不用 CMS。需把整个目录导入代理，不能只复制 SKILL.md。没有许可证文件。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网拆出按产品和小语种的站，覆盖长尾词"
+    },
+    {
+     "area": "创业",
+     "how": "接通询盘邮件，不用单独买表单服务"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要部署授权，没有许可证",
+   "safety_note": "结论：可试。依据：代理会生成并部署网站、配置询盘邮件，需授权。防范：部署令牌只给单个项目，先在测试站上跑。",
+   "setup": "导入整个技能目录，给代理真实产品资料和部署授权",
+   "install": "把整个 b2b-fast-builder 目录复制到 ~/.claude/skills/",
+   "images": [
+    "https://opengraph.githubassets.com/1/jackzhang1314/b2b-fast-builder"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 105",
+   "id": "S10"
+  },
+  {
+   "name": "GTM Pipeline Skills（B2B 获客流水线）",
+   "url": "https://github.com/keinsaasforever/gtm-pipeline-skills",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "keinsaasforever/gtm-pipeline-skills",
+   "stars_total": 80,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "外贸获客",
+   "brief": "10 个 Claude Code 技能，从找公司到补全联系人",
+   "what": "十个独立的 Markdown 技能，可单用也可串成流水线：发现目标公司、补全联系人信息，作者称数据质量接近 Clay 而成本只有 10%–20%。用的是第三方数据服务，需要各自的密钥。MIT 许可证，建仓约 260 天，80 星。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "按客户画像找海外公司，再补采购联系人"
+    },
+    {
+     "area": "创业",
+     "how": "替代 Clay 做小量获客，省订阅费"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要多个第三方数据服务密钥",
+   "safety_note": "结论：可试。依据：技能会调用付费的数据和补全服务，需密钥，会产生费用。防范：给每个服务设用量上限，密钥放环境变量。",
+   "setup": "git clone 后把技能放进 Claude Code，配数据服务密钥",
+   "install": "git clone https://github.com/Keinsaas/gtm-pipeline-skills",
+   "images": [
+    "https://opengraph.githubassets.com/1/keinsaasforever/gtm-pipeline-skills"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 80",
+   "id": "S11"
+  },
+  {
+   "name": "mcp-gsc（搜索控制台接入 Claude）",
+   "url": "https://github.com/AminForou/mcp-gsc",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "AminForou/mcp-gsc",
+   "stars_total": 2536,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "让 Claude 用对话分析谷歌搜索控制台数据的 MCP",
+   "what": "本机运行的 MCP 服务，把 Google Search Console 连到 Claude Desktop、Codex 等，用自然语言问「哪些页面掉了流量」「哪些词排名在第二页」。要 Python 3.11 以上，用 Claude Desktop 客户端而不是网页版。作者另有付费托管版，README 里有推广。MIT 许可证。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "让 Claude 汇总外贸官网的词和页面表现，找可提升的词"
+    },
+    {
+     "area": "工作",
+     "how": "每周让 Claude 出一份搜索流量小结"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要谷歌账号授权",
+   "safety_note": "结论：可用。依据：MCP 需要 Search Console 的 API 凭证。防范：只授权只读范围，凭证文件不提交仓库。",
+   "setup": "装 Python 3.11 依赖，创建谷歌凭证并授权只读",
+   "install": "git clone https://github.com/AminForou/mcp-gsc && cd mcp-gsc && uv pip install -r requirements.txt",
+   "images": [
+    "https://raw.githubusercontent.com/AminForou/mcp-gsc/HEAD/assets/seo-mcp-install-video-1.jpg",
+    "https://raw.githubusercontent.com/AminForou/mcp-gsc/HEAD/assets/gsc-mcp-seo-video-2.jpg"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 2,536",
+   "id": "S12"
+  },
+  {
+   "name": "Agentic SEO Skill（代理版 SEO 分析）",
+   "url": "https://github.com/Bhanunamikaze/Agentic-SEO-Skill",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "Bhanunamikaze/Agentic-SEO-Skill",
+   "stars_total": 1216,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "16 个子技能加 10 个专家代理的 SEO 分析技能",
+   "what": "面向 Claude Code、Codex 等的 SEO 技能包：16 个子技能、10 个专家代理、89 个收集证据的脚本，先让 AI 分析再出报告，可选接入搜索控制台（需凭证）。安装器会装到 `~/.claude/skills/seo`，可选装 Python 依赖。MIT 许可证。和上面的体检工具比，更偏让 AI 读页面下判断。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "让 Claude 对官网出内容和关键词改进报告"
+    },
+    {
+     "area": "工作",
+     "how": "审查新页面上线前的 SEO 清单"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "89 个脚本会抓取网页、可接账号",
+   "safety_note": "结论：先读脚本清单。依据：技能带大量可执行脚本，部分需搜索控制台凭证。防范：先只跑只读分析，凭证只给只读范围。",
+   "setup": "克隆仓库后运行其安装脚本，选 Claude Code",
+   "install": "git clone https://github.com/bhanunamikaze/Agentic-SEO-Skill",
+   "images": [
+    "https://raw.githubusercontent.com/Bhanunamikaze/Agentic-SEO-Skill/HEAD/docs/images/example-prompt-output.png",
+    "https://raw.githubusercontent.com/Bhanunamikaze/Agentic-SEO-Skill/HEAD/docs/images/report-dashboard.png"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 1,216",
+   "id": "S13"
+  },
+  {
+   "name": "OpenClaudia（79 个营销技能）",
+   "url": "https://github.com/OpenClaudia/openclaudia-skills",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "OpenClaudia/openclaudia-skills",
+   "stars_total": 786,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "SEO、邮件、广告、内容增长类的 79 个营销技能",
+   "what": "一套营销技能包，覆盖 SEO、GEO、写博客、邮件序列、广告、数据分析、定价策略等，让 AI 代理真的去写、发布、发送，而不是只给建议。可一次全装，也可只装指定几个，如 seo-audit、write-blog、email-sequence。MIT 许可证，建仓 325 天。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "装 write-blog 和 email-sequence，给官网出海外内容和邮件"
+    },
+    {
+     "area": "创业",
+     "how": "装 seo-audit 做外贸官网初检"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "技能会真的发布和发送内容",
+   "safety_note": "结论：只装用得到的。依据：部分技能会执行发布、发信等动作。防范：不要 `--all` 全装，发送类动作保持人工确认。",
+   "setup": "用 npx 安装器选装需要的几个",
+   "install": "npx openclaudia install seo-audit write-blog email-sequence",
+   "images": [
+    "https://opengraph.githubassets.com/1/OpenClaudia/openclaudia-skills"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 786",
+   "id": "S14"
+  },
+  {
+   "name": "Feima Design（设计技能包）",
+   "url": "https://github.com/feimacode/open-design-agent-kit",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "feimacode/open-design-agent-kit",
+   "stars_total": 1303,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "设计演示",
+   "brief": "让 Claude Code 做海报、PPT、落地页的设计技能包",
+   "what": "在 Claude Code、Codex、Copilot 里直接描述需求，就能做海报、社媒图、PPT、落地页，内置 198 套设计风格，带检查并能导出 PDF、PNG、PowerPoint。不需要桌面应用、额外账号或 API 密钥，生成的文件直接落在项目里。MIT 许可证。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude 出汇报 PPT 和投标方案封面"
+    },
+    {
+     "area": "宣传",
+     "how": "做外贸官网落地页和社媒海报"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会生成并写入项目文件，建仓 105 天",
+   "safety_note": "结论：可用。依据：带 MCP 和导出脚本，能写文件；仓库 105 天。防范：放在专用文件夹里试用，生成的文件先检查再上线。",
+   "setup": "用 npx 给 Claude Code 装上这个技能，再直接提需求",
+   "install": "npx skills add https://github.com/feimacode/open-design-agent-kit/tree/main/packages/claude-plugin/skills/feima-design",
+   "images": [
+    "https://raw.githubusercontent.com/feimacode/open-design-agent-kit/HEAD/docs/screenshots/features/menu.png",
+    "https://raw.githubusercontent.com/feimacode/open-design-agent-kit/HEAD/docs/screenshots/features/photo-book.jpg",
+    "https://raw.githubusercontent.com/feimacode/open-design-agent-kit/HEAD/docs/screenshots/features/board.png",
+    "https://raw.githubusercontent.com/feimacode/open-design-agent-kit/HEAD/docs/screenshots/features/library.png"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 1,303",
+   "id": "S15"
+  },
+  {
+   "name": "website-rebuild-skill（网站复刻）",
+   "url": "https://github.com/boyang-hu/website-rebuild-skill",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "boyang-hu/website-rebuild-skill",
+   "stars_total": 2049,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "建站",
+   "brief": "给网址就能逐行复刻并自动比对验收的技能",
+   "what": "给 AI 代理一个网址，它先把整站抓成只读快照，从压缩代码里逐行还原逻辑，再用逐像素比对等验收门证明复刻一致，作者用 Claude Code 和 Codex 都跑通过。复刻别人的站有版权风险，更适合迁移自己的旧站。MIT 许可证。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "把自己旧外贸官网迁移成新技术栈，行为保持一致"
+    },
+    {
+     "area": "科技",
+     "how": "研究好站的实现方式，当学习材料"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会抓取别人网站，有版权风险",
+   "safety_note": "结论：只对自己的站或授权的站用。依据：技能会整站抓取并复刻，可能侵权。防范：不复刻他人站点后直接上线，留意版权和条款。",
+   "setup": "把技能目录放进 Claude Code，再给出网址",
+   "install": "git clone https://github.com/boyang-hu/website-rebuild-skill",
+   "images": [
+    "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/HEAD/docs/showcase/lusion.jpg",
+    "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/HEAD/docs/showcase/airpodspro.jpg",
+    "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/HEAD/docs/showcase/hubtown.jpg",
+    "https://raw.githubusercontent.com/boyang-hu/website-rebuild-skill/HEAD/docs/showcase/samsy.jpg"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 2,049",
+   "id": "S16"
+  },
+  {
+   "name": "Hindsight（代理长期记忆）",
+   "url": "https://github.com/hindsightai/hindsight",
+   "on": [
+    "Trendshift"
+   ],
+   "repo": "hindsightai/hindsight",
+   "stars_total": 79006,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "brief": "让 Claude Code 等代理记住并学习的开源记忆系统",
+   "what": "开源的代理记忆系统，目标不只是记住对话，而是让代理在长期使用中学习。提供 Docker 服务、Python 库，以及一键接入各编码代理的安装命令，包括 Claude Code。另有付费云版。MIT 许可证，约 7.9 万星。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude Code 记住你各项目的偏好和踩过的坑"
+    },
+    {
+     "area": "科技",
+     "how": "给 ai-radar 的写作代理加长期记忆做对比试验"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会读取并存下你的会话内容",
+   "safety_note": "结论：可试。依据：记忆系统会保存对话和项目信息，并有云版入口。防范：用本地部署，不连云端；敏感项目不启用。",
+   "setup": "一行命令给 Claude Code 装上，本机起记忆服务",
+   "install": "npx @vectorize-io/hindsight-coding-agents install claude-code",
+   "need": "AI 助手和 Skills",
+   "images": [
+    "https://raw.githubusercontent.com/hindsightai/hindsight/HEAD/hindsight-docs/static/img/hindsight-benchmarks.png",
+    "https://raw.githubusercontent.com/hindsightai/hindsight/HEAD/hindsight-docs/static/img/hindsight-overview.webp",
+    "https://raw.githubusercontent.com/hindsightai/hindsight/HEAD/hindsight-docs/static/img/per-user-memory-requirements.png",
+    "https://raw.githubusercontent.com/hindsightai/hindsight/HEAD/hindsight-docs/static/img/per-user-memory-howto.png"
+   ],
+   "hot": "长期热门",
+   "works_with": "Claude Code",
+   "popularity_note": "★ 79,006",
+   "id": "S17"
+  },
+  {
+   "name": "grill-me",
+   "url": "https://skills.sh/mattpocock/skills/grill-me",
+   "on": [
+    "GitHub 日榜",
+    "Github Awesome",
+    "Trendshift",
+    "skills.sh 总榜"
+   ],
+   "repo": "mattpocock/skills",
+   "stars_total": 364729,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "installs": 1800000,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-19",
+    "change": "在榜第 4 天，今日 +1,052 星",
+    "from": "2026-12-11-S02"
+   },
+   "brief": "动手前让 Claude 追问你，直到方案没漏洞",
+   "what": "一个访谈式技能：针对你的方案或设计逐条追问，直到每个分支都定下来。非代码场景也能用；`grill-with-docs` 会顺带更新术语表和决策记录。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "写投标方案、汇报 PPT 大纲前先让它追问一轮，补漏洞。"
+    },
+    {
+     "area": "生活",
+     "how": "做重大决定前拿来梳理利弊。"
+    }
+   ],
+   "install": "`npx skills add mattpocock/skills --skill grill-me -a claude-code`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png"
+   ],
+   "id": "S18"
+  },
+  {
+   "name": "HyperFrames（HeyGen 出品，用 HTML 做视频）",
+   "url": "https://github.com/heygen-com/hyperframes",
+   "on": [
+    "GitHub 日榜",
+    "Github Awesome",
+    "GitHub 周榜",
+    "Skills 话题",
+    "skills.sh 总榜",
+    "按方向找"
+   ],
+   "repo": "heygen-com/hyperframes",
+   "stars_total": 118189,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "installs": 2100000,
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-10-15",
+    "change": "在榜第 5 天，今日 +527 星",
+    "from": "2026-10-23-S02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "让代理用 HTML 写视频并渲染",
+   "what": "写 HTML 合成，逐帧渲染成视频。SKILL.md 会让代理运行 `npx hyperframes` 子命令并读写项目文件；`capture <url>` 会抓取网页，未见编码混淆，也未提 API Key。",
+   "uses": [
+    {
+     "area": "自媒体",
+     "how": "把图文稿一键做成带动画的讲解短片，省掉剪辑一步，用于你自己的 Newsletter 配套。"
+    },
+    {
+     "area": "做产品",
+     "how": "给你的小工具做产品宣传片和演示。"
+    }
+   ],
+   "install": "`npx skills add heygen-com/hyperframes`",
+   "works_with": "两者",
+   "safety": "绿",
+   "images": [
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/biennale-yellow.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blockframe.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/blue-professional.png",
+    "https://static.heygen.ai/hyperframes-oss/docs/images/design-templates/broadside.png"
+   ],
+   "id": "S19"
+  },
+  {
+   "name": "superpowers",
+   "url": "https://github.com/obra/superpowers",
+   "on": [
+    "skills.sh 总榜",
+    "Github Awesome"
+   ],
+   "repo": "obra/superpowers",
+   "stars_total": 346974,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "installs": 482400,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-30",
+    "change": "7 天 +3,439 星",
+    "from": "2026-12-16-S03"
+   },
+   "brief": "一套写代码的流程技能：先设计、再测试、再审查",
+   "what": "把头脑风暴、写计划、git worktree、子代理开发、TDD、代码审查串成自动触发的技能，约束 agent 按流程干活。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "改 ai-radar 的脚本时让 Claude 先出计划再动手，少返工。"
+    }
+   ],
+   "install": "`/plugin install superpowers@claude-plugins-official`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "带会话启动钩子和脚本",
+   "safety_note": "官方市场可装，MIT。装后有 SessionStart 钩子和脚本，会改变 Claude 的默认做事方式；头脑风暴的可选可视化会带版本号请求作者网站，可设 `SUPERPOWERS_DISABLE_TELEMETRY` 关。防范：装前看一眼 hooks 目录。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 改 validate.py、fetch.py 前先出计划",
+     "让改动先有测试再落地"
+    ],
+    "how": [
+     "自动触发的头脑风暴和计划技能",
+     "TDD 与代码审查流程",
+     "子代理和 worktree 开发"
+    ],
+    "example": "对 Claude 说：「用 superpowers 的流程给 fetch.py 加一个新来源」",
+    "effect": [
+     {
+      "text": "README 列出各流程技能，没给量化效果",
+      "url": "https://github.com/obra/superpowers"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Claude Code",
+     "where": "他 Mac",
+     "cost": "免费（多用一些额度）"
+    },
+    "steps": [
+     "`/plugin install superpowers@claude-plugins-official`",
+     "重启会话",
+     "让 Claude 做一个小改动，观察它是否先出计划"
+    ],
+    "fit": "约束改 ai-radar 脚本的做事流程，减少返工；会多耗额度，先试一次小改动。"
+   },
+   "images": [
+    "https://opengraph.githubassets.com/1/obra/superpowers"
+   ],
+   "id": "S20"
+  },
+  {
+   "name": "ui-ux-pro-max",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "on": [
+    "GitHub 周榜",
+    "Github Awesome",
+    "skills.sh 总榜",
+    "按方向找"
+   ],
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "stars_total": 177943,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "installs": 544500,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-10-26",
+    "change": "在榜第 3 天，本周 +8,164 星",
+    "from": "2026-12-24-S01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "给网页出配色、字体、落地页版式的设计库",
+   "what": "把 194 套配色、74 组字体搭配、80 种界面风格、141 条 UX 规则做成可检索的技能，Claude 写页面前先查它，少出千篇一律的界面。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网的落地页、询盘表单版式，让 Claude 先按行业出一套设计方案"
+    },
+    {
+     "area": "宣传",
+     "how": "给汇报 PPT、社媒图配色和字体搭配"
+    }
+   ],
+   "install": "`/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "要在本机跑 Python 脚本",
+   "safety_note": "会在 shell 里运行 `search.py`，README 称只用标准库、不联网、不要密钥。防范：装之前先读一遍 scripts 目录，只在项目目录里用。",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网的首页和产品页版式",
+     "投标方案、汇报 PPT 的配色与字体",
+     "ai-radar 网站（web/）换一套更清爽的样式"
+    ],
+    "how": [
+     "按产品类型生成设计系统：风格、配色、字体、落地页结构",
+     "内置 UX 规则和反面案例，写页面时自动对照",
+     "覆盖 22 种技术栈的写法"
+    ],
+    "example": "对 Claude 说：「用 ui-ux-pro-max 给一个做工业阀门出口的外贸官网出设计方案，再写首页」",
+    "effect": [
+     {
+      "text": "README 给出的规模：194 套配色、74 组字体、141 条 UX 规则",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Python 3、Claude Code",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Claude Code 里运行 `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`",
+     "再运行 `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`",
+     "对 Claude 说上面的示例，看它是否先调用技能再写页面"
+    ],
+    "fit": "接到外贸官网：先出设计方案再写页面，替换自己挑配色字体这一步，省来回改版式的时间。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/HEAD/screenshots/website.png",
+    "https://cdn.nextlevelbuilder.io/skills/3dviz/harness-village.gif"
+   ],
+   "id": "S21"
+  },
+  {
+   "name": "gstack（Garry Tan 的 Claude Skills）",
+   "url": "https://github.com/garrytan/gstack",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找"
+   ],
+   "repo": "garrytan/gstack",
+   "stars_total": 146837,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2027-01-01",
+    "change": "Skills 话题推荐",
+    "from": "2027-01-01-S09"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "YC 总裁的代码审查类 Skills",
+   "what": "Y Combinator 的 CEO Garry Tan 做的一套给 Claude Code 等代理用的命令：一个在动手前质疑你的点子，一个审查改动，一个提 PR 时附上检查证据，还有 QA 和阻止危险命令的保护。MIT 协议，近 15 万星。用来约束 AI 写的代码质量，对做小工具的人有用。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 改代码前用 /review 让 Claude 先自查"
+    },
+    {
+     "area": "创业",
+     "how": "开新产品前先让它质疑需求，避免做没人要的东西"
+    }
+   ],
+   "install": "对 Claude Code 说：Install gstack from https://github.com/garrytan/gstack",
+   "setup": "对 Claude Code 说「Install gstack from https://github.com/garrytan/gstack」",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "让 AI 自己装并运行脚本",
+   "safety_note": "结论：装之前先读安装脚本。依据：官方安装方式是让代理自行从仓库安装，会执行仓库里的脚本。防范：先自己打开仓库看安装内容，装在测试项目里，查看新增的钩子。",
+   "images": [
+    "https://opengraph.githubassets.com/1/garrytan/gstack"
+   ],
+   "id": "S22"
+  },
+  {
+   "name": "impeccable",
+   "url": "https://github.com/pbakaus/impeccable",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "skills.sh 总榜"
+   ],
+   "repo": "pbakaus/impeccable",
+   "stars_total": 135096,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "installs": 523600,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-10-26",
+    "change": "Skills 话题推荐",
+    "from": "2026-10-26-S01"
+   },
+   "need": "其他",
+   "brief": "给 AI 前端设计加规范和检测规则",
+   "what": "一个 skill 带 24 条命令和 62 条确定性检测规则，编辑界面文件后自动检查，减少 AI 做出来的模板感页面。",
+   "uses": [
+    {
+     "area": "做产品",
+     "how": "给单功能小工具站统一界面风格，上线前自动查设计问题"
+    },
+    {
+     "area": "SEO",
+     "how": "批量生成的落地页和目录站套同一套规范，避免页面一眼像 AI 做的"
+    }
+   ],
+   "install": "`npx impeccable install`，然后在 Claude Code 里运行 `/impeccable init`",
+   "works_with": "两者",
+   "safety": "黄",
+   "risk_brief": "下载二进制、带遥测和钩子",
+   "safety_note": "会执行本地启动器、首次下载二进制，并在编辑后自动跑检测钩子。依据：SKILL.md 要求运行 `scripts/impeccable`；README 称每次新建设计会向官方站点发匿名记录（可关）。防范：先 `npx impeccable telemetry off`，看一眼下载来源，再启用钩子。",
+   "images": [
+    "https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/images/readme-without.webp",
+    "https://raw.githubusercontent.com/pbakaus/impeccable/main/docs/images/readme-with.webp"
+   ],
+   "id": "S23"
+  },
+  {
+   "name": "caveman",
+   "url": "https://skills.sh/juliusbrussee/caveman/caveman",
+   "on": [
+    "skills.sh 总榜",
+    "按方向找",
+    "Github Awesome"
+   ],
+   "repo": "juliusbrussee/caveman",
+   "stars_total": 129880,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "installs": 702600,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-18",
+    "change": "7 天 +1,222 星",
+    "from": "2026-12-30-S08"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "让 AI 回答去掉废话、省 token 的 Skill，安装 70 万",
+   "what": "skills.sh 总榜上安装量约 70 万的 Skill：让代理用精简的「穴居人」口吻回答，先给答案、保留技术事实，还有本地代理缩小工具输出。适合额度紧张时减少消耗。同一作者的 caveman-compress 也有 48 万安装。Apache-2.0。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude Code 少说废话，省订阅额度"
+    },
+    {
+     "area": "科技",
+     "how": "研究压缩上下文、省 token 的做法"
+    }
+   ],
+   "install": "npx skills add juliusbrussee/caveman --skill caveman -a claude-code",
+   "setup": "一条命令装进 Claude Code，说「caveman mode」开启",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "附带本地代理和 npx 安装",
+   "safety_note": "结论：热门但注意附加组件。依据：除 Skill 外还提供本地代理和 CLI，安装命令多样。防范：只装 Skill 本体，读过 SKILL.md；不确定就不装代理。",
+   "images": [
+    "https://raw.githubusercontent.com/juliusbrussee/caveman/HEAD/docs/assets/learn-report.png",
+    "https://img.youtube.com/vi/L29q2LRiMRc/hqdefault.jpg"
+   ],
+   "id": "S24"
+  },
+  {
+   "name": "archify",
+   "url": "https://github.com/tt-a1i/archify",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找"
+   ],
+   "repo": "tt-a1i/archify",
+   "stars_total": 116774,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-15",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-29-S01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "把想法或代码库画成可交互的架构图",
+   "what": "Agent Skill：先生成类型化 JSON，校验后输出自包含 HTML，支持架构、时序、ERD 等 10 种图，也能做 PR 走查。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给投标方案画系统架构图，给 ai-radar 画抓取到推送的流程图。"
+    }
+   ],
+   "install": "`npx -y skills@latest add https://archify.si --skill archify --agent claude-code --global --copy --yes`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "npx 安装执行远程代码，会开本地预览服务",
+   "safety_note": "安装用 `npx -y` 拉包运行，预览命令监听 127.0.0.1，更新提醒会联网（只暴露 IP 和时间）。SKILL.md 正文没读到。防范：先读 llms.txt 再装，设 `ARCHIFY_UPDATE_CHECK_DISABLED=1`。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案里的系统架构图",
+     "ai-radar 抓取到推送的流程图",
+     "汇报 PPT 里的时序图"
+    ],
+    "how": [
+     "10 种图：架构、时序、ERD、数据流等",
+     "先出 JSON 校验再出自包含 HTML",
+     "支持 PR 走查和架构诊断"
+    ],
+    "example": "对 Claude 说：用 archify 把 ai-radar 的 fetch→写日报→推飞书画成工作流图",
+    "effect": [
+     {
+      "text": "README 称成品是离线可看的单文件 HTML，当前 v3.5.0",
+      "url": "https://github.com/tt-a1i/archify"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "先读 llms.txt 确认安装内容",
+     "运行 npx 安装命令，agent 选 claude-code",
+     "在 Claude Code 里让它给 ai-radar 画一张流程图",
+     "设 ARCHIFY_UPDATE_CHECK_DISABLED=1 关更新检查"
+    ],
+    "fit": "替换手画汇报 PPT 里架构图的步骤，ai-radar 的 README 也可直接放一张流程图。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/archify-readme-hero.png",
+    "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/explainer-tls-en.png",
+    "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/archify-demo-reach.png",
+    "https://raw.githubusercontent.com/tt-a1i/archify/HEAD/docs/assets/archify-demo-route.png"
+   ],
+   "id": "S25"
+  },
+  {
+   "name": "Understand Anything 代码图谱",
+   "url": "https://github.com/KnowifyLab/Understand-Anything",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找"
+   ],
+   "repo": "KnowifyLab/Understand-Anything",
+   "stars_total": 98669,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2027-01-01",
+    "change": "Skills 话题推荐",
+    "from": "2027-01-01-S03"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "把代码库或文档变成能点能搜能问的知识图谱",
+   "what": "Claude Code 插件：把任意代码库、知识库或文档分析成可交互的知识图谱，能搜索、点开、提问，适合接手 20 万行的陌生项目。也支持 Codex、Cursor 等。有 9.8 万星。另有云版（每月 5 美元起）可以分享图谱链接，本地用免费。用来读别人的开源项目、理清 ai-radar 的结构。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "打开陌生的开源仓库，先看图谱再决定值不值得装"
+    },
+    {
+     "area": "科技",
+     "how": "梳理 ai-radar 的脚本之间怎么调用"
+    }
+   ],
+   "install": "/plugin marketplace add KnowifyLab/Understand-Anything",
+   "setup": "`/plugin marketplace add KnowifyLab/Understand-Anything` 然后 `/plugin install understand-anything`",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "project": "ai-radar 日报",
+   "images": [
+    "https://raw.githubusercontent.com/KnowifyLab/Understand-Anything/HEAD/assets/hero.png"
+   ],
+   "id": "S26"
+  },
+  {
+   "name": "last30days",
+   "url": "https://github.com/mvanhorn/last30days-skill",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "mvanhorn/last30days-skill",
+   "stars_total": 89340,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "创业",
+   "repeat": {
+    "first": "2026-10-27",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-23-S02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "一个话题，搜 Reddit、HN、YouTube 近 30 天讨论",
+   "what": "并行搜 Reddit、X、YouTube、HN 等来源近 30 天内容，按互动量排序，合成一份带引用的简报。Reddit、HN、GitHub 不要密钥。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "做外贸选品或行业调研，看海外圈子最近在聊什么"
+    },
+    {
+     "area": "宣传",
+     "how": "找海外社媒选题和热词"
+    }
+   ],
+   "install": "`/plugin marketplace add mvanhorn/last30days-skill`，再 `/plugin install last30days`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "要多个平台密钥，会写本地文件和 Stop 钩子",
+   "safety_note": "可选接 X、TikTok 等密钥，配置存在 `~/.config/last30days/.env`，简报写入 `~/Documents/Last30Days/`，还装了 Stop 钩子自动存档。防范：只配用到的密钥，设 `LAST30DAYS_AUTO_CAPTURE=off` 关掉自动存档。",
+   "images": [
+    "https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/media/pr-assets/last30days-ad.gif"
+   ],
+   "id": "S27"
+  },
+  {
+   "name": "humanizer（去 AI 味）",
+   "url": "https://github.com/blader/humanizer",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "HelloGitHub",
+    "按方向找"
+   ],
+   "repo": "blader/humanizer",
+   "stars_total": 86538,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-10-15",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-26-S01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "把 AI 腔的英文改得像真人写的",
+   "what": "纯 Markdown 的 Skill，按 Wikipedia「AI 写作特征」清单逐条改写英文：去套话、去破折号、贴合读者语气。粘贴草稿说一句 Humanize this 即可。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "商务英语口播稿写完过一遍，去掉 AI 腔再进剪辑"
+    },
+    {
+     "area": "创业",
+     "how": "外贸开发信和官网英文文案改得不像模板"
+    }
+   ],
+   "install": "`npx skills add blader/humanizer`",
+   "works_with": "两者",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：写稿后去 AI 腔",
+     "外贸官网英文页面润色",
+     "投标方案英文摘要"
+    ],
+    "how": [
+     "按 20 多条 AI 写作特征清单改写英文",
+     "只改文字，不联网不执行命令"
+    ],
+    "example": "对 Claude 说：Humanize this: We're excited to announce…（后面贴草稿）",
+    "effect": [
+     {
+      "text": "README 给出改写前后对照，例如把 Undo Send 公告压成两句平实的话",
+      "url": "https://github.com/blader/humanizer"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node 22 以上（npx）",
+     "where": "他 Mac 的 Claude Code",
+     "cost": "免费"
+    },
+    "steps": [
+     "运行 `npx skills add blader/humanizer`",
+     "在 Claude Code 里贴一段口播稿，说 Humanize this",
+     "对比改前改后，留下满意的版本"
+    ],
+    "fit": "接在商务英语口播的写稿之后、剪辑之前，替换手工去 AI 腔这一步。只管英文，中文稿不适用。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://opengraph.githubassets.com/1/blader/humanizer"
+   ],
+   "id": "S28"
+  },
+  {
+   "name": "marketingskills（营销技能包）",
+   "url": "https://github.com/coreyhaines31/marketingskills",
+   "on": [
+    "Skills 话题",
+    "skills.sh 总榜",
+    "按方向找"
+   ],
+   "repo": "coreyhaines31/marketingskills",
+   "stars_total": 70581,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "installs": 305700,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-10-15",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-23-S01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "SEO、文案、冷邮件一整套营销 Skill",
+   "what": "一组 markdown 营销 Skill：SEO 审计、AI 搜索可见度、程序化 SEO、文案润色、冷邮件、转化优化、定价等，装进 Claude Code 后按任务调用。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸官网用 seo-audit、ai-seo 查问题，再用 cold-email 写开发信"
+    },
+    {
+     "area": "宣传",
+     "how": "copywriting、social 写海外社媒文案"
+    }
+   ],
+   "install": "`npx skills add coreyhaines31/marketingskills -a claude-code`",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "project": "外贸官网",
+   "card": {
+    "uses": [
+     "外贸官网的 SEO 审计和结构数据检查",
+     "外贸官网的多语言文案润色",
+     "给外贸开发信起草多版冷邮件"
+    ],
+    "how": [
+     "seo-audit、ai-seo、schema、site-architecture 覆盖搜索和 AI 搜索可见度",
+     "copywriting、copy-editing、cold-email 管文案和邮件",
+     "cro、pricing、launch 管转化和上线"
+    ],
+    "example": "对 Claude 说：「用 seo-audit 检查 example.com 首页和产品页，列出前 5 个要改的」",
+    "effect": [
+     {
+      "text": "README 列出约 50 个技能，分 SEO、文案、转化、投放、增长几类",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "在 Mac 终端运行 `npx skills add coreyhaines31/marketingskills -a claude-code`",
+     "打开 Claude Code，确认技能列表里有 seo-audit",
+     "对 Claude 说上面的示例，看审计结果是否有用"
+    ],
+    "fit": "接到外贸官网：先跑 seo-audit 和 ai-seo 出改进清单，再用 copywriting 改产品页；不用另找 SEO 工具。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://opengraph.githubassets.com/1/coreyhaines31/marketingskills"
+   ],
+   "id": "S29"
+  },
+  {
+   "name": "nuwa-skill",
+   "url": "https://github.com/alchaincyf/nuwa-skill",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "alchaincyf/nuwa-skill",
+   "stars_total": 41750,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "创业",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-31-S15"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "输入一个名字，让 Claude 学会这个人的思维方式的 Skill",
+   "what": "女娲.skill 会研究一个人（如 Paul Graham、芒格、费曼），提炼他的心智模型、决策习惯和表达风格，做成一个可调用的 Skill，之后让 Claude 按这个人的思路给你的方案提意见。4 万星，仓库里已有现成的创业者人物 Skill。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "让 Paul Graham 风格的 Skill 审一遍产品和定价想法"
+    },
+    {
+     "area": "宣传",
+     "how": "学习某位写作者的表达方式再改稿"
+    }
+   ],
+   "install": "git clone https://github.com/alchaincyf/nuwa-skill ~/.claude/skills/nuwa-skill",
+   "setup": "`npx skills add` 安装，或把 SKILL.md 直接粘进对话",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "images": [
+    "https://raw.githubusercontent.com/alchaincyf/fanbox/master/assets/promo-banner.jpg"
+   ],
+   "id": "S30"
+  },
+  {
+   "name": "alirezarezvani/claude-skills（marketing-skill）",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "alirezarezvani/claude-skills",
+   "stars_total": 31842,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "创业",
+   "repeat": {
+    "first": "2026-11-04",
+    "change": "Skills 话题推荐",
+    "from": "2027-01-01-S18"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "449 个跨行业 Skill 大全",
+   "what": "一个很大的 Skill 和插件合集：工程、产品、营销、合规、财务、高管顾问、业务运营、商务等，另有 120 多个代理和 800 多个标准库 Python 脚本，兼容 Claude Code、Codex、Cursor 等 13 种工具，并公布每个 Skill 能否被自然语言触发的测试结果。数量大，质量参差，只挑需要的装，别整包装。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "挑营销、商务类 Skill 辅助写开发信和产品方案"
+    },
+    {
+     "area": "工作",
+     "how": "挑合规、财务类 Skill 检查合同和报价"
+    }
+   ],
+   "install": "/plugin marketplace add alirezarezvani/claude-skills",
+   "setup": "`/plugin marketplace add alirezarezvani/claude-skills`，再按分类单装",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "数量大，每个都要自己看",
+   "safety_note": "结论：只装用得上的，别全装。依据：449 个 Skill 来源合一，没法逐个审，可能含会执行脚本的部分。防范：每次只装一个类别，装前看 SKILL.md，别给多余权限。",
+   "images": [
+    "https://opengraph.githubassets.com/1/alirezarezvani/claude-skills"
+   ],
+   "id": "S31"
+  },
+  {
+   "name": "video-shotcraft",
+   "url": "https://github.com/Vincentwei1021/video-shotcraft",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "Vincentwei1021/video-shotcraft",
+   "stars_total": 30272,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-12-25",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-25-S02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "用你的截图和文案，让 Claude 做产品宣传片",
+   "what": "Claude Code 和 Codex 的 Skill，不是视频模型：从 124 张镜头配方卡里选，排分镜，用 Remotion 渲染 1080p MP4，可导出剪映草稿。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网产品做 30 秒宣传片，素材用现成截图和文案"
+    },
+    {
+     "area": "工作",
+     "how": "商务英语口播的片头片尾、转场可借配方卡"
+    }
+   ],
+   "install": "`npx skills add Vincentwei1021/video-shotcraft`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "要装 Node、ffmpeg，截图脚本会装 puppeteer",
+   "safety_note": "只看了 README，未读 SKILL.md。会执行本地命令渲染并按需装 puppeteer。防范：先在单独目录试，别让它读到含密钥的文件夹。",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频的片头、字幕动效",
+     "外贸官网产品的 30 秒宣传片",
+     "ai-radar 日报的周报短视频封面（推断）"
+    ],
+    "how": [
+     "从 124 张配方卡里按分镜选镜头，用 Remotion 渲染",
+     "自带 Motion Workbench 浏览器编辑器，改文案和时间",
+     "可导出剪映（CapCut 国内版）草稿"
+    ],
+    "example": "对 Claude 说：用 video-shotcraft 把这 5 张产品截图做成 30 秒宣传片",
+    "effect": [
+     {
+      "text": "README 说明输出 1920×1080、30fps MP4，带音乐和音效，镜头是可编辑的 React 组件",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Node、npm、ffmpeg；节拍分析要 uv；截图要 puppeteer",
+     "where": "他 Mac（README 说在 macOS 上测过）",
+     "cost": "免费"
+    },
+    "steps": [
+     "装 Node、ffmpeg",
+     "`npx skills add Vincentwei1021/video-shotcraft`",
+     "把产品截图和文案放进一个新目录",
+     "对 Claude 说上面的示例，首次渲染会下载 Chrome",
+     "打开 Motion Workbench 微调后导出 MP4"
+    ],
+    "fit": "换掉口播视频里手工做片头和转场的那步，需要剪映草稿时可直接导出。只做宣传片类，不做口播剪辑本身。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/assets/readme/examples/opening.webp",
+    "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/assets/readme/examples/camera.webp",
+    "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/assets/readme/examples/transition.webp",
+    "https://raw.githubusercontent.com/Vincentwei1021/video-shotcraft/HEAD/assets/readme/examples/typography.webp"
+   ],
+   "id": "S32"
+  },
+  {
+   "name": "planning-with-files",
+   "url": "https://github.com/OthmanAdi/planning-with-files",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "OthmanAdi/planning-with-files",
+   "stars_total": 28920,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-16",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-30-S07"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "用三个 Markdown 文件让 AI 重置或崩溃后还能接着干",
+   "what": "一个规划 Skill：把目标、纠正和测试结果存进三个 Markdown 文件，Claude Code 等在上下文重置、崩溃或交接后能接着做同一任务，避免忘了需求还说完成了。可选的验证守卫会提示缺失或过期的检查。MIT。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "改 ai-radar 脚本这类多步任务时，不怕 /clear 后丢上下文",
+     "project": "ai-radar 日报"
+    },
+    {
+     "area": "科技",
+     "how": "学习长任务的记录方式"
+    }
+   ],
+   "install": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g",
+   "setup": "一条命令全局安装",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "images": [
+    "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/HEAD/media/pwf-winter.webp",
+    "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/HEAD/media/pwf-context-story-v1.gif"
+   ],
+   "id": "S33"
+  },
+  {
+   "name": "cinetic",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "on": [
+    "GitHub 周榜",
+    "IT咖啡馆",
+    "AI LABS",
+    "HelloGitHub",
+    "GitHub 月榜",
+    "按方向找"
+   ],
+   "repo": "Leonxlnx/cinetic",
+   "stars_total": 17339,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-12-26",
+    "change": "本周 +4,689 星",
+    "from": "2026-12-26-S02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "让 Claude 用代码做产品发布短片",
+   "what": "动效设计 Skill：给一份发布、功能演示的简报，agent 写脚本、做动画、对音乐、检查导出，产出视频和可改的代码。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网和 ai-radar 做 30 秒产品演示片"
+    }
+   ],
+   "install": "`npx skills add Leonxlnx/cinetic --skill cinetic-studio`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "建仓不到 3 个月，会写文件渲染视频",
+   "safety_note": "未逐行读 SKILL.md，只看了 README。会在本地生成并渲染代码、写导出文件。防范：先在空目录试，不放凭证，看过脚本再跑渲染。",
+   "images": [
+    "https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.gif"
+   ],
+   "id": "S34"
+  },
+  {
+   "name": "youtube-agent-skill",
+   "url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "repo": "Jakeschincariol/youtube-agent-skill",
+   "stars_total": 12943,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "在榜第 2 天，本周 +1,369 星",
+    "from": "2026-12-31-S02"
+   },
+   "need": "社媒内容",
+   "brief": "11 个管 YouTube 频道的脚本和标题 Skill",
+   "what": "免费 MIT 的 Claude Skill 合集：按 21 种开场公式写脚本并给开场打分，标题和缩略图一起检查，从逐字稿生成剪辑清单，找出观众流失点，剪 Shorts。不用密钥，不用注册。对做商务英语口播的他可以直接套用。已 105 天没提交，但够用。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "写口播脚本、标题和缩略图时先让它检查"
+    },
+    {
+     "area": "创业",
+     "how": "用留存分析优化商务英语视频"
+    }
+   ],
+   "install": "git clone https://github.com/jakeschincariol/youtube-agent-skill ~/.claude/skills/youtube-agent-skill",
+   "setup": "放进 `~/.claude/skills/` 即可，无需密钥",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "images": [
+    "https://opengraph.githubassets.com/1/Jakeschincariol/youtube-agent-skill"
+   ],
+   "id": "S35"
+  },
+  {
+   "name": "linkedin-skills",
+   "url": "https://github.com/sergebulaev/linkedin-skills",
+   "on": [
+    "GitHub 周榜",
+    "按方向找"
+   ],
+   "repo": "sergebulaev/linkedin-skills",
+   "stars_total": 9954,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-12-27",
+    "change": "在榜第 4 天，本周 +2,947 星",
+    "from": "2026-12-27-S01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "12 个 LinkedIn 发帖评论 Skills，发前要你确认",
+   "what": "12 个 Claude Code / Codex 技能：按你的口吻写 LinkedIn 帖子、评论和回复，去掉 AI 腔，**发布前等你批准**。同一作者另有 X、Instagram、YouTube 等平台的同类包。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给外贸官网和商务英语口播做海外 LinkedIn 内容，批量出草稿再人工发"
+    },
+    {
+     "area": "创业",
+     "how": "写触达海外买家的 LinkedIn 评论和私信草稿，替代手写"
+    }
+   ],
+   "install": "按仓库 README 把 skills 目录放进 `~/.claude/skills/`（我只读了 README，没核对具体命令）",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "涉及社媒账号，未读 SKILL.md",
+   "safety_note": "README 称发布前等你批准，但我没读 SKILL.md 核实是否执行脚本或读写账号。防范：只用生成草稿功能，不给账号凭证，手动复制发布。",
+   "images": [
+    "https://raw.githubusercontent.com/sergebulaev/linkedin-skills/HEAD/assets/linkedin-skills-hero.png"
+   ],
+   "id": "S36"
+  },
+  {
+   "name": "艺术动画 Skill（huashu-art-motion）",
+   "url": "https://github.com/alchaincyf/huashu-art-motion",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "alchaincyf/huashu-art-motion",
+   "stars_total": 9386,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2027-01-01",
+    "change": "Skills 话题推荐",
+    "from": "2027-01-01-S07"
+   },
+   "need": "设计演示",
+   "brief": "让 AI 把艺术风格写成会动的画，有 36 种风格",
+   "what": "花叔的艺术动画 Skill：36 种艺术风格、9 种解说语法、8 种参数化片段，还有口播整片的参考代码，让 Claude 用代码把画动起来（如把自己做成像素主角跑完一关）。作者提醒只认 alchaincyf 这个账号的仓库，别的同名 Skill 没核对过。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "口播视频里需要讲解动画和封面动效时用"
+    },
+    {
+     "area": "创业",
+     "how": "产品介绍做有风格的动态示意图"
+    }
+   ],
+   "install": "npx skills add alchaincyf/huashu-art-motion",
+   "setup": "`npx skills add alchaincyf/huashu-art-motion`",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "project": "商务英语口播视频",
+   "images": [
+    "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/HEAD/assets/showcase/hero.png",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/HEAD/assets/showcase/mario-claude.gif",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/HEAD/assets/showcase/mario-combo.gif",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-art-motion/HEAD/assets/showcase/mario-pipe.gif"
+   ],
+   "id": "S37"
+  },
+  {
+   "name": "remotion-best-practices",
+   "url": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "repo": "remotion-dev/skills",
+   "installs": 1200000,
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-10-18",
+    "change": "skills.sh 总榜推荐",
+    "from": "2026-12-30-S23"
+   },
+   "need": "社媒内容",
+   "brief": "Remotion 官方 Skill，让 AI 用代码生成和渲染视频",
+   "what": "Remotion 官方 Agent Skills：让代理用网页技术把视频当代码来做，支持设计系统、批量渲染等。最常用的 remotion-best-practices 安装量约 120 万。适合需要批量产出带动画的宣传片段的人。仓库没有许可证，只能参考。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给口播视频批量加动画字幕和片头",
+     "project": "商务英语口播视频"
+    }
+   ],
+   "install": "npx skills add remotion-dev/skills --skill remotion-best-practices -a claude-code",
+   "setup": "一条命令装 Skill，项目里要有 Remotion 环境（Node）",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "images": [
+    "https://opengraph.githubassets.com/1/remotion-dev/skills"
+   ],
+   "id": "S38"
+  },
+  {
+   "name": "web-design-guidelines",
+   "url": "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "repo": "vercel-labs/agent-skills",
+   "installs": 1000000,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-11-05",
+    "change": "skills.sh 总榜推荐",
+    "from": "2027-01-01-S06"
+   },
+   "need": "建站",
+   "brief": "Vercel 官方 Skills 合集",
+   "what": "Vercel 官方出的一批 Skill：web-design-guidelines 按网页界面准则审查你的 UI 和无障碍；vercel-react-best-practices 是 React 写法规范；vercel-optimize 审计 Vercel 项目的成本、缓存、函数用量。skills.sh 上安装量达百万级。仓库没有标明许可证，商用前确认。适合 Claude 做网站后自检。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "让 Claude 做完外贸官网后，按准则自检界面和无障碍问题"
+    },
+    {
+     "area": "工作",
+     "how": "网站部署在 Vercel 时，审计成本和缓存"
+    }
+   ],
+   "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
+   "setup": "`npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code`",
+   "works_with": "Claude Code",
+   "safety": "绿",
+   "project": "外贸官网",
+   "images": [
+    "https://www.skills.sh/vercel-labs/agent-skills/opengraph-image?195d45ea74f8736c"
+   ],
+   "id": "S39"
+  },
+  {
+   "name": "playwright-cli",
+   "url": "https://skills.sh/microsoft/playwright-cli/playwright-cli",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "repo": "microsoft/playwright-cli",
+   "installs": 255000,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "skills.sh 总榜推荐",
+    "from": "2026-12-31-S08"
+   },
+   "need": "自动化",
+   "brief": "微软出的省 token 浏览器操作命令行",
+   "what": "Playwright CLI 把录制和生成 Playwright 代码、查看选择器、截图这些常用动作做成命令行，并附 Skill。微软说对编程代理来说 CLI 比 MCP 更省 token。skills.sh 上累计安装 25 万次。用来让 Claude 自动测试外贸官网表单、截图。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude 自动测试外贸官网的询盘表单并截图"
+    },
+    {
+     "area": "科技",
+     "how": "给 ai-radar 网站做页面自动检查"
+    }
+   ],
+   "install": "npx skills add microsoft/playwright-cli --skill playwright-cli -a claude-code",
+   "setup": "`npx skills add microsoft/playwright-cli --skill playwright-cli -a claude-code`",
+   "works_with": "Claude Code",
+   "license": "Apache-2.0",
+   "safety": "绿",
+   "project": "外贸官网",
+   "images": [
+    "https://github.com/user-attachments/assets/99df739d-106a-4520-b004-bb315db41da7"
+   ],
+   "id": "S40"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Publii（桌面版静态建站）",
+   "url": "https://github.com/GetPublii/Publii",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "GetPublii/Publii",
+   "stars_total": 7468,
+   "license": "GPL-3.0",
+   "license_tier": "能托管来卖",
+   "need": "建站",
+   "brief": "像 WordPress 一样点着用、生成纯静态站的桌面建站软件",
+   "what": "装在 Mac、Windows、Linux 上的静态网站 CMS：界面像 WordPress，写文章、选主题、调设置，点发布就生成纯静态页面传到服务器，速度快、没有服务器安全问题，内置 SEO 选项和隐私友好设计。适合不想折腾代码的外贸官网、博客。GPL-3.0，历史 8 年以上。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "快速搭外贸产品站或博客，静态页面利于谷歌收录"
+    },
+    {
+     "area": "宣传",
+     "how": "做品牌内容站，发布到 Cloudflare Pages 等托管"
+    }
+   ],
+   "safety": "绿",
+   "setup": "下载 Mac 版安装，选主题，配置发布到托管服务",
+   "images": [
+    "https://getpublii.com/assets/images/publii-cms.webp"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "value": "高",
+   "try_it": {
+    "site": "https://getpublii.com"
+   },
+   "id": "G01"
+  },
+  {
+   "name": "Vein（Mac 本地极速转写）",
+   "url": "https://github.com/AidenGeunGeun/Vein",
+   "on": [
+    "按方向找",
+    "Github Awesome"
+   ],
+   "repo": "AidenGeunGeun/Vein",
+   "stars_total": 123,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 123,
+   "need": "文档会议",
+   "brief": "在 Mac 上几秒转写一小时录音、数据不出本机的转写软件",
+   "what": "Mac 专用转写软件：给它课程录音、电话或语音备忘，或直接录音，几秒内转成带时间戳的 Markdown 文字稿存在 `~/Vein`，可搜索并边听边对文字。声称 55 分钟课程 10 秒转完，全程离线。要 Apple Silicon 和很新的 macOS，首次启动下载 3.8–4.2GB 模型。MIT 许可证，建仓才 7 天。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "会议录音转文字，再让 Claude 写纪要"
+    },
+    {
+     "area": "生活",
+     "how": "英语课、播客录音转文字方便复习"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓 7 天，要下载大模型",
+   "safety_note": "结论：先用不涉密录音试。依据：仓库仅 7 天、123 星，主张数据不出本机但未核实。防范：首次断网验证是否真离线，从官方 Release 下载。",
+   "setup": "`brew install --cask aidengeungeun/tap/vein`，首次下模型",
+   "images": [
+    "https://raw.githubusercontent.com/AidenGeunGeun/Vein/HEAD/docs/pictures/window-light.webp",
+    "https://raw.githubusercontent.com/AidenGeunGeun/Vein/HEAD/docs/pictures/speed-light.png",
+    "https://raw.githubusercontent.com/AidenGeunGeun/Vein/HEAD/docs/pictures/accuracy-light.png",
+    "https://raw.githubusercontent.com/AidenGeunGeun/Vein/HEAD/docs/pictures/banner-light.png"
+   ],
+   "why_today": "7 天 +123 星",
+   "value": "高",
+   "try_it": {
+    "mac": {
+     "name": "Vein.dmg",
+     "url": "https://github.com/AidenGeunGeun/Vein/releases/download/v0.2.2/Vein.dmg",
+     "mb": 7
+    }
+   },
+   "id": "G02"
+  },
+  {
+   "name": "SayIt（开源语音输入法）",
+   "url": "https://github.com/crosswk/SayIt",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "crosswk/SayIt",
+   "stars_total": 639,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "need": "AI 助手和 Skills",
+   "brief": "按快捷键说话、自动整理后输入到光标的开源语音输入法",
+   "what": "免费开源的 AI 语音输入法，支持 Mac 和 Windows，Typeless、Wispr Flow 的开源替代。按一下快捷键说话，口头禅和改口会被自动整理，文字直接落在光标处，在 Claude Code、微信、邮件里写法还能自动切换。可用本地模型，也可填自己的 API 密钥。AGPL 许可证。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "对 Claude Code 直接口述需求，比打字快（示例 22 秒对 75 秒）"
+    },
+    {
+     "area": "生活",
+     "how": "微信、邮件里口述回复，按当前软件自动调整语气"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要麦克风和辅助功能权限",
+   "safety_note": "结论：可用。依据：需要麦克风、辅助功能权限，语音会发给你配置的云服务；数据可存本地。防范：敏感内容用本地模型，不填不信任的接口。",
+   "setup": "下载 Mac 客户端安装；填自己的语音和 AI 密钥，或下本地模型",
+   "images": [
+    "https://raw.githubusercontent.com/crosswk/SayIt/HEAD/docs/images/readme/hero-zh.webp",
+    "https://raw.githubusercontent.com/crosswk/SayIt/HEAD/docs/images/readme/race-zh.webp",
+    "https://raw.githubusercontent.com/crosswk/SayIt/HEAD/docs/images/readme/rules-zh.webp",
+    "https://raw.githubusercontent.com/crosswk/SayIt/HEAD/docs/images/readme/context-zh.webp"
+   ],
+   "why_today": "新项目，建仓 238 天",
+   "value": "高",
+   "try_it": {
+    "site": "https://sayitapp.site",
+    "mac": {
+     "name": "SayIt_0.3.1_arm64.dmg",
+     "url": "https://github.com/crosswk/SayIt/releases/download/v0.3.1/SayIt_0.3.1_arm64.dmg",
+     "mb": 13
+    }
+   },
+   "id": "G03"
+  },
+  {
+   "name": "awesome-n8n-templates（n8n 模板库）",
+   "url": "https://github.com/enescingoz/awesome-n8n-templates",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "enescingoz/awesome-n8n-templates",
+   "stars_total": 27073,
+   "license": "NOASSERTION",
+   "need": "自动化",
+   "brief": "655 个可直接导入 n8n 的免费自动化流程模板",
+   "what": "按 17 个类别整理的 n8n 工作流模板，JSON 下载后导入自己的 n8n 就能用：比如用 AI 给 Gmail 邮件打标签、导入表格前查重复、把 RSS 摘要推到 Telegram。可按服务名搜索，并标了触发方式和要配的账号。没有许可证文件，部分模板要付费服务或自建 n8n，README 里有推广链接。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "挑邮件分类、表格查重模板，给投标和询盘流程省手工"
+    },
+    {
+     "area": "宣传",
+     "how": "找社媒发布、RSS 推送模板，接到自己的多平台发布"
+    }
+   ],
+   "safety": "绿",
+   "setup": "有 n8n 就下载 JSON 导入，再填各服务账号",
+   "images": [
+    "https://raw.githubusercontent.com/enescingoz/awesome-n8n-templates/HEAD/img/n8n.png"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "value": "高",
+   "try_it": {
+    "site": "https://n8n.partnerlinks.io/h1pwwf5m4toe"
+   },
+   "id": "G04"
+  },
+  {
+   "name": "RetainPDF（保留排版的 PDF 翻译）",
+   "url": "https://github.com/wxyhgk/retain-pdf",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "wxyhgk/retain-pdf",
+   "stars_total": 2821,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "文档会议",
+   "brief": "翻译 PDF 时保留公式、表格和版面的工具",
+   "what": "把 PDF 翻成另一种语言，同时保留原来的排版、公式、表格，代码不会被误翻，扫描件也行，还能原文译文左右对照阅读、导出 Markdown。自带文档库管理论文和图书。提供 API 可自动化。MIT 许可证，成立 279 天，按它自己的对比强于 PDFMathTranslate（自评）。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "把海外客户的英文规格书、合同翻成中文对照读"
+    },
+    {
+     "area": "生活",
+     "how": "读英文论文和电子书，排版不乱"
+    }
+   ],
+   "safety": "绿",
+   "setup": "按 README 快速开始，需配翻译模型密钥",
+   "images": [
+    "https://raw.githubusercontent.com/wxyhgk/retain-pdf/HEAD/resources/brand/readme-gallery/product/library.png",
+    "https://raw.githubusercontent.com/wxyhgk/retain-pdf/HEAD/resources/brand/readme-gallery/product/side-by-side-reader.png",
+    "https://raw.githubusercontent.com/wxyhgk/retain-pdf/HEAD/resources/brand/readme-gallery/product/markdown-reader.png",
+    "https://raw.githubusercontent.com/wxyhgk/retain-pdf/HEAD/resources/brand/readme-gallery/translation-examples.webp"
+   ],
+   "why_today": "新项目，建仓 279 天",
+   "value": "高",
+   "try_it": {
+    "mac": {
+     "name": "RetainPDF-Mac-2026.12.26.dmg",
+     "url": "https://github.com/wxyhgk/retain-pdf/releases/download/v2026.12.26/RetainPDF-Mac-2026.12.26.dmg",
+     "mb": 301
+    }
+   },
+   "id": "G05"
+  },
+  {
+   "name": "AI Hunter（外贸客户挖掘）",
+   "url": "https://github.com/xiongQvQ/AI_Find_Customer",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "xiongQvQ/AI_Find_Customer",
+   "stars_total": 229,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "外贸获客",
+   "brief": "给官网和目标市场，自动找客户公司和联系方式的外贸工具",
+   "what": "面向外贸和 B2B 的开源获客系统：你给公司官网、产品文档或产品关键词，再指定目标市场，它用多个 AI 代理自动理解你的公司、生成搜索词、搜网页、提取线索、找联系方式。后端 FastAPI 加 LangGraph，前端 React，模型可配。MIT 许可证。作者另有付费定制服务，不想折腾可以找他们。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网的产品找目标国家的买家公司和邮箱"
+    },
+    {
+     "area": "创业",
+     "how": "按关键词批量找线索，再交给开发信流程"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要多个 API 密钥，抓取联系方式有合规风险",
+   "safety_note": "结论：可试。依据：需模型和搜索接口密钥，会抓取并整理联系方式。防范：遵守目标国隐私和反垃圾邮件规定，密钥放 .env 不提交。",
+   "setup": "Python 装依赖，前后端各起一个服务，填模型和搜索密钥",
+   "images": [
+    "https://opengraph.githubassets.com/1/xiongQvQ/AI_Find_Customer"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "value": "高",
+   "try_it": {
+    "site": "https://b2binsights.io/"
+   },
+   "id": "G06"
+  },
+  {
+   "name": "OpnForm（开源表单）",
+   "url": "https://github.com/OpnForm/OpnForm",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "OpnForm/OpnForm",
+   "stars_total": 4105,
+   "license": "NOASSERTION",
+   "need": "建站",
+   "brief": "可嵌入网页的开源表单和问卷搭建器",
+   "what": "开源的表单搭建工具，无代码拖拽做询盘表单、问卷、报名表，官方有云版，也可自己部署（PHP 和 Node）。GitHub 没认出许可证，商用前去看 LICENSE 原文。自部署步骤偏复杂，直接用云版更省事。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网做询盘表单，提交后通知到邮箱"
+    },
+    {
+     "area": "工作",
+     "how": "做内部收集表和客户调研问卷"
+    }
+   ],
+   "project": "外贸官网",
+   "safety": "绿",
+   "setup": "用官方云版注册即可，自部署需 PHP 8.3 和 Node",
+   "card": {
+    "uses": [
+     "外贸官网的询盘表单，提交后通知邮箱",
+     "投标和客户调研的问卷收集"
+    ],
+    "how": [
+     "无代码拖拽搭表单并嵌入网页",
+     "官方云版开箱即用，也可自部署"
+    ],
+    "example": "在云版新建表单，加姓名、邮箱、产品需求三个字段，复制嵌入代码贴到官网页面",
+    "effect": [
+     {
+      "text": "README 说明云版含支持、备份、升级，并给出云版与自托管的对比",
+      "url": "https://github.com/opnform/opnform"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "云版无需安装；自部署要 PHP 8.3、Node",
+     "where": "官方云、VPS",
+     "cost": "云版按套餐付费，价格见官网；自部署免费"
+    },
+    "steps": [
+     "注册官方云版",
+     "新建表单，加询盘所需字段",
+     "设置提交后邮件通知",
+     "复制嵌入代码贴进外贸官网"
+    ],
+    "fit": "给外贸官网补上询盘表单，替掉手写后端或付费表单服务。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/OpnForm/OpnForm/main/client/public/img/social-preview.jpg"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://opnform.com"
+   },
+   "id": "G07"
+  },
+  {
+   "name": "OpenMontage（AI 视频制作）",
+   "url": "https://github.com/OpenMontageInc/OpenMontage",
+   "on": [
+    "Github Awesome"
+   ],
+   "repo": "OpenMontageInc/OpenMontage",
+   "stars_total": 92524,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "stars_7d": 1488,
+   "brief": "用自然语言让 AI 代理从脚本到剪辑渲染做出完整视频",
+   "what": "开源的视频制作系统：用大白话告诉 AI 代理要什么视频，它负责调研、写脚本、生成素材、配音、剪辑到最终渲染，可下载桌面版 Studio，也可在命令行里自己搭。需要 FFmpeg、Python 环境和各家模型密钥。AGPL-3.0，9 万多星。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给商务英语口播视频做出片前的脚本加配音草稿"
+    },
+    {
+     "area": "宣传",
+     "how": "给海外推广做产品介绍视频"
+    }
+   ],
+   "project": "商务英语口播视频",
+   "safety": "黄",
+   "risk_brief": "要多个生成服务密钥，会产生费用",
+   "safety_note": "结论：可试。依据：需接多家模型和语音服务，调用会计费。防范：每个密钥设额度上限，素材放在专用文件夹。",
+   "setup": "`brew install ffmpeg`，装 Python 依赖，配模型密钥",
+   "card": {
+    "uses": [
+     "商务英语口播视频：从脚本、配音到剪辑渲染由代理一条龙出草稿",
+     "给外贸官网和海外投放做产品介绍视频"
+    ],
+    "how": [
+     "用大白话提需求，代理负责调研、写脚本、生成素材、配音",
+     "剪辑并渲染成片，可下载 Studio 桌面版或用命令行自己搭"
+    ],
+    "example": "对 Claude Code 说：做一条 60 秒的商务英语口播，主题是询盘回复礼仪，配英文配音和字幕",
+    "effect": [
+     {
+      "text": "README 称是首个开源的代理式视频制作系统，覆盖脚本、动画、配音、剪辑和最终渲染",
+      "url": "https://github.com/openmontageinc/openmontage"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "FFmpeg、Python 虚拟环境、各家模型或语音服务密钥",
+     "where": "他 Mac",
+     "cost": "按所用模型和语音服务计费，具体未知"
+    },
+    "steps": [
+     "`brew install ffmpeg` 装 FFmpeg",
+     "克隆仓库，建 Python 虚拟环境并装依赖（README 给了命令）",
+     "配置模型和语音服务密钥",
+     "对代理说出视频需求，先出一条短样片检查成本"
+    ],
+    "fit": "接在商务英语口播视频的写稿和剪辑环节，替掉手动写稿加 FFmpeg 剪辑，先出草稿再人工精修。",
+    "reviews_note": "还没人评价"
+   },
+   "need": "设计演示",
+   "images": [
+    "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/docs/images/backlot/board-live.png",
+    "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/docs/images/backlot/storyboard.png",
+    "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/docs/images/backlot/script-gate.png",
+    "https://raw.githubusercontent.com/OpenMontageInc/OpenMontage/HEAD/docs/images/backlot/library.png"
+   ],
+   "why_today": "7 天 +1,488 星",
+   "try_it": {
+    "site": "https://openmontage.video/"
+   },
+   "id": "G08"
+  },
+  {
+   "name": "CowAgent（个人 AI 助手，可接飞书微信）",
+   "url": "https://github.com/zhayujie/CowAgent",
+   "on": [
+    "GitHub 日榜",
+    "中文日榜",
+    "按方向找"
+   ],
+   "repo": "zhayujie/CowAgent",
+   "stars_total": 48672,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_today": 35,
+   "stars_7d": 189,
+   "days_on_list": 7,
+   "need": "自动化",
+   "brief": "能接飞书、微信等渠道、会规划任务的开源个人 AI 代理",
+   "what": "开源的个人 AI 助手和代理框架，在电脑、手机和服务器上运行，能规划并主动完成任务，用工具、技能和 MCP，带长期记忆和知识库，数据存本地。支持多模型、多渠道，一行命令安装，国内渠道（飞书、微信等）支持成熟，老项目 4 年多。MIT 许可证，4.8 万星。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "接入飞书，让它定时出资料汇总并回到飞书"
+    },
+    {
+     "area": "创业",
+     "how": "接进微信或飞书群，做客户咨询的首轮答复"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会接聊天账号、执行工具",
+   "safety_note": "结论：可试。依据：代理会连飞书、微信等账号并执行工具和技能。防范：用机器人账号而非主账号，限制可用工具，不开放给陌生人。",
+   "setup": "按 README 一行命令安装，配模型和渠道密钥",
+   "images": [
+    "https://github.com/user-attachments/assets/eca9a9ec-8534-4615-9e0f-96c5ac1d10a3",
+    "https://cdn.jsdelivr.net/gh/zhayujie/cowagent-assets@main/architecture/en/architecture.jpg",
+    "https://cdn.jsdelivr.net/gh/zhayujie/cowagent-assets@main/screenshots/en/agent-team-overview.png",
+    "https://cdn.jsdelivr.net/gh/zhayujie/cowagent-assets@main/screenshots/en/web-console-chat.png"
+   ],
+   "why_today": "今日 +35 星",
+   "try_it": {
+    "site": "https://cowagent.ai",
+    "mac": {
+     "name": "CowAgent-2.3.2-arm64.dmg",
+     "url": "https://github.com/zhayujie/CowAgent/releases/download/2.3.2/CowAgent-2.3.2-arm64.dmg",
+     "mb": 221
+    }
+   },
+   "id": "G09"
+  },
+  {
+   "name": "cc-switch（一键切换 AI 接口）",
+   "url": "https://github.com/farion1231/cc-switch",
+   "on": [
+    "按方向找",
+    "Github Awesome"
+   ],
+   "repo": "farion1231/cc-switch",
+   "stars_total": 165683,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 1748,
+   "need": "AI 助手和 Skills",
+   "brief": "一处管理 Claude Code 等工具的接口、MCP 和 Skills",
+   "what": "跨平台桌面应用，一键切换 Claude Code、Codex、Gemini CLI 等工具用的 API 服务商，并在同一处管理 MCP、Skills 和提示词，不用再手改 JSON、TOML 配置。星数很高（16 万多），MIT 许可证。适合同时用多个模型或中转服务的人。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "在官方接口和中转、国内模型之间一键切换 Claude Code"
+    },
+    {
+     "area": "科技",
+     "how": "集中管理多个代理工具里的 MCP 和 Skills"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会保存你的 API 密钥",
+   "safety_note": "结论：可用。依据：要存 API 密钥并改写各工具配置。防范：只从官方站 ccswitch.io 或仓库发布页下载，认准官网。",
+   "setup": "官网 ccswitch.io 下载 Mac 客户端",
+   "images": [
+    "https://raw.githubusercontent.com/farion1231/cc-switch/HEAD/assets/release-notes/v4.0.0/main-en.png",
+    "https://raw.githubusercontent.com/farion1231/cc-switch/HEAD/assets/release-notes/v4.0.0/apps-en.png",
+    "https://raw.githubusercontent.com/farion1231/cc-switch/HEAD/assets/release-notes/v4.0.0/agg-en.png",
+    "https://raw.githubusercontent.com/farion1231/cc-switch/HEAD/assets/release-notes/v4.0.0/agg-codex-en.png"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://ccswitch.io",
+    "mac": {
+     "name": "CC-Switch-v4.0.67-macOS.dmg",
+     "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.67/CC-Switch-v4.0.67-macOS.dmg",
+     "mb": 51
+    }
+   },
+   "id": "G10"
+  },
+  {
+   "name": "SurfSense（本地 NotebookLM）",
+   "url": "https://github.com/MODSetter/SurfSense",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "MODSetter/SurfSense",
+   "stars_total": 17817,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "need": "文档会议",
+   "brief": "在自己电脑上跑、能批改合同的私有文档 AI",
+   "what": "开源的 NotebookLM 替代品，桌面应用，索引留在本机硬盘，模型本地或远程自选，不用账号。能研究、转换、编辑你的文档，演示里用修订和批注批改合同，还能从网上加来源做成网页。有 Mac（Apple Silicon）安装包。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "把投标方案、合同放进去问答，用批注批改"
+    },
+    {
+     "area": "生活",
+     "how": "私有资料做知识库，不上传云端"
+    }
+   ],
+   "safety": "绿",
+   "setup": "下载 Mac 的 dmg 安装，选本地或自己的模型",
+   "images": [
+    "https://raw.githubusercontent.com/MODSetter/SurfSense/HEAD/www/public/homepage/banner.png"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://www.surfsense.com",
+    "mac": {
+     "name": "SurfSense-arm64.dmg",
+     "url": "https://github.com/MODSetter/SurfSense/releases/download/v2.4.0/SurfSense-arm64.dmg",
+     "mb": 1080
+    }
+   },
+   "id": "G11"
+  },
+  {
+   "name": "DocuSeal（开源电子签约）",
+   "url": "https://github.com/docusealco/docuseal",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "docusealco/docuseal",
+   "stars_total": 19450,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "need": "文档会议",
+   "brief": "自己部署的开源 DocuSign 替代品，在线填表签字",
+   "what": "开源的电子签名和文档填写平台：用可视化编辑器给 PDF 加签名、日期、勾选等 12 种字段，发给多人在手机上填写签字，自动发邮件，自动给 PDF 加电子签章并可验证。文件可存本地或 S3。AGPL 许可证，有云端试用版。比同类 Documenso 部署文档更全。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸报价单、合同发给海外客户在线签字"
+    },
+    {
+     "area": "工作",
+     "how": "投标承诺书、保密协议走线上签署留底"
+    }
+   ],
+   "safety": "绿",
+   "setup": "官网云端试用，或 Docker 自部署",
+   "images": [
+    "https://github.com/user-attachments/assets/8344a341-96cf-4df3-aaae-5458a21a65b3"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://www.docuseal.com"
+   },
+   "id": "G12"
+  },
+  {
+   "name": "LibreTranslate（自建翻译接口）",
+   "url": "https://github.com/LibreTranslate/LibreTranslate",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "LibreTranslate/LibreTranslate",
+   "stars_total": 18250,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "need": "文档会议",
+   "brief": "自己部署、可离线用的免费机器翻译服务",
+   "what": "开源机器翻译 API，完全自托管，不依赖谷歌、微软，引擎是开源的 Argos Translate，可离线运行，也有网页界面试用。翻译质量比不上大厂，但免费无限量、数据不出本机。AGPL 许可证。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网批量做多语言初稿，再人工润色"
+    },
+    {
+     "area": "工作",
+     "how": "内网环境下翻译机密文档，不外传"
+    }
+   ],
+   "safety": "绿",
+   "setup": "Docker 一条命令启动，或用在线试用",
+   "images": [
+    "https://github.com/user-attachments/assets/457696b5-dbff-40ab-a18e-7bfb152c5121"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://libretranslate.com"
+   },
+   "id": "G13"
+  },
+  {
+   "name": "Relaticle（AI 能读写的 CRM）",
+   "url": "https://github.com/relaticle/relaticle",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "relaticle/relaticle",
+   "stars_total": 1993,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "need": "外贸获客",
+   "brief": "可让 Claude 通过 MCP 读写客户数据的开源 CRM",
+   "what": "开源自托管 CRM，管公司、联系人、商机、任务和笔记，自带 MCP 服务和 REST API，可让 Claude、ChatGPT 连进来搜索、新增、修改客户数据，内置 AI 助手改动需你批准。Docker 启动。AGPL 许可证，也有云端版。和传统 Krayin 相比，主打让 AI 直接操作。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸客户跟进记录放这里，让 Claude 汇总该跟谁"
+    },
+    {
+     "area": "工作",
+     "how": "用 MCP 让 Claude Code 自动登记询盘"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "客户数据会交给 AI 读写",
+   "safety_note": "结论：可用。依据：MCP 让 AI 可增删改客户数据。防范：MCP 只给读写权限不给删除，数据定期备份。",
+   "setup": "`docker compose up -d` 启动，建管理员账号",
+   "images": [
+    "https://raw.githubusercontent.com/Relaticle/relaticle/main/public/images/github-preview-light.png"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://relaticle.com"
+   },
+   "id": "G14"
+  },
+  {
+   "name": "Webstudio（开源 Webflow）",
+   "url": "https://github.com/webstudio-is/webstudio",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "webstudio-is/webstudio",
+   "stars_total": 9275,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "need": "建站",
+   "brief": "可视化拖拽建站、能接任意无头 CMS 的开源 Webflow 替代",
+   "what": "开源的可视化网页搭建平台，支持全部 CSS 属性，可连接任意无头 CMS，数据和组件归你，可用官方托管也可自己部署。比 Publii 更接近设计师工具，适合做营销落地页和多语言官网。AGPL-3.0。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "做外贸落地页，可视化改版不用写代码"
+    },
+    {
+     "area": "宣传",
+     "how": "活动页和产品专题页快速出版本"
+    }
+   ],
+   "safety": "绿",
+   "setup": "注册官方托管即可用，或按文档自部署",
+   "images": [
+    "https://raw.githubusercontent.com/webstudio-is/.github/main/assets/builder-screenshot.png"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://webstudio.is"
+   },
+   "id": "G15"
+  },
+  {
+   "name": "eSearch（截屏加离线 OCR）",
+   "url": "https://github.com/xushengfeng/eSearch",
+   "on": [
+    "按方向找",
+    "补漏"
+   ],
+   "repo": "xushengfeng/eSearch",
+   "stars_total": 7670,
+   "license": "GPL-3.0",
+   "license_tier": "能托管来卖",
+   "need": "个人效率",
+   "brief": "截图后离线识字、翻译、搜图的截屏工具",
+   "what": "一款截屏软件，支持 Windows、Linux、Mac：框选截图后可离线 OCR 识字、搜索、翻译、贴到屏幕上、以图搜图，还能录屏、滚动长截图、屏幕翻译。默认 Alt+C 呼出。Mac 暂无 Homebrew 包，需到发布页下载。GPL-3.0。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "截图里的外文或表格文字直接识别复制"
+    },
+    {
+     "area": "工作",
+     "how": "长页面滚动截图存档，贴图对照写方案"
+    }
+   ],
+   "safety": "绿",
+   "setup": "官网或发布页下载 Mac 版安装",
+   "images": [
+    "https://esearch-app.netlify.app/readme/1.webp",
+    "https://esearch-app.netlify.app/readme/8.webp",
+    "https://esearch-app.netlify.app/readme/3.webp",
+    "https://esearch-app.netlify.app/readme/4.webp"
+   ],
+   "why_today": "按方向找推荐",
+   "try_it": {
+    "site": "https://esearch-app.netlify.app/",
+    "mac": {
+     "name": "eSearch-15.8.0-darwin-arm64.dmg",
+     "url": "https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-darwin-arm64.dmg",
+     "mb": 174
+    }
+   },
+   "id": "G16"
+  },
+  {
+   "name": "Agentic Awesome Skills（4000+ 技能库）",
+   "url": "https://github.com/sickn33/agentic-awesome-skills",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "sickn33/agentic-awesome-skills",
+   "stars_total": 56250,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "AI 助手和 Skills",
+   "brief": "4077 个可装的代理技能，带本地目录和挑选助手",
+   "what": "一个大型技能库，每个技能是一份 SKILL.md，给代理一套可重复的做法，如审 PR、规划数据库迁移。AAS Core 可在聊天里问「做网站无障碍检查该用哪个技能」，先预览再装，更新要你批准。体量大、质量参差，挑着装。MIT 许可证，5.6 万星。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "按任务搜技能，比如文档、会议、SEO 类"
+    },
+    {
+     "area": "科技",
+     "how": "参考别人怎么写技能，优化自己的 Skills"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "体量大，难逐个审查",
+   "safety_note": "结论：只装看过内容的。依据：4000 多个社区技能难以逐个审核，技能里的命令会被代理执行。防范：装前打开 SKILL.md 读一遍，不装带 curl 管道的。",
+   "setup": "按 README 用目录或命令行按名字选装，不要全装",
+   "images": [
+    "https://opengraph.githubassets.com/1/sickn33/agentic-awesome-skills"
+   ],
+   "why_today": "Skills 话题推荐",
+   "try_it": {
+    "site": "https://aaskills.tech/"
+   },
+   "id": "G17"
+  },
+  {
+   "name": "claude-code-skills-zh（中文 Skills 精选）",
+   "url": "https://github.com/laolaoshiren/claude-code-skills-zh",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "laolaoshiren/claude-code-skills-zh",
+   "stars_total": 954,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "AI 助手和 Skills",
+   "brief": "按场景分类的 Claude Code 中文技能合集",
+   "what": "一份中文的 Claude Code Skills、Agents、插件精选清单，按「刚装好先装啥」「省 Token」「中文写作」等场景分类，还附 22 个原创中文技能，如中文代码审查、省 Token 模式。含公众号、小红书、飞书相关资源。适合刚入手不知道装哪些的人翻着挑。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "挑中文审查、省 Token 这类技能装进 Claude Code"
+    },
+    {
+     "area": "宣传",
+     "how": "找公众号、小红书相关 Skills 给图文内容提效"
+    }
+   ],
+   "safety": "绿",
+   "setup": "打开 README 按场景挑，复制对应安装命令",
+   "images": [
+    "https://opengraph.githubassets.com/1/laolaoshiren/claude-code-skills-zh"
+   ],
+   "why_today": "新项目，建仓 263 天",
+   "try_it": {
+    "site": "https://claude-skills.bt199.com/"
+   },
+   "id": "G18"
+  },
+  {
+   "name": "GeeFox（对话式可视化爬虫）",
+   "url": "https://github.com/gee-fox/geefox",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "gee-fox/geefox",
+   "stars_total": 707,
+   "license": "NOASSERTION",
+   "need": "自动化",
+   "brief": "说一句话就生成网页数据采集流程的桌面爬虫",
+   "what": "本地运行的桌面爬虫工作台：用自然语言告诉内置 Agent 要采哪个网站哪些字段，它自动搭好可视化流程、在浏览器里执行，结果存成表格数据集，也能手动微调、回滚版本。需在设置里填 OpenAI 兼容接口的密钥。许可证是非商业源码可用，个人和公司内部办公可用，不能拿去卖。建仓才 33 天。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "采集客户名单、竞品价格，给外贸获客攒线索"
+    },
+    {
+     "area": "工作",
+     "how": "定期抓公开页面数据做表，替代手写脚本"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓 33 天，要浏览器权限和密钥",
+   "safety_note": "结论：可试。依据：仓库仅 33 天，需填模型密钥并驱动浏览器，许可证限非商业。防范：用单独浏览器配置，不登录重要账号，抓取遵守网站条款。",
+   "setup": "下载桌面版，选浏览器，填模型接口密钥",
+   "images": [
+    "https://raw.githubusercontent.com/gee-fox/geefox/HEAD/docs/images/01-studio-agent-light.png",
+    "https://raw.githubusercontent.com/gee-fox/geefox/HEAD/docs/images/02-studio-dark-debug.png",
+    "https://raw.githubusercontent.com/gee-fox/geefox/HEAD/docs/images/00-agent-to-data-demo.gif",
+    "https://raw.githubusercontent.com/gee-fox/geefox/HEAD/docs/images/geefox-agent-books.gif"
+   ],
+   "why_today": "新项目，建仓 33 天",
+   "try_it": {
+    "site": "https://geefox.org",
+    "mac": {
+     "name": "GeeFox-Desktop-0.0.8-macOS-AppleSilicon-arm64.dmg",
+     "url": "https://github.com/gee-fox/geefox/releases/download/v0.0.8/GeeFox-Desktop-0.0.8-macOS-AppleSilicon-arm64.dmg",
+     "mb": 180
+    }
+   },
+   "id": "G19"
+  },
+  {
+   "name": "workflow-use（录一遍就能重复跑）",
+   "url": "https://github.com/browser-use/workflow-use",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "browser-use/workflow-use",
+   "stars_total": 4285,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "need": "自动化",
+   "brief": "演示一遍浏览器操作，自动生成可重复运行的流程",
+   "what": "Browser Use 团队做的「RPA 2.0」：你在浏览器里操作一遍，它录下来生成带变量的确定性流程，某一步失败时才回退让 AI 接手修复。也可以直接用自然语言描述任务生成流程。作者自己说还在早期，不建议用于生产。AGPL 许可证。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "把每天重复的后台填表、导出报表录成流程"
+    },
+    {
+     "area": "创业",
+     "how": "固定流程的询盘整理、数据搬运自动跑"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要操控浏览器，早期项目",
+   "safety_note": "结论：先拿无关紧要的网站试。依据：会驱动浏览器并调用模型，作者标明早期。防范：不在已登录的重要账号上录制。",
+   "setup": "Python 装好后按 README 安装，需模型密钥",
+   "images": [
+    "https://opengraph.githubassets.com/1/browser-use/workflow-use"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://browser-use.com"
+   },
+   "id": "G20"
+  },
+  {
+   "name": "Pomerado（网站变 API/MCP）",
+   "url": "https://github.com/Pomerado/pomerado",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "Pomerado/pomerado",
+   "stars_total": 2027,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "自动化",
+   "brief": "用一句话把任意网站做成 AI 能调用的 MCP 工具",
+   "what": "开源工具，用自然语言描述要做的事，就为没有 API 的网站生成一个本机运行的 MCP 服务，让 Claude Code 等代理稳定调用，比让 AI 每次现场点网页更快更可靠。也能在终端或代码里调用。云版有托管 REST 接口（收费）。MIT 许可证，YC 项目，建仓 89 天。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "把没有接口的海关数据站、展会名录做成可调用工具"
+    },
+    {
+     "area": "工作",
+     "how": "给常用后台网站生成 MCP，让 Claude Code 代查代填"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会替你登录和操作网站，建仓不到一年",
+   "safety_note": "结论：可试。依据：生成的工具会以你的身份操作网站，需模型密钥。防范：只用于不涉及资金和重要账号的网站。",
+   "setup": "Node 环境，`npx` 运行，需要模型密钥",
+   "images": [
+    "https://opengraph.githubassets.com/1/Pomerado/pomerado"
+   ],
+   "why_today": "新项目，建仓 89 天",
+   "try_it": {
+    "site": "https://pomerado.ai"
+   },
+   "id": "G21"
+  },
+  {
+   "name": "feishu_minutes（飞书妙记备份）",
+   "url": "https://github.com/bingsanyu/feishu_minutes",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "bingsanyu/feishu_minutes",
+   "stars_total": 144,
+   "need": "自动化",
+   "brief": "批量下载飞书妙记视频和字幕的 Python 脚本",
+   "what": "小脚本：用你自己的飞书 cookie 批量下载会议妙记的视频和 SRT 字幕，可定期备份；也能上传本地视频让飞书转出字幕，当免费语音转文字用。自带的 aria2 是 Windows 版，Mac 要自己换。没有许可证，只能参考。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "把会议妙记字幕定期备份，再交给 Claude 写纪要"
+    },
+    {
+     "area": "生活",
+     "how": "本地录音传上去转成文字稿"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "要复制飞书 cookie，没有许可证",
+   "safety_note": "结论：谨慎用。依据：需要你的飞书登录 cookie，属于抓取接口的做法，飞书规则变了可能失效。防范：cookie 只存本机，用完清除。",
+   "setup": "`pip install requests tqdm`，填 cookie，Mac 换 aria2",
+   "images": [
+    "https://opengraph.githubassets.com/1/bingsanyu/feishu_minutes"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {},
+   "id": "G22"
+  },
+  {
+   "name": "Pi Bot（多 Bot 分工桌面端）",
+   "url": "https://github.com/pibotspace/PiBot",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "pibotspace/PiBot",
+   "stars_total": 1085,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "need": "自动化",
+   "brief": "让多个 AI Bot 在电脑上分工的开源桌面应用",
+   "what": "开源桌面应用，支持 Mac：让多个 AI Bot 在群里分工，比如一个改代码、一个跑测试，做危险操作前先问你，人离开电脑后可用手机远程审批。还能让 Bot 操作电脑、用内置浏览器。Apache-2.0，无遥测，建仓 42 天。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "让 Claude Code 改代码、另一个 Bot 跑测试，手机上批准"
+    },
+    {
+     "area": "科技",
+     "how": "体验多代理协作，看能否接进 ai-radar 的维护"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "能操作电脑，建仓 42 天",
+   "safety_note": "结论：先小范围试。依据：Bot 可控制电脑和浏览器，仓库较新。防范：权限设成每次询问，不放开自动批准。",
+   "setup": "GitHub Releases 下载 Mac 版，配模型密钥",
+   "images": [
+    "https://raw.githubusercontent.com/pibotspace/PiBot/HEAD/docs/assets/pibot-intro-15s.gif"
+   ],
+   "why_today": "新项目，建仓 42 天",
+   "try_it": {
+    "site": "https://pibot.space",
+    "mac": {
+     "name": "PiBot-0.4.1-mac-arm64.dmg",
+     "url": "https://github.com/pibotspace/PiBot/releases/download/v0.4.1/PiBot-0.4.1-mac-arm64.dmg",
+     "mb": 305
+    }
+   },
+   "id": "G23"
+  },
+  {
+   "name": "video-to-markdown（视频转文字稿）",
+   "url": "https://github.com/clipy-recorder/video-to-markdown",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "clipy-recorder/video-to-markdown",
+   "stars_total": 1216,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "need": "文档会议",
+   "brief": "把 YouTube、Loom 或本地视频转成带时间戳的文字稿",
+   "what": "输入 YouTube 链接、Loom 链接或视频文件，输出一份 Markdown：带时间戳的逐字稿、关键片段和每段截图，方便直接丢给 Claude 读。字幕在本机抓取，本地视频可用本地模型转写（需下载约 161MB 模型）。无需账号，Apache-2.0，建仓 27 天。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "把会议录屏、培训视频转成文字让 Claude 写纪要"
+    },
+    {
+     "area": "宣传",
+     "how": "拆解博主视频的要点，做内容选题参考"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓仅 27 天",
+   "safety_note": "结论：可试。依据：仓库较新，通过 npx 拉包运行。防范：先看 npm 包来源和版本，不用在敏感机器上。",
+   "setup": "用 `npx @clipy/cli` 运行，本地转写要先下载模型",
+   "images": [
+    "https://opengraph.githubassets.com/1/clipy-recorder/video-to-markdown"
+   ],
+   "why_today": "新项目，建仓 27 天",
+   "try_it": {
+    "site": "https://clipy.online/youtube-to-agent-context"
+   },
+   "id": "G24"
+  },
+  {
+   "name": "picgrep（按内容搜本地图片）",
+   "url": "https://github.com/sunmodza/picgrep",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "sunmodza/picgrep",
+   "stars_total": 419,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "文档会议",
+   "brief": "像 grep 一样按物体、文字、相似度搜本地图片",
+   "what": "用 Rust 写的命令行工具，能在本地图片里按物体数量、位置关系、OCR 文字和 CLIP 语义搜索，也能找重复图，全程离线、只读、无遥测，Mac 可用。一行命令装好并下载基础模型，Claude Code 也能调用它找图。建仓才 4 天。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "在上万张截图里按文字找到某张订单或报价截图"
+    },
+    {
+     "area": "宣传",
+     "how": "在素材库里按内容找图，清理重复图"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓 4 天，安装要执行远程脚本",
+   "safety_note": "结论：先看脚本再装。依据：仓库 4 天，推荐 curl 管道执行安装脚本。防范：先下载安装脚本读一遍，或用源码编译。",
+   "setup": "README 里一行 curl 脚本安装，自动下模型",
+   "images": [
+    "https://raw.githubusercontent.com/sunmodza/picgrep/HEAD/docs/assets/demo_contact_sheet.jpg",
+    "https://raw.githubusercontent.com/sunmodza/picgrep/HEAD/docs/assets/funnel_shortcircuit.gif"
+   ],
+   "why_today": "新项目，建仓 4 天",
+   "try_it": {
+    "site": "https://sunmodza.github.io/picgrep/"
+   },
+   "id": "G25"
+  },
+  {
+   "name": "宇正群邮（开源邮件群发）",
+   "url": "https://github.com/uyoufu/UZonMail",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "uyoufu/UZonMail",
+   "stars_total": 278,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "need": "外贸获客",
+   "brief": "支持多发件人、变量模板的开源邮件群发软件",
+   "what": "开源的邮件群发和 EDM 营销软件，支持 Windows、Linux、Mac 和服务器部署。可添加多个发件箱同时发，分摊单箱每日上限，邮件用 HTML 模板加变量，带 AI 生成内容和邮箱采集，支持 Outlook OAuth2。在线演示每任务只能发 5 封。Apache-2.0 许可证。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸开发信做多发件箱轮发，按客户名称填变量"
+    },
+    {
+     "area": "宣传",
+     "how": "给老客户群发新品邮件"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "群发易被封号，邮箱采集有合规风险",
+   "safety_note": "结论：小量使用。依据：多箱轮发规避单箱上限容易被判垃圾邮件；需要保存邮箱账号授权。防范：只发给有业务关系的对象，给退订入口，用独立域名发信。",
+   "setup": "下载对应系统版本，添加发件邮箱后建任务",
+   "images": [
+    "https://oss.uzoncloud.com:2234/public/files/images/image-20260329140345090.png",
+    "https://raw.githubusercontent.com/uyoufu/UzonMail/master/resource/images/uzon-mail-send.png"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://uzonmail.uzoncloud.com"
+   },
+   "id": "G26"
+  },
+  {
+   "name": "oneshot-gtm（创业者外联工具）",
+   "url": "https://github.com/oneshot-agent/oneshot-gtm",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "oneshot-agent/oneshot-gtm",
+   "stars_total": 544,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "外贸获客",
+   "brief": "找人、你批准、它写信的按结果付费外联工具",
+   "what": "面向技术创业者的外联工具，有命令行和本地网页面板：按公开信号（产品发布、融资等）找人，AI 按你的客户画像筛掉不合适的，你批准后才写信，发送由你自己点。收费是按结果计费。MIT 许可证，544 星。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "找刚融资或发布新品的海外公司做外联"
+    },
+    {
+     "area": "宣传",
+     "how": "给新产品做一批冷启动的精准触达"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "按量付费，依赖其云端服务",
+   "safety_note": "结论：先小额试。依据：找人和写信依赖其付费云服务，按结果计费。防范：设预算上限，发信前逐条人工审核。",
+   "setup": "`bunx oneshot-gtm-server` 启动面板，注册服务账号",
+   "images": [
+    "https://opengraph.githubassets.com/1/oneshot-agent/oneshot-gtm"
+   ],
+   "why_today": "新项目，建仓 254 天",
+   "try_it": {
+    "site": "https://oneshot-gtm.com"
+   },
+   "id": "G27"
+  },
+  {
+   "name": "LibreCrawl（免费 SEO 爬虫）",
+   "url": "https://github.com/PhialsBasement/LibreCrawl",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "PhialsBasement/LibreCrawl",
+   "stars_total": 1209,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "免费开源的 Screaming Frog 替代爬站工具",
+   "what": "开源网站爬虫，用来爬自己或对手的网站，分析链接、提取标题描述等 SEO 数据，导出结果，无订阅费。Docker 或 Python 虚拟环境启动，网页界面操作，带插件和 API。作者一人维护，靠赞助，不收费。MIT 许可证。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "爬外贸官网找死链、缺失标题和重复页面"
+    },
+    {
+     "area": "创业",
+     "how": "爬竞品网站看它的页面结构和关键词布局"
+    }
+   ],
+   "safety": "绿",
+   "setup": "装 Docker 后运行 README 里的启动脚本",
+   "images": [
+    "https://opengraph.githubassets.com/1/PhialsBasement/LibreCrawl"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {},
+   "id": "G28"
+  },
+  {
+   "name": "OpenGSO（让网站被 AI 读懂）",
+   "url": "https://github.com/sherwinvishesh/OpenGSO",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "sherwinvishesh/OpenGSO",
+   "stars_total": 362,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "need": "SEO 和 AI 搜索",
+   "brief": "给网站打分并生成 llms.txt 的命令行工具",
+   "what": "给任意网站的 AI 可读性打 0–100 分，生成每个页面的 Markdown 副本以及 robots.txt、llms.txt、sitemap.xml，AI 代理来访时在同一网址返回这份副本，让 ChatGPT 这类 AI 搜索更容易读懂你。不需要账号、密钥或浏览器，`npx opengso` 即可，早期版本，命令可能变。Apache-2.0。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网生成 llms.txt，做 GEO 基础优化"
+    },
+    {
+     "area": "工作",
+     "how": "上线后用它测试官网能否被 AI 代理读取"
+    }
+   ],
+   "safety": "绿",
+   "setup": "`npx opengso` 进首页，按提示生成并上线",
+   "images": [
+    "https://raw.githubusercontent.com/sherwinvishesh/OpenGSO/HEAD/docs/images/dashboard-test-light.png",
+    "https://raw.githubusercontent.com/sherwinvishesh/OpenGSO/HEAD/docs/images/dashboard-bots-light.png"
+   ],
+   "why_today": "新项目，建仓 120 天",
+   "try_it": {
+    "site": "https://sherwinvishesh.github.io/OpenGSO/"
+   },
+   "id": "G29"
+  },
+  {
+   "name": "seo-backlinks（外链提交清单）",
+   "url": "https://github.com/bluescorpio/seo-backlinks",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "bluescorpio/seo-backlinks",
+   "stars_total": 118,
+   "need": "SEO 和 AI 搜索",
+   "brief": "826 个可提交网站的外链资源清单",
+   "what": "一份公开整理的外链资源表，收了 826 个适合独立开发者和出海站长提交、展示网站的地方，保留名称、网址和顺序，整理日期 2026-11-19。只是清单，没有代码，没有许可证，作者借此推自己的 Telegram 频道。提交前要自己核对每个站点现在还在不在、质量如何。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网挑一批目录站和社区做首批外链"
+    },
+    {
+     "area": "宣传",
+     "how": "新产品上线时按清单逐个提交收录"
+    }
+   ],
+   "safety": "绿",
+   "setup": "打开 README 按清单逐个提交，先筛掉失效站点",
+   "images": [
+    "https://www.howdoaiagentswork.com/images/og-home.png"
+   ],
+   "why_today": "新项目，建仓 44 天",
+   "try_it": {
+    "site": "https://www.howdoaiagentswork.com/"
+   },
+   "id": "G30"
+  },
+  {
+   "name": "Awesome Vibe Coding Websites（模板库）",
+   "url": "https://github.com/liyupi/awesome-vibe-coding-websites",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "liyupi/awesome-vibe-coding-websites",
+   "stars_total": 599,
+   "license": "NOASSERTION",
+   "need": "建站",
+   "brief": "1100 多个 AI 生成的网站模板加组件和设计风格合集",
+   "what": "一个免费资产库：1120 个网站模板（有在线演示）、167 个 UI 组件、155 个动效、80 套设计风格，每个附中英文提示词和 DESIGN.md。挑一个模板，替换变量，粘贴给 Claude Code，或用 `npx shadcn@latest add` 装组件。GitHub 没认出许可证，商用前核对。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给外贸官网挑现成模板和风格，省掉从零设计"
+    },
+    {
+     "area": "宣传",
+     "how": "借动效和组件给落地页加质感"
+    }
+   ],
+   "safety": "绿",
+   "setup": "在线浏览挑模板，复制提示词给 Claude Code",
+   "images": [
+    "https://opengraph.githubassets.com/1/liyupi/awesome-vibe-coding-websites"
+   ],
+   "why_today": "新项目，建仓 68 天",
+   "try_it": {
+    "site": "https://vibefather.ai"
+   },
+   "id": "G31"
+  },
+  {
+   "name": "Hugo（极快静态站生成器）",
+   "url": "https://github.com/gohugoio/hugo",
+   "on": [
+    "按方向找"
+   ],
+   "repo": "gohugoio/hugo",
+   "stars_total": 91118,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "need": "建站",
+   "brief": "用 Markdown 写内容、几秒生成整站的静态站工具",
+   "what": "老牌静态网站生成器，9 万多星，用 Markdown 写文章，命令行一条命令几秒生成整个网站，主题和多语言支持成熟，可放在任意静态托管上。要用命令行和一点配置，比 Publii 更灵活但更偏技术。Apache-2.0。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "做多语言外贸官网或博客，让 Claude Code 帮着搭"
+    },
+    {
+     "area": "宣传",
+     "how": "做文档站和产品更新日志站"
+    }
+   ],
+   "safety": "绿",
+   "setup": "`brew install hugo`，`hugo new site` 起步",
+   "images": [
+    "https://opengraph.githubassets.com/1/gohugoio/hugo"
+   ],
+   "why_today": "老牌项目，还在更新",
+   "try_it": {
+    "site": "https://gohugo.io",
+    "mac": {
+     "name": "hugo_0.174.0_darwin-universal.pkg",
+     "url": "https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_0.174.0_darwin-universal.pkg",
+     "mb": 41
+    }
+   },
+   "id": "G32"
+  },
+  {
+   "name": "prompts.chat（提示词库）",
+   "url": "https://github.com/f/prompts.chat",
+   "on": [
+    "补漏"
+   ],
+   "repo": "f/prompts.chat",
+   "stars_total": 181932,
+   "license": "NOASSERTION",
+   "brief": "18 万星的开源提示词库，原名 Awesome ChatGPT Prompts",
+   "what": "全球最大的开源提示词库，社区分享和收藏提示词，支持自部署给团队私用，也有 Claude Code 插件。网站上可直接浏览搜索。GitHub 没认出许可证，自部署商用前看 LICENSE。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "找海外营销文案、邮件的现成提示词起步"
+    },
+    {
+     "area": "工作",
+     "how": "自部署给团队存常用提示词"
+    }
+   ],
+   "safety": "绿",
+   "setup": "网站直接浏览；装插件 `/plugin marketplace add f/prompts.chat`",
+   "need": "AI 助手和 Skills",
+   "images": [
+    "https://prompts.chat/opengraph-image.png?opengraph-image.2ijya6kjjzqog.png"
+   ],
+   "why_today": "补漏推荐",
+   "try_it": {
+    "site": "https://prompts.chat"
+   },
+   "id": "G33"
+  },
+  {
+   "name": "DESIGN.md（设计规范格式）",
+   "url": "https://github.com/google-labs-code/design.md",
+   "on": [
+    "补漏"
+   ],
+   "repo": "google-labs-code/design.md",
+   "stars_total": 30465,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "brief": "谷歌出的、让 AI 代理记住品牌设计风格的文件格式",
+   "what": "一种规范：用一个 DESIGN.md 文件写下品牌的颜色、字体等数值和设计理由，AI 编码代理读到后就能生成风格一致的界面。自带命令行 `npx @google/design.md lint` 检查格式、比较版本、导出。Apache-2.0，3 万星。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给官网和海报固定品牌风格，让 Claude 每次都一致"
+    },
+    {
+     "area": "工作",
+     "how": "给 ai-radar 网站写一份设计规范"
+    }
+   ],
+   "safety": "绿",
+   "setup": "新建 DESIGN.md，用 `npx @google/design.md lint` 检查",
+   "need": "设计演示",
+   "images": [
+    "https://app-companion-430619.appspot.com/static/og.png"
+   ],
+   "why_today": "补漏推荐",
+   "try_it": {
+    "site": "https://stitch.withgoogle.com/docs/design-md/specification"
+   },
+   "id": "G34"
+  },
+  {
+   "name": "OpenTodo（自托管待办）",
+   "url": "https://github.com/OpenTodoApp/OpenTodo",
+   "on": [
+    "补漏"
+   ],
+   "repo": "OpenTodoApp/OpenTodo",
+   "stars_total": 2282,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "brief": "自己部署、手机电脑都能用的开源待办清单",
+   "what": "开源、本地优先的待办应用，数据在你自己的服务器上，手机和电脑都能用、离线也行，可和家人或团队共享清单。iOS 和 Android 客户端连接你的服务器，有提醒、小组件。Docker 一条命令部署，Mac 有 Homebrew。AGPL-3.0，建仓 83 天。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "代替付费待办软件，家人共享购物和事务清单"
+    },
+    {
+     "area": "工作",
+     "how": "团队共享项目任务，数据不放第三方"
+    }
+   ],
+   "safety": "绿",
+   "setup": "`docker compose up -d` 起服务，手机连服务器地址",
+   "need": "个人效率",
+   "images": [
+    "https://raw.githubusercontent.com/OpenTodoApp/OpenTodo/HEAD/docs/images/mobile-today-light.webp",
+    "https://raw.githubusercontent.com/OpenTodoApp/OpenTodo/HEAD/docs/images/day-light.webp",
+    "https://raw.githubusercontent.com/OpenTodoApp/OpenTodo/HEAD/docs/images/focus-light.webp",
+    "https://raw.githubusercontent.com/OpenTodoApp/OpenTodo/HEAD/docs/screenshots/demo.gif"
+   ],
+   "why_today": "补漏推荐",
+   "try_it": {
+    "site": "https://open-todo.app"
+   },
+   "id": "G35"
+  },
+  {
+   "name": "Odysseus（自托管 AI 工作台）",
+   "url": "https://github.com/odysseus-dev/odysseus",
+   "on": [
+    "Trendshift"
+   ],
+   "repo": "odysseus-dev/odysseus",
+   "stars_total": 98484,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "brief": "在自己电脑上用 Docker 跑的私有 AI 对话工作台",
+   "what": "自托管的 AI 工作空间：可用本机模型，也可接 API，对话、笔记、文件都存在自己电脑上，本地模型时消息也不出本机，针对本地模型预设了调优参数。需要 Docker，克隆后一个快速开始脚本起服务。AGPL-3.0，建仓 215 天。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "处理投标资料、合同这类不想上传云端的内容"
+    },
+    {
+     "area": "科技",
+     "how": "试跑本地模型，对比云端效果和成本"
+    }
+   ],
+   "safety": "绿",
+   "setup": "装 Docker，按 Quick Start 克隆并启动",
+   "need": "AI 助手和 Skills",
+   "images": [
+    "https://raw.githubusercontent.com/odysseus-dev/odysseus/HEAD/assets/branding/odysseus-browser.jpg",
+    "https://raw.githubusercontent.com/odysseus-dev/odysseus/HEAD/assets/branding/feature-cookbook.webp",
+    "https://raw.githubusercontent.com/odysseus-dev/odysseus/HEAD/assets/branding/feature-browser.webp",
+    "https://raw.githubusercontent.com/odysseus-dev/odysseus/HEAD/assets/branding/feature-email.webp"
+   ],
+   "why_today": "Trendshift推荐",
+   "try_it": {
+    "site": "https://odysseus-dev.github.io/odysseus"
+   },
+   "id": "G36"
+  },
+  {
+   "name": "Opensky（语音控制桌面的 AI）",
+   "url": "https://github.com/saadkamal/opensky",
+   "on": [
+    "Github Awesome"
+   ],
+   "repo": "saadkamal/opensky",
+   "stars_total": 10302,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 1727,
+   "brief": "用语音或文字让 AI 替你点按钮、打字的桌面代理",
+   "what": "免费的桌面 AI 代理，支持 Mac、Windows、Linux：对它说话或打字，它能打开软件、指出按钮、点击、滚动、输入。可用 ChatGPT 登录、自己的 API 密钥，或用 Ollama 加 Whisper 完全离线。HN 上 615 分、158 条评论。MIT 许可证，建仓才 18 天。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "语音指挥电脑完成重复的点点点"
+    },
+    {
+     "area": "工作",
+     "how": "让它在多个软件间搬数据、填表"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "能操控整台电脑，建仓 18 天",
+   "safety_note": "结论：谨慎试用。依据：拥有屏幕和键鼠控制权限，仓库 18 天。防范：只在测试账户或虚拟机里试，不在有支付和重要账号的桌面上运行。",
+   "setup": "官网下载 Mac 版，选模型或登录 ChatGPT",
+   "need": "AI 助手和 Skills",
+   "images": [
+    "https://raw.githubusercontent.com/saadkamal/opensky/HEAD/docs/screenshots/setup-ai.png",
+    "https://raw.githubusercontent.com/saadkamal/opensky/HEAD/docs/demo/shopping-preview.jpg",
+    "https://raw.githubusercontent.com/saadkamal/opensky/HEAD/docs/social.png",
+    "https://raw.githubusercontent.com/saadkamal/opensky/HEAD/docs/demo/opensky.gif"
+   ],
+   "why_today": "7 天 +1,727 星",
+   "try_it": {
+    "site": "https://saadkamal.github.io/opensky/",
+    "mac": {
+     "name": "Opensky-0.9.22-mac-arm64.dmg",
+     "url": "https://github.com/saadkamal/opensky/releases/download/v0.9.22/Opensky-0.9.22-mac-arm64.dmg",
+     "mb": 306
+    }
+   },
+   "id": "G37"
+  },
+  {
+   "name": "Switchblade（键盘启动器）",
+   "url": "https://github.com/anomalyco/switchblade",
+   "on": [
+    "Github Awesome"
+   ],
+   "repo": "anomalyco/switchblade",
+   "stars_total": 1392,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 1393,
+   "brief": "按一个键就能开应用、找文件、搜剪贴板的启动器",
+   "what": "小而快的键盘启动器，Mac（15 以上、Apple Silicon）、Windows、Linux 都有：按快捷键打开应用、找文件、搜剪贴板历史、快速算答案，也带天气、日程、存储页。官网能在浏览器里试玩。和 Alfred、Raycast 同类，目前只有 4 天历史。MIT 许可证。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "代替系统聚焦，按一个键找文件和剪贴板里的旧内容"
+    },
+    {
+     "area": "工作",
+     "how": "快速开启常用项目和网页，少点鼠标"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓 4 天，读剪贴板和文件",
+   "safety_note": "结论：先观望一两周。依据：仓库 4 天、会读剪贴板和文件索引，长期表现未知。防范：别拿它处理密码，剪贴板历史定期清理。",
+   "setup": "下载 Mac 的 dmg 安装，设置快捷键",
+   "need": "个人效率",
+   "images": [
+    "https://raw.githubusercontent.com/anomalyco/switchblade/HEAD/site/og.png",
+    "https://raw.githubusercontent.com/anomalyco/switchblade/HEAD/docs/tour.webp",
+    "https://raw.githubusercontent.com/anomalyco/switchblade/HEAD/site/assets/search.webp",
+    "https://raw.githubusercontent.com/anomalyco/switchblade/HEAD/site/assets/actions.webp"
+   ],
+   "why_today": "7 天 +1,393 星",
+   "try_it": {
+    "site": "https://anoma.ly/switchblade/",
+    "mac": {
+     "name": "Switchblade-0.1.42-macos-arm64.dmg",
+     "url": "https://github.com/anomalyco/switchblade/releases/download/v0.1.42/Switchblade-0.1.42-macos-arm64.dmg",
+     "mb": 10
+    }
+   },
+   "id": "G38"
+  },
+  {
+   "name": "Alma（代理的聊天式客户端）",
+   "url": "https://github.com/yetone/alma",
+   "on": [
+    "Github Awesome"
+   ],
+   "repo": "yetone/alma",
+   "stars_total": 8600,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 3138,
+   "brief": "把多个代理当聊天来管的桌面和手机客户端",
+   "what": "把每个 Claude Code、Codex 代理显示成一个聊天，告诉你哪个在等你，你在电脑或手机上回答就行。自带代理，支持主流模型、Skills、MCP、内置浏览器和本地记忆。Mac、Windows、Linux、iPhone（测试版）、Android 都有。MIT 许可证，建仓 8 天却已 8600 星。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "同时开多个 Claude Code 任务，手机上随时回复"
+    },
+    {
+     "area": "科技",
+     "how": "体验代理并行协作和远程审批"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "建仓 8 天，星数涨得很快",
+   "safety_note": "结论：谨慎试。依据：仓库 8 天 8600 星，涨速偏快，能连接代理并带内置浏览器。防范：只从官网 alma.now 下载，不放高权限代理进去。",
+   "setup": "alma.now 下载 Mac 版安装，连已有代理",
+   "need": "AI 助手和 Skills",
+   "images": [
+    "https://alma.now/assets/og-alma.png"
+   ],
+   "why_today": "7 天 +3,138 星",
+   "try_it": {
+    "site": "https://alma.now"
+   },
+   "id": "G39"
+  },
+  {
+   "name": "复报价清单（询价单比对）",
+   "url": "https://qingdan-compare.delightfulcacao129.chatgpt.site/",
+   "on": [
+    "独立开发者名单"
+   ],
+   "brief": "按料号找出两版 Excel 询价单变化的网页小工具",
+   "what": "粘贴新旧两版 Excel 或 WPS 询价单，按料号找出单位、数量、交期的变化，重号单独列出复核，分别导出内部跟单表和客户确认稿。数据只在浏览器本地处理，每表 15 行免费试用，标准版 69 元。是把跟单改版这个小麻烦做成收费工具的点子。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸客户反复改询价单时，几秒找出要重报的行"
+    },
+    {
+     "area": "创业",
+     "how": "点子可借鉴：把一个很具体的办公小麻烦做成按次或一次性收费工具"
+    }
+   ],
+   "safety": "绿",
+   "setup": "打开网页，粘贴新旧清单，核对列名后生成",
+   "need": "办公提速",
+   "why_today": "昨天新登记",
+   "id": "G40"
+  },
+  {
+   "name": "对单簿（Excel 对账）",
+   "url": "https://duidanbu.zhkey12.chatgpt.site/",
+   "on": [
+    "独立开发者名单"
+   ],
+   "repo": "Zhkey/duidanbu",
+   "stars_total": 0,
+   "brief": "找出订单和到账明细里互相抵消的差额的免费对账工具",
+   "what": "导入订单和到账两张表（xlsx、csv 或粘贴，每表最多 3 万条），逐单找出合计相等却互相抵消的少收和多收、单边记录和同号多笔，并追溯到原表行号，还有「回款找票」功能。账单只在本机处理，可下载离线包。建仓 1 天，没有许可证。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "外贸收款对账，找出少收的尾款和手续费差额"
+    },
+    {
+     "area": "生活",
+     "how": "核对个人店铺订单和微信到账"
+    }
+   ],
+   "safety": "绿",
+   "setup": "打开在线版导入两张表，或下载离线包",
+   "need": "办公提速",
+   "images": [
+    "https://raw.githubusercontent.com/Zhkey/duidanbu/HEAD/docs/result.png",
+    "https://raw.githubusercontent.com/Zhkey/duidanbu/HEAD/docs/duidanbu.png"
+   ],
+   "why_today": "昨天新登记",
+   "try_it": {
+    "site": "https://duidanbu.zhkey12.chatgpt.site"
+   },
+   "id": "G41"
+  },
+  {
+   "name": "WhatsApp 外贸翻译助手",
+   "url": "https://translate.maxentro.cloud",
+   "on": [
+    "独立开发者名单"
+   ],
+   "brief": "WhatsApp 网页版里看中文对照的翻译插件",
+   "what": "装在电脑 Chrome、Edge 里的插件：在 WhatsApp 网页版上，客户的外语文字直接显示中文，语音点一下转写并翻译，中文回复先预览成外语再发送，支持 19 种语言。免费试用 10 次，月费 20 元，支付宝付款。翻译经第三方服务。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "跟进海外询盘时省掉来回复制翻译"
+    },
+    {
+     "area": "工作",
+     "how": "听懂客户语音留言，不用手动转文字"
+    }
+   ],
+   "safety": "黄",
+   "risk_brief": "会读 WhatsApp 对话，经第三方翻译",
+   "safety_note": "结论：先用非敏感对话试。依据：插件读取你的聊天内容并发给第三方翻译服务。防范：不翻译报价底价和银行信息，确认隐私政策后再付费。",
+   "setup": "官网装浏览器插件，免注册试用 10 次",
+   "need": "外贸获客",
+   "images": [
+    "https://translate.maxentro.cloud/assets/social-card.png?v=20261120"
+   ],
+   "why_today": "昨天新登记",
+   "id": "G42"
+  },
+  {
+   "name": "QueryLatch（否定关键词测试）",
+   "url": "https://querylatch.noblebag4.chatgpt.site/negative-keyword-tester-zh?src=directory&t=readme",
+   "on": [
+    "独立开发者名单"
+   ],
+   "brief": "测试谷歌广告否定词会不会误挡买家的小工具",
+   "what": "给投放谷歌广告的人用：粘贴最多 50 条搜索词，输入否定关键词，直接比较广泛、词组、完全匹配三种方式各会排除哪些，不用连接广告账户。示例里说明「jobs」也会挡掉想找人维修的客户。自定义完整结果需留邮箱。界面有繁体中文。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "做海外谷歌广告前，先试否定词会不会误挡真买家"
+    },
+    {
+     "area": "创业",
+     "how": "点子可借鉴：给付费流量小工具做免费试用加留邮箱"
+    }
+   ],
+   "safety": "绿",
+   "setup": "打开网页，粘贴搜索词和否定词比较",
+   "need": "SEO 和 AI 搜索",
+   "images": [
+    "https://querylatch.noblebag4.chatgpt.site/match-zh.png"
+   ],
+   "why_today": "昨天新登记",
+   "id": "G43"
+  },
+  {
+   "name": "ChatPine（网站 AI 客服）",
+   "url": "https://chatpine.com/",
+   "on": [
+    "独立开发者名单"
+   ],
+   "brief": "用帮助文档回答访客、要求转人工时交给真人的网站客服",
+   "what": "把帮助页和文档做成网站上的 AI 客服，先由 AI 回答，访客要转人工时 AI 暂停，团队在同一个收件箱里接着原对话聊。支持英语、西班牙语、日语等多种语言，有免费起步和付费方案。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "挂在外贸官网上，先答复海外访客的常见问题"
+    },
+    {
+     "area": "工作",
+     "how": "把产品资料做成自助问答，减少重复回复"
+    }
+   ],
+   "safety": "绿",
+   "setup": "注册后导入帮助文档，复制代码嵌入网站",
+   "need": "建站",
+   "images": [
+    "https://chatpine.com/chatpine-cover.jpg"
+   ],
+   "why_today": "昨天新登记",
+   "id": "G44"
+  },
+  {
+   "name": "raea",
+   "url": "https://github.com/shinyobjectz/raea",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜",
+    "按方向找"
+   ],
+   "repo": "shinyobjectz/raea",
+   "stars_total": 10270,
+   "license": "NOASSERTION",
+   "license_tier": "不能托管来卖",
+   "stars_today": 1125,
+   "stars_7d": 3736,
+   "days_on_list": 4,
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "在榜第 4 天，今日 +1,125 星",
+    "from": "2026-12-31-G09"
+   },
+   "need": "设计演示",
+   "brief": "让 AI 在本机渲染视频和动效的引擎",
+   "what": "Render Anything（raea）让 AI 代理用 TypeScript 写代码，在你自己的显卡上渲染视频、广告、动效图形、3D 和小游戏，一份代码 0.8 秒出 180 帧，有 Mac 版并带 Claude Code MCP。许可证按原文看是 FSL，商用前要核对；12-29 一天涨 1430 星，要留意热度水分。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给英语口播视频做片头、字幕动画和广告素材"
+    },
+    {
+     "area": "科技",
+     "how": "试试用代码生成视频的新做法"
+    }
+   ],
+   "install": "curl -fsSL https://raea.io/install | sh",
+   "setup": "`curl -fsSL https://raea.io/install | sh`，再 `claude mcp add raea -- raea mcp`",
+   "safety": "黄",
+   "risk_brief": "单日暴涨，许可证为 FSL，要执行安装脚本",
+   "safety_note": "黄：单日增星 1430 占 7 天 64%，热度可能有水分；许可证为 FSL 非标准。依据：Trendshift 与星数曲线。防范：先看安装脚本再运行，商用前读 LICENSE。",
+   "project": "商务英语口播视频",
+   "images": [
+    "https://raw.githubusercontent.com/shinyobjectz/raea/HEAD/.github/readme/app.webp",
+    "https://raw.githubusercontent.com/shinyobjectz/raea/HEAD/.github/readme/speed.png",
+    "https://raw.githubusercontent.com/shinyobjectz/raea/HEAD/.github/readme/flight.webp",
+    "https://raw.githubusercontent.com/shinyobjectz/raea/HEAD/.github/readme/banner.webp"
+   ],
+   "try_it": {
+    "site": "https://renderanything.ai"
+   },
+   "id": "G45"
+  },
+  {
+   "name": "MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜",
+    "按方向找"
+   ],
+   "repo": "opendatalab/MinerU",
+   "stars_total": 90994,
+   "license": "NOASSERTION",
+   "stars_today": 691,
+   "stars_7d": 5348,
+   "days_on_list": 7,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-29",
+    "change": "在榜第 7 天，今日 +691 星",
+    "from": "2026-12-29-G01"
+   },
+   "need": "办公提速",
+   "brief": "PDF、Office 文档转 Markdown/JSON",
+   "what": "把 PDF、图片和 Office 文档解析成适合大模型读的 Markdown 或 JSON，能提取表格、公式、图片；本地 CPU 可跑，首次自动下载模型。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "招标文件 PDF 先转 Markdown 再让 Claude 写投标方案。"
+    },
+    {
+     "area": "创业",
+     "how": "外贸客户发来的产品手册和报价单批量转文本。"
+    }
+   ],
+   "install": "`uv pip install -U \"mineru>=4.0,<5\"`",
+   "setup": "Python 3.11+，`uv pip install -U \"mineru>=4.0,<5\"` 后 `mineru-kit parse x.pdf -o x.md`",
+   "safety": "绿",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案：招标 PDF 转 Markdown 再让 Claude 提取要求",
+     "ai-radar：把博主和周刊里的 PDF 资料转成可读素材",
+     "外贸：产品手册、报价单批量转文本"
+    ],
+    "how": [
+     "PDF、图片、Office 转 Markdown/JSON",
+     "提取表格、公式、图片",
+     "本地 CPU 可跑，GPU 可选"
+    ],
+    "example": "`mineru-kit parse tender.pdf -o tender.md --tier standard`",
+    "effect": [
+     {
+      "text": "README：基础包本地 CPU 推理，首次使用自动下载模型，输出 Markdown 或 middle_json",
+      "url": "https://github.com/opendatalab/MinerU"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Python 3.11+、uv",
+     "where": "他 Mac",
+     "cost": "免费"
+    },
+    "steps": [
+     "`pip install uv`",
+     "`uv venv .mineru --python 3.12` 并激活",
+     "`uv pip install -U \"mineru>=4.0,<5\"`",
+     "`mineru-kit parse 文件.pdf -o 文件.md --tier standard`",
+     "首次运行等模型下载"
+    ],
+    "fit": "接在投标方案前一步：招标文件先转 Markdown，再交给 Claude Skills 写稿。许可证是附加条件的 Apache 2.0，商用先读条款。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://opengraph.githubassets.com/1/opendatalab/MinerU"
+   ],
+   "try_it": {
+    "site": "https://opendatalab.github.io/MinerU/"
+   },
+   "id": "G46"
+  },
+  {
+   "name": "FounderOS",
+   "url": "https://github.com/Bennettxai/FounderOS",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜"
+   ],
+   "repo": "Bennettxai/FounderOS",
+   "stars_total": 3505,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "stars_today": 195,
+   "stars_7d": 1154,
+   "days_on_list": 6,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-12-29",
+    "change": "在榜第 6 天，今日 +195 星",
+    "from": "2026-12-29-G02"
+   },
+   "brief": "一人公司指挥中心，线索收入内容一屏看",
+   "what": "Electron 桌面应用，把一人公司拆成沟通、漏斗、内容、财务、智能体等模块放进一个仪表盘；本地跑，依赖 Go、Postgres、Redis、Node 22。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "想看线索、收入、内容表现合一的面板时参考其模块设计。"
+    }
+   ],
+   "setup": "依赖重：Node 22、Go、PostgreSQL、Redis，`make fos-dev` 起",
+   "safety": "黄",
+   "risk_brief": "依赖多、部分功能可能产生费用",
+   "safety_note": "要装 Go、Postgres、Redis 等整套服务，页面提到部分功能有实际花费但没说明，README 自称本地未推送却是公开仓库，说法不一。防范：只在隔离环境试，不接真实账号。",
+   "images": [
+    "https://raw.githubusercontent.com/Bennettxai/FounderOS/HEAD/.github/assets/founderos-brain.jpg",
+    "https://raw.githubusercontent.com/Bennettxai/FounderOS/HEAD/.github/assets/founderos-agents.jpg",
+    "https://raw.githubusercontent.com/Bennettxai/FounderOS/HEAD/.github/assets/founderos-chat.jpg",
+    "https://raw.githubusercontent.com/Bennettxai/FounderOS/HEAD/.github/assets/founderos-funnel.jpg"
+   ],
+   "try_it": {
+    "site": "https://founderos.sh"
+   },
+   "id": "G47"
+  },
+  {
+   "name": "LangBot",
+   "url": "https://github.com/langbot-app/LangBot",
+   "on": [
+    "GitHub 日榜",
+    "中文日榜",
+    "GitHub 月榜",
+    "按方向找"
+   ],
+   "repo": "langbot-app/LangBot",
+   "stars_total": 28442,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "stars_today": 147,
+   "stars_7d": 1274,
+   "days_on_list": 5,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-26",
+    "change": "在榜第 5 天，今日 +147 星",
+    "from": "2026-12-26-G03"
+   },
+   "need": "自动化",
+   "brief": "把 AI 接进飞书、企微、Telegram 对话",
+   "what": "开源聊天机器人平台，接 Slack、Discord、飞书、钉钉、企业微信等，可接 Dify、n8n、Claude 等，自建或用云版。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 的飞书推送可升级为能对话、能点深挖的机器人"
+    },
+    {
+     "area": "创业",
+     "how": "外贸客服自动答复"
+    }
+   ],
+   "setup": "Docker 自建，需要一个大模型 API Key 和飞书应用",
+   "safety": "黄",
+   "risk_brief": "要聊天平台凭证和模型密钥",
+   "safety_note": "要飞书应用凭证和模型 Key，对外暴露回调地址。防范：用独立应用账号，限制权限，Key 设额度上限。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 的飞书推送升级成可对话机器人",
+     "外贸官网询盘的自动答复",
+     "团队群里的知识库问答"
+    ],
+    "how": [
+     "接 Slack、Discord、飞书、钉钉、企业微信等聊天平台",
+     "可接 Dify、n8n、Claude 等，带插件市场"
+    ],
+    "example": "在飞书里 @机器人：今天日报里哪条最适合外贸官网？",
+    "effect": [
+     {
+      "text": "README 列出支持的平台和模型，并提供在线版可先试",
+      "url": "https://github.com/langbot-app/LangBot"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Docker、大模型 API Key、飞书应用",
+     "where": "VPS 或他 Mac",
+     "cost": "自建免费，模型按量付费"
+    },
+    "steps": [
+     "按官方文档用 Docker 起服务",
+     "在飞书开放平台建应用，填入凭证",
+     "在后台选模型并绑定飞书",
+     "群里 @ 机器人测一句"
+    ],
+    "fit": "接在 ai-radar 飞书推送之后，让日报从单向推送变成能追问；需要服务器常驻，比现在的 Webhook 多一步运维。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/res/langbot-desktop.png",
+    "https://langbot.app/star.gif"
+   ],
+   "try_it": {
+    "site": "https://space.langbot.app/cloud"
+   },
+   "id": "G48"
+  },
+  {
+   "name": "VoxCPM",
+   "url": "https://github.com/OpenBMB/VoxCPM",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜"
+   ],
+   "repo": "OpenBMB/VoxCPM",
+   "stars_total": 47256,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "stars_today": 113,
+   "days_on_list": 5,
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "在榜第 5 天，今日 +113 星",
+    "from": "2026-12-31-G24"
+   },
+   "need": "社媒内容",
+   "brief": "支持 30 种语言、可克隆声音的开源语音合成模型",
+   "what": "VoxCPM2 是 20 亿参数的开源语音合成：直接输入文字生成 48kHz 自然语音，支持 30 种语言和 9 种中文方言，可设计音色、克隆声音。适合给视频生成配音，但要显卡，Mac 上跑得慢，克隆别人的声音有法律风险。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "给口播视频生成英语旁白草稿"
+    },
+    {
+     "area": "科技",
+     "how": "了解开源配音模型能做到什么程度"
+    }
+   ],
+   "setup": "装 Python 依赖并下载模型，推荐有显卡的机器",
+   "safety": "黄",
+   "risk_brief": "声音克隆有冒用风险，需大模型文件",
+   "safety_note": "黄：声音克隆可被用于冒充他人。依据：README 的声音克隆功能。防范：只克隆自己的声音或已授权的声音。",
+   "images": [
+    "https://raw.githubusercontent.com/OpenBMB/VoxCPM/HEAD/assets/voxcpm2_model.png"
+   ],
+   "try_it": {
+    "site": "https://voxcpm.com"
+   },
+   "id": "G49"
+  },
+  {
+   "name": "worldmonitor",
+   "url": "https://github.com/koala73/worldmonitor",
+   "on": [
+    "GitHub 日榜",
+    "按方向找"
+   ],
+   "repo": "koala73/worldmonitor",
+   "stars_total": 96751,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "stars_today": 94,
+   "stars_7d": 612,
+   "days_on_list": 2,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "在榜第 2 天，今日 +94 星",
+    "from": "2026-12-31-G36"
+   },
+   "need": "数据情报",
+   "brief": "实时全球情报仪表盘，看地缘冲突、航运要道和市场风险",
+   "what": "World Monitor 把新闻聚合、地缘政治、航运咽喉点、市场和国家风险画在 3D 地球和平面地图上，有 AI 简报，还提供 REST 和 MCP 接口。做外贸的可以用来看海运风险和各国局势。9.6 万星，AGPL 许可。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "出货前看红海、马六甲等航运要道有没有风险"
+    },
+    {
+     "area": "生活",
+     "how": "每天一屏了解世界大事"
+    }
+   ],
+   "setup": "打开官网在线使用，或按 README 自建",
+   "safety": "绿",
+   "images": [
+    "https://raw.githubusercontent.com/koala73/worldmonitor/HEAD/docs/images/worldmonitor-7-mar-2026.jpg"
+   ],
+   "try_it": {
+    "site": "https://www.worldmonitor.app",
+    "mac": {
+     "name": "World.Monitor_2.11.12_aarch64.dmg",
+     "url": "https://github.com/koala73/worldmonitor/releases/download/v2.11.12/World.Monitor_2.11.12_aarch64.dmg",
+     "mb": 67
+    }
+   },
+   "id": "G50"
+  },
+  {
+   "name": "daily_stock_analysis",
+   "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "repo": "ZhuLinsen/daily_stock_analysis",
+   "stars_total": 79293,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_today": 87,
+   "stars_7d": 601,
+   "days_on_list": 2,
+   "area": "生活",
+   "repeat": {
+    "first": "2026-12-23",
+    "change": "在榜第 2 天，今日 +87 星",
+    "from": "2026-12-23-G02"
+   },
+   "brief": "AI 每天分析自选股，推到飞书",
+   "what": "LLM 驱动的股票分析：汇总行情、技术指标和新闻，生成带评分和买卖点的日报，工作日定时跑，支持飞书 webhook 推送。",
+   "uses": [
+    {
+     "area": "生活",
+     "how": "自选股每天出一份报告推到飞书，理财参考"
+    },
+    {
+     "area": "工作",
+     "how": "它的 Actions 定时加飞书推送写法，可借来改进 ai-radar"
+    }
+   ],
+   "setup": "Fork 后在 Secrets 配 AI 密钥、`STOCK_LIST`、飞书 webhook，启用 Actions",
+   "safety": "黄",
+   "risk_brief": "要 AI 和推送密钥，分析仅供参考",
+   "safety_note": "要把 AI、新闻搜索和推送密钥放进 Secrets，输出的买卖点不构成投资建议。防范：只用 Secrets，不要把 `.env` 提交到公开仓库。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "自选股每日报告推飞书",
+     "ai-radar 的 Actions 定时和飞书推送写法对照",
+     "A 股、港股、美股多市场盯盘"
+    ],
+    "how": [
+     "汇总行情、K 线、指标和新闻后交给 LLM 写决策报告",
+     "GitHub Actions 工作日 18:00（北京时间）定时跑",
+     "飞书、企业微信、Telegram、邮件等推送"
+    ],
+    "example": "Fork 仓库，在 Actions 手动运行「每日股票分析」测一次",
+    "effect": [
+     {
+      "text": "README 说明 Actions 免服务器部署，默认工作日 18:00 北京时间运行",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "AI 模型密钥、`STOCK_LIST`、飞书 webhook，新闻搜索密钥可选",
+     "where": "GitHub Actions",
+     "cost": "AI 调用按量，行情走免费源"
+    },
+    "steps": [
+     "Fork 仓库",
+     "在 Secrets 填 AI 密钥、`STOCK_LIST`、`FEISHU_WEBHOOK_URL`",
+     "启用 Actions，手动跑一次",
+     "看飞书是否收到报告"
+    ],
+    "fit": "对 ai-radar：参考它 Actions 配置和多渠道推送的写法；股票分析本身属个人理财，和日报是两件事。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/HEAD/docs/assets/readme_workspace_preview.gif"
+   ],
+   "try_it": {
+    "site": "https://dsa.zhulinsen.tech",
+    "mac": {
+     "name": "daily-stock-analysis-macos-arm64-v3.37.0.dmg",
+     "url": "https://github.com/ZhuLinsen/daily_stock_analysis/releases/download/v3.37.0/daily-stock-analysis-macos-arm64-v3.37.0.dmg",
+     "mb": 224
+    }
+   },
+   "id": "G51"
+  },
+  {
+   "name": "Cherry Studio（AI 工作台）",
+   "url": "https://github.com/CherryHQ/cherry-studio",
+   "on": [
+    "GitHub 日榜",
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "CherryHQ/cherry-studio",
+   "stars_total": 55057,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "stars_today": 43,
+   "stars_7d": 302,
+   "days_on_list": 1,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-30",
+    "change": "今日 +43 星",
+    "from": "2026-12-30-G02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "能同时接多个模型、带知识库的 AI 桌面客户端",
+   "what": "支持 Windows、macOS、Linux 的 AI 桌面客户端：在一个界面里和多个模型聊天、让代理处理文件和多步任务、建知识库、生成图片。也有 iOS 和 Android 版。它是开源替代品清单里「多模型 AI 桌面客户端」的代表，中文社区很活跃。AGPL-3.0，商用要留意开源义务。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "一个客户端切换不同模型写标书、翻译、总结资料"
+    },
+    {
+     "area": "生活",
+     "how": "用知识库管理自己的资料，随时提问"
+    }
+   ],
+   "setup": "官网下载安装包，填各模型的 API Key 或登录对应账号",
+   "safety": "绿",
+   "images": [
+    "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.github/images/readme/agent-light-en.webp",
+    "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.github/images/readme/chat-light-en.webp",
+    "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.github/images/readme/provider-light-en.webp",
+    "https://raw.githubusercontent.com/CherryHQ/cherry-studio/HEAD/.github/images/readme/knowledge-light-en.webp"
+   ],
+   "try_it": {
+    "site": "https://cherryai.com",
+    "mac": {
+     "name": "Cherry-Studio-2.2.12-mac-arm64.dmg",
+     "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-mac-arm64.dmg",
+     "mb": 228
+    }
+   },
+   "id": "G52"
+  },
+  {
+   "name": "Kirara AI 聊天机器人",
+   "url": "https://github.com/lss233/kirara-ai",
+   "on": [
+    "GitHub 日榜",
+    "中文日榜"
+   ],
+   "repo": "lss233/kirara-ai",
+   "stars_total": 19925,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "stars_today": 35,
+   "stars_7d": 195,
+   "days_on_list": 3,
+   "area": "创业",
+   "repeat": {
+    "first": "2027-01-01",
+    "change": "在榜第 3 天，今日 +35 星",
+    "from": "2027-01-01-G14"
+   },
+   "need": "聊单客服",
+   "brief": "能接微信 QQ 的 AI 聊天机器人",
+   "what": "可以自己改的 AI 聊天机器人：连接微信、QQ、Telegram、Discord 等平台，支持 DeepSeek、Claude、Gemini、OpenAI、通义等模型，有网页管理界面、工作流、插件市场、关键词触发、人设设定、AI 画图。做了四年、近 2 万星。AGPL 协议。可以拿去改成自动答疑客服。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "给国内客户搭一个微信或 QQ 的自动答疑机器人"
+    },
+    {
+     "area": "生活",
+     "how": "自己用的多平台 AI 助手，群里自动回复"
+    }
+   ],
+   "setup": "Docker 部署，网页里配模型密钥和聊天平台",
+   "safety": "黄",
+   "risk_brief": "接个人微信、QQ 有封号风险",
+   "safety_note": "结论：用小号测试。依据：接入个人聊天账号，平台对第三方机器人有限制。防范：用备用号，限制群聊范围，模型密钥设限额。",
+   "images": [
+    "https://raw.githubusercontent.com/Haibersut/cnblog/refs/heads/main/230783378-34ddb86a-c8d3-47a6-baa5-86e39200b258.jpg",
+    "https://user-images.githubusercontent.com/8984680/230702158-73967aa9-01be-44d6-bbd9-24437e333140.png",
+    "https://user-images.githubusercontent.com/8984680/230702177-de96f89b-053e-4313-a131-715af969db04.png",
+    "https://github.com/user-attachments/assets/0839bff6-47d4-4fe2-a326-056185ef1ad4"
+   ],
+   "try_it": {
+    "site": "https://kirara-docs.app.lss233.com/"
+   },
+   "id": "G53"
+  },
+  {
+   "name": "orca",
+   "url": "https://github.com/stablyai/orca",
+   "on": [
+    "GitHub 周榜",
+    "Github Awesome",
+    "GitHub 月榜",
+    "skills.sh 总榜",
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "stablyai/orca",
+   "stars_total": 229814,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 16198,
+   "days_on_list": 2,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-17",
+    "change": "在榜第 2 天，本周 +18,267 星",
+    "from": "2026-12-26-G02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "用自己的订阅同时跑一队 Claude Code",
+   "what": "桌面和手机端的多 agent 管理器，用你自己的 Claude Code、Codex 订阅并行开多个任务。只读了简介，未深看。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "同时开日报、周报、网站几个 Claude Code 任务"
+    }
+   ],
+   "setup": "桌面客户端安装，用现有订阅登录",
+   "safety": "黄",
+   "risk_brief": "要接管你的 agent 登录和本地仓库",
+   "safety_note": "会拿到 agent 订阅登录态和本地代码访问。防范：只开放要用的仓库，不放主力密钥。",
+   "images": [
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/bots.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/chat-or-terminal.poster.jpg",
+    "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-features/orchestration.poster.jpg"
+   ],
+   "try_it": {
+    "site": "https://orca.dev",
+    "mac": {
+     "name": "orca-macos-arm64.dmg",
+     "url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-macos-arm64.dmg",
+     "mb": 324
+    }
+   },
+   "id": "G54"
+  },
+  {
+   "name": "Agent-Reach",
+   "url": "https://github.com/Panniantong/Agent-Reach",
+   "on": [
+    "GitHub 周榜",
+    "按方向找"
+   ],
+   "repo": "Panniantong/Agent-Reach",
+   "stars_total": 132180,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 8638,
+   "days_on_list": 4,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-10-15",
+    "change": "在榜第 4 天，本周 +8,475 星",
+    "from": "2026-12-28-G01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "让 Claude 读小红书、B站、YouTube、V2EX",
+   "what": "命令行工具，装好后让本机 Agent 读取和搜索 B站、V2EX、GitHub、YouTube、网页（免密钥），登录类平台（小红书、Reddit、LinkedIn）需扫码或复用 Chrome 登录态。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "外贸选题和竞品调研：让 Claude 搜 LinkedIn、Reddit 上的买家话题。"
+    },
+    {
+     "area": "宣传",
+     "how": "扫小红书和 B站同类内容找选题，给图文自媒体用。"
+    }
+   ],
+   "setup": "把 install.md 链接发给 Claude Code 自动装；要 Python 3.10+ 和 uv",
+   "safety": "黄",
+   "risk_brief": "会复制 Chrome 登录态，有封号风险",
+   "safety_note": "首次访问需登录站点时会把 Chrome 的 cookie 复制到专用浏览器，且 Agent 要能跑本地命令；小红书、Twitter 反爬严，可能封号。防范：用小号登录，别用主账号；只认官方仓库，页面提醒有仿冒域名。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 日报：抓 B站、V2EX、YouTube 的补充素材",
+     "外贸选题：搜 LinkedIn、Reddit 上买家在聊什么",
+     "图文自媒体：扫小红书同类内容找选题"
+    ],
+    "how": [
+     "默认渠道（B站、V2EX、GitHub、YouTube、网页）免密钥",
+     "可选渠道（小红书、LinkedIn、Reddit）靠扫码或复用 Chrome 登录态"
+    ],
+    "example": "对 Claude Code 说：用 Agent-Reach 搜 B站和 V2EX 上最近关于 AI 外贸获客的讨论，列出 10 条",
+    "effect": [
+     {
+      "text": "README 称只读、不发帖不评论，登录态只存本机（作者自述，未验证代码）",
+      "url": "https://github.com/Panniantong/Agent-Reach"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Python 3.10+、uv；语音转文字另需 Groq 或 OpenAI 密钥",
+     "where": "他 Mac",
+     "cost": "免费（语音转文字按量计费）"
+    },
+    "steps": [
+     "把 README 里的 install.md 链接发给 Claude Code，让它安装",
+     "先只用免密钥渠道试 B站和 V2EX",
+     "需要小红书时用小号扫码登录",
+     "让 Claude 跑上面的示例，看输出"
+    ],
+    "fit": "补 ai-radar 抓不到的中文平台素材，也能给外贸官网做选题调研；别用 pip 装同名包。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach"
+   ],
+   "try_it": {
+    "site": "https://agent-reach.ai"
+   },
+   "id": "G55"
+  },
+  {
+   "name": "paperclip",
+   "url": "https://github.com/paperclipai/paperclip",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "paperclipai/paperclip",
+   "stars_total": 126201,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "创业",
+   "repeat": {
+    "first": "2026-11-02",
+    "change": "Skills 话题推荐",
+    "from": "2027-01-01-G21"
+   },
+   "need": "一人公司",
+   "brief": "像管公司一样管一队 AI 代理，分目标、看成本",
+   "what": "Node.js 服务加网页界面：给 AI 代理设组织架构、目标和预算，一个看板上分配任务、看进度和花费，每个代理可以选不同的模型和代理框架。作者比喻：OpenClaw 是员工，Paperclip 是公司。适合一个人同时指挥多个 AI 干活，近 13 万星。要自己配各代理的密钥，花钱要盯着。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "一个人做生意时，让多个 AI 分别跑客户调研、写开发信、做内容"
+    },
+    {
+     "area": "工作",
+     "how": "在一个看板上看每个任务的 AI 花了多少钱"
+    }
+   ],
+   "setup": "`npx paperclipai@latest onboard --yes`，需 Node",
+   "safety": "黄",
+   "risk_brief": "调度多个 AI 自动干活，会花钱",
+   "safety_note": "结论：可试，必须设预算。依据：多代理自动运行、花费不可控，要配多个模型凭据。防范：先设低预算上限，只给测试目录权限，不连生产系统和付款账号。",
+   "images": [
+    "https://raw.githubusercontent.com/paperclipai/paperclip/1ec33ffd8b597f7e36aac3e2fbb4665b8c42dc3c/doc/assets/four-pillars-light.png",
+    "https://raw.githubusercontent.com/paperclipai/paperclip/HEAD/doc/assets/banner.jpg"
+   ],
+   "try_it": {
+    "site": "https://paperclip.ing"
+   },
+   "id": "G56"
+  },
+  {
+   "name": "claude-mem",
+   "url": "https://github.com/thedotmack/claude-mem",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找"
+   ],
+   "repo": "thedotmack/claude-mem",
+   "stars_total": 124885,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-25",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-28-S01"
+   },
+   "need": "其他",
+   "brief": "给 Claude Code 加跨会话记忆，装完自动记",
+   "what": "用钩子记录每次工具调用，AI 压缩成观察记录，下次开会话自动注入相关上下文；数据存本机 SQLite，有本地网页查看器。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar、投标方案这类跨天项目，不用每次重新交代背景。"
+    }
+   ],
+   "install": "`npx claude-mem install`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "钩子读所有工具调用，遥测默认开",
+   "safety_note": "会通过钩子记录会话里的全部工具调用，跑本地 HTTP 服务，遥测和每日自动更新默认开启。防范：先 `npx claude-mem telemetry disable`，把 `CLAUDE_MEM_AUTO_UPDATE` 设为 false，别在含密钥的会话里用；云同步不要开。",
+   "images": [
+    "https://raw.githubusercontent.com/thedotmack/claude-mem/main/docs/public/cm-preview.gif"
+   ],
+   "try_it": {
+    "site": "https://claude-mem.ai"
+   },
+   "id": "G57"
+  },
+  {
+   "name": "t3code",
+   "url": "https://github.com/pingdotgg/t3code",
+   "on": [
+    "GitHub 周榜",
+    "Github Awesome",
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "pingdotgg/t3code",
+   "stars_total": 120465,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 8108,
+   "days_on_list": 4,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-11",
+    "change": "在榜第 4 天，本周 +8,905 星",
+    "from": "2026-12-25-G02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "桌面、网页、手机上控制 Claude Code",
+   "what": "开源界面，在本机跑 Claude Code、Codex，用你已有的订阅；可在桌面、网页和手机 App 里控制。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "出门时用手机看 Claude Code 在 Mac 上跑到哪一步"
+    },
+    {
+     "area": "生活",
+     "how": "同时开多个项目的会话，不用开多个终端"
+    }
+   ],
+   "setup": "`brew install --cask t3-code`，或 `npx t3@latest`；要先登录 `claude auth login`",
+   "safety": "黄",
+   "risk_brief": "手机远程控制本机的代理，权限大",
+   "safety_note": "只看了 README。远程访问会让手机能操作你本机的代理。防范：只在自己设备间连，按文档配远程访问，别暴露端口。",
+   "images": [
+    "https://raw.githubusercontent.com/pingdotgg/t3code/HEAD/.github/readme/hero.webp"
+   ],
+   "try_it": {
+    "site": "https://t3.codes",
+    "mac": {
+     "name": "T3-Code-0.1.18-arm64.dmg",
+     "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.dmg",
+     "mb": 237
+    }
+   },
+   "id": "G58"
+  },
+  {
+   "name": "open-design",
+   "url": "https://github.com/nexu-io/open-design",
+   "on": [
+    "Skills 话题",
+    "Github Awesome"
+   ],
+   "repo": "nexu-io/open-design",
+   "stars_total": 114343,
+   "license": "Apache-2.0",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-16",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-16-G01"
+   },
+   "brief": "本地设计工作台：原型、网页、PPT 都能出",
+   "what": "开源的协作式设计工作台，借你已有的 Claude Code、Codex 等当引擎，读 DESIGN.md 保持品牌一致，自带 100+ 技能和 151 套设计系统，产出原型、网站、演示稿、图片。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给投标方案、汇报 PPT 出带统一风格的初稿。"
+    },
+    {
+     "area": "宣传",
+     "how": "外贸官网落地页原型和海外推广配图。"
+    }
+   ],
+   "install": "`od mcp install claude`",
+   "setup": "Mac 下载桌面版即可；或 Docker；需已装 Claude Code 或自备模型 Key",
+   "safety": "黄",
+   "risk_brief": "要模型 Key，应用常驻本地服务",
+   "safety_note": "Apache-2.0，部分内置模板另有许可证（如 MIT）。可自带 Key 或用官方云服务登录，Docker 方式会开本地端口并要自设令牌。我只读了 README，没跑过。防范：商用前核对模板许可证，Docker 令牌用随机值。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "汇报 PPT 初稿生成",
+     "外贸官网落地页原型",
+     "ai-radar 网站页面改版方案"
+    ],
+    "how": [
+     "调用本机编码 agent 做设计引擎",
+     "读 DESIGN.md 保持品牌一致",
+     "100+ 技能、151 套设计系统可选"
+    ],
+    "example": "对 Claude 说：「用 open-design 按我的 DESIGN.md 做一份 10 页的投标方案汇报稿」",
+    "effect": [
+     {
+      "text": "README 称可产出原型、网站、演示稿、图片和动效，没给对比数据",
+      "url": "https://github.com/nexu-io/open-design"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "半小时",
+     "tools": "桌面安装包；Claude Code 或自备 API Key",
+     "where": "他 Mac",
+     "cost": "免费（用自己的模型额度）"
+    },
+    "steps": [
+     "从 GitHub Releases 下载 Mac 版并打开",
+     "在设置里选已装的 Claude Code 当引擎",
+     "写一份 DESIGN.md 放品牌色和字体",
+     "让它出一页汇报稿，对比手工做的省多少时间"
+    ],
+    "fit": "接在汇报 PPT 的版式和初稿这一步，替换手动排版；效果没人评价，先拿一份旧汇报试。"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/docs/screenshots/product-tour/home-workspace-2026-09-30-220844.png",
+    "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/docs/screenshots/product-tour/all-projects-2026-09-30-220900.webp",
+    "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/docs/screenshots/product-tour/design-systems-stripe-2026-09-30-220910.png",
+    "https://raw.githubusercontent.com/nexu-io/open-design/HEAD/docs/screenshots/product-tour/plugins-skills-2026-09-30-220917.png"
+   ],
+   "try_it": {
+    "site": "https://open-design.ai",
+    "mac": {
+     "name": "open-design-0.27.4-mac-arm64.dmg",
+     "url": "https://github.com/nexu-io/open-design/releases/download/open-design-v0.27.4/open-design-0.27.4-mac-arm64.dmg",
+     "mb": 412
+    }
+   },
+   "id": "G59"
+  },
+  {
+   "name": "OmniRoute",
+   "url": "https://github.com/cheaper-inference/OmniRoute",
+   "on": [
+    "GitHub 周榜",
+    "按方向找"
+   ],
+   "repo": "cheaper-inference/OmniRoute",
+   "stars_total": 98822,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 2461,
+   "days_on_list": 4,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-27",
+    "change": "在榜第 4 天，本周 +2,401 星",
+    "from": "2026-12-27-G02"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "一个 /v1 接口聚合免费额度，自动切换服务商",
+   "what": "把 541 家模型服务商的免费额度、你的付费 Key 收进一个 `/v1` 端点，额度用完自动换下一家，并做提示压缩省 token。**自称 78 家有免费额度，数字未核实。**",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 Claude Code、Codex 配一个备用线路，额度吃紧时不中断"
+    },
+    {
+     "area": "创业",
+     "how": "做小产品时压低模型调用成本"
+    }
+   ],
+   "setup": "npm 安装后本地起服务，把各家 Key 填进面板",
+   "safety": "黄",
+   "risk_brief": "集中保管多家 API Key",
+   "safety_note": "网关会存所有服务商 Key，免费线路的请求内容会经第三方。防范：只放测试用 Key，不过敏感数据，本机监听不对外开放。",
+   "images": [
+    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/screenshots/MainOmniRoute.png",
+    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/public/images/omniroute-video.jpg",
+    "https://i.ytimg.com/vi/1GWGCjrgppI/hqdefault.jpg",
+    "https://i.ytimg.com/vi/Ib-boTvKCIY/hqdefault.jpg"
+   ],
+   "try_it": {
+    "site": "https://omniroute.online",
+    "mac": {
+     "name": "OmniRoute-3.8.57-arm64.dmg",
+     "url": "https://github.com/cheaper-inference/OmniRoute/releases/download/v3.8.57/OmniRoute-3.8.57-arm64.dmg",
+     "mb": 424
+    }
+   },
+   "id": "G60"
+  },
+  {
+   "name": "dsh-go（手机遥控编码代理）",
+   "url": "https://github.com/ccch1mneyyy/dsh-Go",
+   "on": [
+    "GitHub 月榜",
+    "HelloGitHub"
+   ],
+   "repo": "ccch1mneyyy/dsh-Go",
+   "stars_total": 88734,
+   "license": "AGPL-3.0",
+   "license_tier": "托管要公开改动",
+   "stars_7d": 10630,
+   "days_on_list": 1,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-30",
+    "change": "本月 +54,433 星",
+    "from": "2026-12-30-G26"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "手机上用 Claude Code 等代理的客户端",
+   "what": "HelloGitHub 推荐的社区客户端：在手机（安卓、iOS、鸿蒙）和电脑上用原生界面聊天，也能 SSH 或远程遥控电脑上的 Claude Code、Codex、Gemini CLI 等代理，管理 MCP 和插件，多个代理能在一个房间里分工。模型 key 填自己的，按提供方计费。AGPL-3.0，iOS 版是未签名包。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "离开电脑时用手机看进度、批准 Claude Code 的命令"
+    },
+    {
+     "area": "科技",
+     "how": "研究多代理协作的界面做法"
+    }
+   ],
+   "setup": "下载对应平台安装包，填模型 Key，用 SSH 连电脑",
+   "safety": "黄",
+   "risk_brief": "能远程执行命令，iOS 为未签名包",
+   "safety_note": "结论：权限大，谨慎。依据：客户端可通过 SSH 控制电脑上的代理并保存模型 Key。防范：用专用 SSH 密钥，Key 设额度，只装官方包。",
+   "images": [
+    "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/HEAD/docs/assets/hero-zh-light.webp",
+    "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/HEAD/docs/assets/f-agents-zh-light.webp",
+    "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/HEAD/docs/assets/f-hive-zh-light.webp",
+    "https://raw.githubusercontent.com/ccch1mneyyy/dsh-Go/HEAD/docs/assets/f-companion-zh-light.webp"
+   ],
+   "try_it": {
+    "mac": {
+     "name": "dsh-go-macos-arm64-2.4.0.dmg",
+     "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.4.0/dsh-go-macos-arm64-2.4.0.dmg",
+     "mb": 99
+    }
+   },
+   "id": "G61"
+  },
+  {
+   "name": "deer-flow",
+   "url": "https://github.com/bytedance/deer-flow",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "repo": "bytedance/deer-flow",
+   "stars_total": 88596,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 1866,
+   "days_on_list": 3,
+   "area": "创业",
+   "repeat": {
+    "first": "2026-12-31",
+    "change": "在榜第 3 天，本周 +1,368 星",
+    "from": "2026-12-31-G25"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "字节开源的长时任务超级代理，能研究、写代码、做内容",
+   "what": "DeerFlow 2.0 把子代理、记忆、沙箱和技能组织在一起，一个任务可以跑几分钟到几小时：自己查资料、写代码、生成报告。8.7 万星，MIT 许可。比 Claude Code 更像「交办后去喝茶」的研究员，配置较重。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "交给它做一份海外市场调研长报告"
+    },
+    {
+     "area": "科技",
+     "how": "了解长时任务代理的架构"
+    }
+   ],
+   "setup": "按 README 用 Docker 或本地 Python 部署，需配模型密钥",
+   "safety": "绿",
+   "images": [
+    "https://github.com/user-attachments/assets/077edef4-d560-41af-bb0d-d0a5f14fcc20"
+   ],
+   "try_it": {
+    "site": "https://deerflow.tech"
+   },
+   "id": "G62"
+  },
+  {
+   "name": "claude-code-best-practice",
+   "url": "https://github.com/shanraisshan/claude-code-best-practice",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "shanraisshan/claude-code-best-practice",
+   "stars_total": 77557,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-17",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-26-G04"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "Claude Code 用法清单，附 agent、命令示例",
+   "what": "社区整理的 Claude Code 最佳实践：agent、命令、Skills 写法、编排流程和 Boris 的技巧，12-25 刚更新。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "对照检查 ai-radar 的提示词和 Skills 写法有没有漏掉的用法"
+    }
+   ],
+   "setup": "纯文档，直接读，不用装",
+   "safety": "绿",
+   "images": [
+    "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/!/thumbnail/video-1.png",
+    "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/!/thumbnail/video-2.png",
+    "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/!/thumbnail/presentation-1.png",
+    "https://raw.githubusercontent.com/shanraisshan/claude-code-best-practice/HEAD/!/root/github-trending.png"
+   ],
+   "try_it": {
+    "site": "https://linkedin.com/in/shanraisshan"
+   },
+   "id": "G63"
+  },
+  {
+   "name": "huashu-design",
+   "url": "https://github.com/alchaincyf/huashu-design",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "alchaincyf/huashu-design",
+   "stars_total": 33138,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "工作",
+   "repeat": {
+    "first": "2026-10-27",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-23-S03"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "一句话出网页、PPTX、小红书图文",
+   "what": "设计 Skill：给六个方向、选三个做完。能出网页、App 原型、可编辑 PPTX、信息图 PDF、小红书 3:4 图文和 App Store 宣传图。核心流程本地跑，不要密钥。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "投标方案、汇报 PPT 直接出可编辑 PPTX"
+    },
+    {
+     "area": "宣传",
+     "how": "批量出小红书图文和海外宣传图"
+    }
+   ],
+   "install": "`npx skills add alchaincyf/huashu-design`",
+   "works_with": "Claude Code",
+   "safety": "黄",
+   "risk_brief": "会写本地文件，云端功能要自备密钥",
+   "safety_note": "核心流程本地运行；`scripts/cloud/` 里的配音、视频审核要自备密钥，首次调用要加 `--yes`。许可证页面未标明。防范：不用云端功能，商用前看仓库许可说明。",
+   "project": "投标方案、汇报 PPT、会议纪要",
+   "card": {
+    "uses": [
+     "投标方案、汇报 PPT 出可编辑 PPTX",
+     "外贸官网产品图和信息图",
+     "海外社媒的图文套图"
+    ],
+    "how": [
+     "一句话出六个方向，选三个做成",
+     "导出 PPTX、PDF、PNG、MP4、GIF",
+     "92 种风格库带样图"
+    ],
+    "example": "对 Claude 说：「用 huashu-design 做一份 10 页的投标方案 PPT，主题是……」",
+    "effect": [
+     {
+      "text": "README 列出输出格式：HTML 和可编辑 PPTX、信息图、小红书 3:4 图文、App Store 宣传图",
+      "url": "https://github.com/alchaincyf/huashu-design"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "一行装好",
+     "tools": "Node（npx）；可选自备图片生成 API",
+     "where": "他 Mac",
+     "cost": "免费，云端功能自备密钥另计"
+    },
+    "steps": [
+     "运行 `npx skills add alchaincyf/huashu-design`",
+     "只装进 SKILL.md 时先 `npm i -g skills@latest` 再重装",
+     "让 Claude 出一页 PPT 试试，检查 PPTX 能否在 Keynote 或 PowerPoint 里编辑"
+    ],
+    "fit": "接到汇报 PPT 和投标方案：用它出初稿 PPTX，替代手动排版，要先试中文字体和版式是否稳。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://img.youtube.com/vi/m-_BlUdcIvw/maxresdefault.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-east.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-app.jpg",
+    "https://raw.githubusercontent.com/alchaincyf/huashu-design/HEAD/assets/style-specimens/sheet-xhs.jpg"
+   ],
+   "try_it": {
+    "site": "https://www.huasheng.ai/skills/huashu-design/"
+   },
+   "id": "G64"
+  },
+  {
+   "name": "AiToEarn",
+   "url": "https://github.com/yikart/AiToEarn",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "yikart/AiToEarn",
+   "stars_total": 31496,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "宣传",
+   "repeat": {
+    "first": "2026-11-30",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-18-G01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "一人公司的多平台内容发布和运营智能体",
+   "what": "AI 内容营销智能体：通过 MCP 让 Codex、豆包等助手写稿、规划，并发布到抖音、小红书、B站、TikTok、YouTube、LinkedIn 等国内外十几个平台。有中国站和国际站，要账号授权。",
+   "uses": [
+    {
+     "area": "宣传",
+     "how": "口播视频做好后一次分发到 YouTube、TikTok、LinkedIn"
+    },
+    {
+     "area": "创业",
+     "how": "外贸官网的内容跟着同步到海外社媒"
+    }
+   ],
+   "setup": "装助手插件（有 Codex、豆包等包），OAuth 授权各平台账号",
+   "safety": "黄",
+   "risk_brief": "要授权各社媒账号代发内容",
+   "safety_note": "插件通过 MCP 连接官方站，需 OAuth 授权多个社媒账号，能代你发布。防范：先用小号，只授权一个平台，看清授权范围。",
+   "project": "商务英语口播视频",
+   "card": {
+    "uses": [
+     "商务英语口播视频：一次发布到多平台",
+     "外贸官网：把新文章同步成社媒图文"
+    ],
+    "how": [
+     "MCP 工具列出渠道并发布",
+     "内置内容规划技能 `skills/aitoearn`",
+     "中国站和国际站分开"
+    ],
+    "example": "对助手说「列出可用发布渠道」（调用 `list_channel_platforms`）",
+    "effect": [
+     {
+      "text": "README 列出支持的国内外平台，并有 Trendshift 榜上徽章",
+      "url": "https://github.com/yikart/AiToEarn"
+     }
+    ],
+    "reviews": [],
+    "reviews_note": "还没人评价",
+    "deploy": {
+     "level": "半小时",
+     "tools": "支持 MCP 的助手、各平台账号",
+     "where": "他 Mac",
+     "cost": "自托管免费；官方站是否收费 README 未写"
+    },
+    "steps": [
+     "看 README 选国际版安装提示词",
+     "让助手跑安装脚本",
+     "OAuth 授权一个平台并验证",
+     "发一条测试内容"
+    ],
+    "fit": "接在口播视频成片之后做分发，省去逐个平台手动上传；注意 Claude 系助手没有专用包，要用通用技能。"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/assets/workbuddy-expert.png",
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/presentation/monetize-cn.png",
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/presentation/publish-cn.png",
+    "https://raw.githubusercontent.com/yikart/AiToEarn/HEAD/presentation/channel-cn.png"
+   ],
+   "try_it": {
+    "site": "https://aitoearn.ai/"
+   },
+   "id": "G65"
+  },
+  {
+   "name": "Horizon",
+   "url": "https://github.com/Thysrael/Horizon",
+   "on": [
+    "GitHub 周榜",
+    "GitHub 月榜"
+   ],
+   "repo": "Thysrael/Horizon",
+   "stars_total": 25265,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 6767,
+   "days_on_list": 5,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-11-05",
+    "change": "在榜第 5 天，本周 +8,402 星",
+    "from": "2026-12-25-G01"
+   },
+   "brief": "自建 AI 新闻雷达，出中英文日报并推飞书",
+   "what": "多来源抓取（HN、RSS、Reddit、GitHub 等），AI 打分去重，生成中英文每日简报，可发布到 GitHub Pages，用 webhook 推飞书、钉钉。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "和 ai-radar 做同一件事，可参考它的打分去重和飞书推送写法"
+    },
+    {
+     "area": "创业",
+     "how": "给外贸客户做行业简报，当通讯内容来源"
+    }
+   ],
+   "setup": "Python 3.11+，`uv sync` 后 `uv run horizon-wizard`；要一个 AI 模型 Key",
+   "safety": "黄",
+   "risk_brief": "要 AI Key，Twitter 要 Apify",
+   "safety_note": "只看了 README。需要模型 API Key，部分来源要第三方凭证。防范：Key 放环境变量，不提交仓库。",
+   "project": "ai-radar 日报",
+   "card": {
+    "uses": [
+     "ai-radar 的摘要和打分环节参考",
+     "ai-radar 的飞书 webhook 推送对照",
+     "给外贸客户出每日行业简报"
+    ],
+    "how": [
+     "按处理档（tech-news 等）设不同打分规则",
+     "分数阈值加话题去重和配额",
+     "输出 Markdown、Pages 站点、邮件和多种 webhook"
+    ],
+    "example": "`uv run horizon-wizard` 生成配置后 `uv run horizon --hours 24`",
+    "effect": [
+     {
+      "text": "README 列出的来源：HN、RSS、Reddit、Telegram、GitHub、GDELT、Google News，推送含飞书",
+      "url": "https://github.com/Thysrael/Horizon"
+     }
+    ],
+    "reviews": [],
+    "deploy": {
+     "level": "半小时",
+     "tools": "Python 3.11+、uv、AI 模型 Key",
+     "where": "GitHub Actions（README 提供工作流）",
+     "cost": "按模型用量，约几美元每月（推断）"
+    },
+    "steps": [
+     "克隆仓库，`uv sync`",
+     "`uv run horizon-wizard` 生成 data/config.json",
+     "在 .env 填模型 Key",
+     "`uv run horizon` 跑一次看输出",
+     "要定时就启用 Actions 工作流"
+    ],
+    "fit": "ai-radar 现在靠 Claude 一次写完，Horizon 的分档打分和话题去重可借来做抓取后的预筛；不建议整体替换。",
+    "reviews_note": "还没人评价"
+   },
+   "images": [
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/overview_en.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/one_news_en.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/terminal_log.png",
+    "https://raw.githubusercontent.com/Thysrael/Horizon/HEAD/docs/assets/feishu_en.png"
+   ],
+   "try_it": {
+    "site": "https://www.horizon1123.top"
+   },
+   "id": "G66"
+  },
+  {
+   "name": "reverse-api-engineer",
+   "url": "https://github.com/kalil0321/reverse-api-engineer",
+   "on": [
+    "GitHub 周榜",
+    "GitHub 月榜"
+   ],
+   "repo": "kalil0321/reverse-api-engineer",
+   "stars_total": 18298,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 6414,
+   "days_on_list": 4,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-22",
+    "change": "在榜第 4 天，本周 +7,424 星",
+    "from": "2026-12-22-G03"
+   },
+   "brief": "浏览网站，自动生成它用的 API 客户端",
+   "what": "你给网址和目标，浏览器（人或 AI 驱动）访问时抓流量存成 HAR，再让模型读流量写出 Python 等语言的 API 客户端。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "给 ai-radar 抓没有官方接口的榜单页，省去手翻 DevTools"
+    },
+    {
+     "area": "创业",
+     "how": "外贸里抓公开的招标、供应商列表前先摸清它的接口"
+    }
+   ],
+   "setup": "`pip install reverse-api-engineer`，Python 3.11+，要配一个模型的 API Key",
+   "safety": "黄",
+   "risk_brief": "浏览器自动化，抓取要守站点条款",
+   "safety_note": "会驱动浏览器并读取网络流量，登录态的请求可能带出 Cookie。防范：不要在登录自己重要账号的浏览器里用；抓取前看目标站的服务条款。",
+   "images": [
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/main/assets/reverse-api-banner.png",
+    "https://raw.githubusercontent.com/kalil0321/reverse-api-engineer/HEAD/assets/rae-desktop-demo.gif"
+   ],
+   "try_it": {
+    "site": "https://reverseapi.dev"
+   },
+   "id": "G67"
+  },
+  {
+   "name": "anarlog",
+   "url": "https://github.com/fastrepl/anarlog",
+   "on": [
+    "GitHub 月榜",
+    "IT咖啡馆",
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "repo": "fastrepl/anarlog",
+   "stars_total": 15563,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 1047,
+   "days_on_list": 0,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-22",
+    "change": "本月 +5,549 星",
+    "from": "2026-12-22-G01"
+   },
+   "need": "文档会议",
+   "brief": "不拉机器人进会的本地 AI 会议纪要",
+   "what": "开源版 Granola。听本机音频做转写，笔记存本地 SQLite，不往会议里派机器人；可以自带模型密钥（BYOK），桌面端 Rust 写成。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "开会时自动出纪要和待办，替代手写会议纪要，音频不用上传别人的服务器"
+    },
+    {
+     "area": "生活",
+     "how": "线上课程、英语听力当笔记用，转写后留本地"
+    }
+   ],
+   "setup": "官网下载桌面端安装；转写可在本机跑，要云端模型时自带 API Key",
+   "safety": "黄",
+   "risk_brief": "要读系统音频和麦克风权限",
+   "safety_note": "桌面应用，需要系统音频和麦克风授权，笔记存本地。我只看了 README，没读源码。防范：先用本机转写，不填云端密钥；只在自己的会议上用，录音前告知对方。",
+   "images": [
+    "https://raw.githubusercontent.com/fastrepl/anarlog/HEAD/assets/readme/anarlog-2.0-demo.gif"
+   ],
+   "try_it": {
+    "site": "https://anarlog.so",
+    "mac": {
+     "name": "anarlog-macos-aarch64.dmg",
+     "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-macos-aarch64.dmg",
+     "mb": 181
+    }
+   },
+   "id": "G68"
+  },
+  {
+   "name": "claude-code-action",
+   "url": "https://github.com/anthropics/claude-code-action",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "repo": "anthropics/claude-code-action",
+   "stars_total": 11347,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "stars_7d": 528,
+   "days_on_list": 3,
+   "area": "工作",
+   "repeat": {
+    "first": "2026-12-27",
+    "change": "在榜第 3 天，本周 +922 星",
+    "from": "2026-12-27-G01"
+   },
+   "brief": "官方 Claude Code GitHub Action，可在 PR 里干活",
+   "what": "Anthropic 官方的 GitHub Action：在 PR、issue 里 @claude 回答问题、审代码、改代码，也能带 prompt 当自动化步骤跑，支持 API Key、Bedrock、Vertex。",
+   "uses": [
+    {
+     "area": "工作",
+     "how": "ai-radar 日报、周报、深挖现在就靠它；可加 PR 自动审查和 `@claude` 修 bug"
+    }
+   ],
+   "install": "`uses: anthropics/claude-code-action@v1`",
+   "setup": "仓库加 workflow，配 `ANTHROPIC_API_KEY` 或 OAuth 令牌",
+   "safety": "黄",
+   "risk_brief": "要 API 凭证和仓库写权限",
+   "safety_note": "官方项目，但 Action 持有仓库写权限和密钥。防范：限制 `--allowedTools`，只给最小 permissions，密钥放 Secrets。",
+   "images": [
+    "https://github.com/user-attachments/assets/1d60c2e9-82ed-4ee5-b749-f9e021c85f4d"
+   ],
+   "try_it": {},
+   "id": "G69"
+  },
+  {
+   "name": "google-maps-scraper",
+   "url": "https://github.com/gosom/google-maps-scraper",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "repo": "gosom/google-maps-scraper",
+   "stars_total": 9096,
+   "license": "MIT",
+   "license_tier": "能托管来卖",
+   "area": "创业",
+   "repeat": {
+    "first": "2026-11-30",
+    "change": "Skills 话题推荐",
+    "from": "2026-12-23-G01"
+   },
+   "need": "AI 助手和 Skills",
+   "brief": "批量抓谷歌地图商家电话、网站、邮箱",
+   "what": "Go 写的开源工具，抓谷歌地图搜索结果：名称、电话、网站、评分、坐标，加 `-email` 还能从商家网站取邮箱，输出 CSV，也带网页界面和 MCP。不要谷歌 API 密钥。",
+   "uses": [
+    {
+     "area": "创业",
+     "how": "按国家和行业搜海外买家名单，外贸找客户的起点"
+    }
+   ],
+   "setup": "Docker 一条命令，输入关键词文件，出 CSV，不要密钥",
+   "safety": "黄",
+   "risk_brief": "抓取工具，发信要守当地规则",
+   "safety_note": "抓谷歌地图可能违反其服务条款，取邮箱后群发要遵守目的国的反垃圾邮件规定。防范：小批量用、不用主账号、发信前先核对退订和合规要求。",
+   "images": [
+    "https://opengraph.githubassets.com/1/gosom/google-maps-scraper"
+   ],
+   "try_it": {},
+   "id": "G70"
+  }
+ ],
+ "needs_today": [
+  "AI 助手和 Skills",
+  "文档会议",
+  "自动化",
+  "外贸获客",
+  "SEO 和 AI 搜索",
+  "建站"
+ ],
+ "passed": [
+  "el4cteo/rust-blender-mcp",
+  "activepieces/activepieces",
+  "qinxujunai/voiceflow",
+  "andrew-babo/gflow4ai",
+  "1panel-dev/maxkb",
+  "cyletix/cyime",
+  "el4cteo/fast-anything",
+  "nukeop/nuclear",
+  "elementalsouls/claude-bughunter",
+  "raymondhou0917/speak-human-tw",
+  "papapitufo/atlas",
+  "beiyege-01/dsh-voice-ai-girlfriend",
+  "leon-ai/leon",
+  "shaongitbd/doory",
+  "ruvnet/ruflo",
+  "xerj-org/xerj",
+  "lingxling/awesome-skills-cn",
+  "codewithnitish01/openultron",
+  "ruvnet/ruview",
+  "khang99kl/claude-skills-zh",
+  "qybaihe/bla",
+  "google-gemini/gemini-cli",
+  "hzdavy/motedeck",
+  "deusdata/codebase-memory-mcp",
+  "kael-odin/awesome-academic-research-skills",
+  "latent-spaces/brag",
+  "4ian/gdevelop",
+  "modelflare-ai/anymodelbot",
+  "simstudioai/sim",
+  "aizuda/flowlong",
+  "zj-unicom-ai/uniemployee",
+  "budibase/budibase",
+  "wss7750/shanhui-ai-kefu",
+  "cloudflare/kitesurf",
+  "blotato/contentskills",
+  "nusquama/n8nworkflows.xyz",
+  "tofeeqaroos76-coder/beyond-the-blue",
+  "ardia-browser/ardia",
+  "arcenox-co/tickerq",
+  "x-mars/zabbix-alert-wechat",
+  "tubelabhq/youtube-research-skills",
+  "geekgeekrun/geekgeekrun",
+  "starwingcc/linuxdo-lark-ui",
+  "hindsightai/flywheel",
+  "open-rpa/openrpa",
+  "seasnakes/gloria-prompt-archive",
+  "amontlabs/lcu",
+  "dograh-hq/dograh",
+  "thsrite/medialinker",
+  "sheying2013/openbrowser",
+  "cypress-io/cypress",
+  "flydoos/feishurevokemsgpatcher",
+  "iagoesteevezz/toysrust",
+  "crimsoncrossbunker/cataclysm-cleanwater-bomb",
+  "kytyps5/kytyps5",
+  "laravel-lang/lang",
+  "ccsh/iptv",
+  "wangyinbo-gif/zh-book-pipeline",
+  "yuntu2026/yt-cursor-skin",
+  "cdk8s/cdk8s-team-style",
+  "deeplethe/utopia",
+  "paddlepaddle/paddlex",
+  "lzwme/scoop-proxy-cn",
+  "alchaincyf/deepseek-harness-orange-book",
+  "suitenumerique/docs",
+  "dubaoxu/distillation-skills",
+  "valen-team/valen-skydive",
+  "towardsyoung/muse-digital-human",
+  "mahimairaja/tinyasr.blood",
+  "qpdf/qpdf",
+  "guzhezao/xhs-content-skill",
+  "immunant/c2rust",
+  "tomcatxue/mycookiecenter",
+  "corpdock-ai/corpdock",
+  "ssnangua/colortxt",
+  "resarytrew/bookworm",
+  "slowmist/knowledge-base",
+  "freeleepm/mini-contract",
+  "atulsharmx/internship-automation",
+  "ever-co/gauzy",
+  "githubvpn007/v2raynvpn",
+  "xd-mhloo/facebook-gql-scraper",
+  "espocrm/espocrm",
+  "bizspring-mall/bizspring-cross-border-mall",
+  "monicahq/monica",
+  "bizspring-open/bizspring-java-mall",
+  "sunmughan/meta-automation",
+  "adrianalonsodev/quilla",
+  "open-mercato/open-mercato",
+  "hahaxiang27/helans-douyin",
+  "bizspring-code/bizspring-mobile-mall",
+  "jaredrhod/ai-marketing-skills",
+  "ishanvyas22/awesome-open-source-systems",
+  "oxbaimao/whitecat-tg-assistant-commercial-build",
+  "questmeet/questmeet-skill",
+  "marmelab/atomic-crm",
+  "imaiwork/imai.work-ai-phone",
+  "neorazorx/facturascripts",
+  "trydirex/direx",
+  "venturedrake/laravel-crm",
+  "synrise25/rss-pod",
+  "weilun88313/b2b-playbook",
+  "artisancloud/powerx",
+  "cporter202/coreclaw-api-directory",
+  "docmd-io/docmd",
+  "shipper-dot-now/conqueror-seo",
+  "ryze-ai-adgent/seo-skills",
+  "retlehs/quien",
+  "umutxyp/seo-promt-master",
+  "corgicorner/bisibility",
+  "justinbeckwith/linkinator",
+  "jdevalk/specification.website",
+  "iannuttall/seo",
+  "knplabs/knppaginatorbundle",
+  "aimeos/aimeos-typo3",
+  "iamrohithrnair/emeraldian",
+  "sethblack/python-seo-analyzer",
+  "gitroomhq/postiz-content-skills",
+  "gooseworks-ai/goose-skills",
+  "agricidaniel/keywordpro",
+  "agricidaniel/claude-youtube",
+  "kirillgreen/seo-machine",
+  "allenlion35/geo-first-principles",
+  "indranilbanerjee/digital-marketing-pro",
+  "marcosmodly/marketing-skill",
+  "teles/awesome-seo",
+  "yan-labs/yan-skills",
+  "gwern/gwern.net",
+  "devcrabs-inc/yandex-metrika-mcp",
+  "blazity/enterprise-commerce",
+  "wei-shaw/claude-relay-service",
+  "ethanplusai/designtaste",
+  "doramart/doracms",
+  "ly525/luban-h5",
+  "vampireflathink/filament-laravel-admin-panel",
+  "dymproject/purest-admin",
+  "oxleaf/cms",
+  "logamee/lin-cms-vue",
+  "pbootcmspro/pbootcms",
+  "xnx3/wangmarket",
+  "yassardaffa1427-ai/unslop-uiux-by-yasra",
+  "squidex/squidex",
+  "godai-master/ai-reference-atlas-zh",
+  "react-hook-form/react-hook-form",
+  "rbetree/menav",
+  "michaelzhao9/cms-harness",
+  "richasy/bili.copilot",
+  "danielroe/airspace",
+  "piwigo/piwigo",
+  "liyupi/sql-mother",
+  "filamentphp/filament",
+  "buqiyuan/vite-vue3-lowcode",
+  "erkamyaman/is-agent-ready",
+  "getgrav/grav",
+  "88899/vercel-hugo",
+  "pursae/pursae"
+ ],
+ "seen": 1870,
+ "youtube": [
+  {
+   "channel": "Github Awesome",
+   "title": "GitHub Trending monthly #14（2026.12）",
+   "url": "https://www.youtube.com/watch?v=dhFLjv7ANbw",
+   "line": "12 月 35 个热门项目点评，今天日报里的 rattle 等出自这一期"
+  },
+  {
+   "channel": "Github Awesome",
+   "title": "Top 35 GitHub Repositories Trending in 2026",
+   "url": "https://www.youtube.com/watch?v=2dDzya_VCEU",
+   "line": "年度 35 个霸榜项目回顾，不少是教代理怎么做事的文本文件"
+  }
+ ],
+ "dropped_note": "跳过的多是给程序员的底层库、只适合某个平台的工具，以及同类里有更好的。",
+ "dropped": [
+  {
+   "name": "headroomlabs-ai/headroom",
+   "url": "https://github.com/headroomlabs-ai/headroom",
+   "on": [
+    "GitHub 日榜",
+    "按方向找"
+   ],
+   "why": "有更好的同类"
+  },
+  {
+   "name": "hiroi-sora/Umi-OCR",
+   "url": "https://github.com/hiroi-sora/Umi-OCR",
+   "on": [
+    "GitHub 日榜",
+    "中文日榜",
+    "补漏"
+   ],
+   "why": "工作生活都用不上"
+  },
+  {
+   "name": "anomalyco/bleed",
+   "url": "https://github.com/anomalyco/bleed",
+   "on": [
+    "Trendshift",
+    "Github Awesome"
+   ],
+   "why": "质量差"
+  },
+  {
+   "name": "Mahanaicoach/google-maps-scraper-kit",
+   "url": "https://github.com/Mahanaicoach/google-maps-scraper-kit",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "有更好的同类"
+  },
+  {
+   "name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+   "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "游戏或纯学术"
+  },
+  {
+   "name": "context-dot-dev/blood-browser",
+   "url": "https://github.com/context-dot-dev/blood-browser",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "质量差"
+  },
+  {
+   "name": "chearon/dropflow",
+   "url": "https://github.com/chearon/dropflow",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "纯底层库"
+  },
+  {
+   "name": "career-ops-hq/career-ops",
+   "url": "https://github.com/career-ops-hq/career-ops",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "HelloGitHub",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "0x0funky/agent-sprite-forge",
+   "url": "https://github.com/0x0funky/agent-sprite-forge",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜",
+    "GitHub 月榜",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "wrong-nebula/sculta",
+   "url": "https://github.com/wrong-nebula/sculta",
+   "on": [
+    "Github Awesome",
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "HBAI-Ltd/Toonflow-app",
+   "url": "https://github.com/HBAI-Ltd/Toonflow-app",
+   "on": [
+    "按方向找",
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "img2threejs/img2threejs",
+   "url": "https://github.com/img2threejs/img2threejs",
+   "on": [
+    "按方向找",
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "ersinkoc/phonebox",
+   "url": "https://github.com/ersinkoc/phonebox",
+   "on": [
+    "按方向找",
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "cursor/plugins",
+   "url": "https://github.com/cursor/plugins",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜",
+    "GitHub 月榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "morluto/rea",
+   "url": "https://github.com/morluto/rea",
+   "on": [
+    "Skills 话题",
+    "Github Awesome",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Koimsurai/Arke",
+   "url": "https://github.com/Koimsurai/Arke",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "greensock/GSAP",
+   "url": "https://github.com/greensock/GSAP",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "google/GNM",
+   "url": "https://github.com/google/GNM",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "bunkerity/bunkerweb",
+   "url": "https://github.com/bunkerity/bunkerweb",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "krisgfx9/Wireless-Device-Battery-Monitor",
+   "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "pithings/unkernel",
+   "url": "https://github.com/pithings/unkernel",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "pierridotite/mobile-agent-testers",
+   "url": "https://github.com/pierridotite/mobile-agent-testers",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "TokisanGames/Terrain3D",
+   "url": "https://github.com/TokisanGames/Terrain3D",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "vladelaina/BongoCat",
+   "url": "https://github.com/vladelaina/BongoCat",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "OpenTabletDriver/OpenTabletDriver",
+   "url": "https://github.com/OpenTabletDriver/OpenTabletDriver",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "EthanYoQ/Pagekin",
+   "url": "https://github.com/EthanYoQ/Pagekin",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "maziggy/bambuddy",
+   "url": "https://github.com/maziggy/bambuddy",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "babybuddy/babybuddy",
+   "url": "https://github.com/babybuddy/babybuddy",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Aditya1404Sal/wasmdroid",
+   "url": "https://github.com/Aditya1404Sal/wasmdroid",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "DayuanJiang/PecoFence",
+   "url": "https://github.com/DayuanJiang/PecoFence",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "linjiejim/ohmwork",
+   "url": "https://github.com/linjiejim/ohmwork",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "olalie/tapmap",
+   "url": "https://github.com/olalie/tapmap",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "chuanqisun/spaceship",
+   "url": "https://github.com/chuanqisun/spaceship",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "291-Group/LAN-Orangutan",
+   "url": "https://github.com/291-Group/LAN-Orangutan",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "132465798a/zx-study",
+   "url": "https://github.com/132465798a/zx-study",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "razeencheng/iosbackup",
+   "url": "https://github.com/razeencheng/iosbackup",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "boringcollege/postgres-by-example",
+   "url": "https://github.com/boringcollege/postgres-by-example",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Rain-kl/OpenFlare",
+   "url": "https://github.com/Rain-kl/OpenFlare",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "yanggoumao2/paperscroll",
+   "url": "https://github.com/yanggoumao2/paperscroll",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Aleph1-9012/Sidonia",
+   "url": "https://github.com/Aleph1-9012/Sidonia",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "bonaysoft/airtrove",
+   "url": "https://github.com/bonaysoft/airtrove",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Allen-Lofy/GeoSketch",
+   "url": "https://github.com/Allen-Lofy/GeoSketch",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "sao-coding/zerorgb",
+   "url": "https://github.com/sao-coding/zerorgb",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "hummingme/kahuna",
+   "url": "https://github.com/hummingme/kahuna",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "XueHua-s/svg2lottie",
+   "url": "https://github.com/XueHua-s/svg2lottie",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "realidkroo/Mochy-Music",
+   "url": "https://github.com/realidkroo/Mochy-Music",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "binvis.io",
+   "url": "https://binvis.io",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "看会儿画",
+   "url": "https://art.halfbvg.com",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Docker 轻松上手",
+   "url": "https://learn-how-docker-works.vercel.app/",
+   "on": [
+    "阮一峰周刊"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "physicsdolphin/nv-uefi-unlocker",
+   "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+   "on": [
+    "GitHub 日榜",
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "soxoj/maigret",
+   "url": "https://github.com/soxoj/maigret",
+   "on": [
+    "GitHub 日榜",
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "DavidHDev/react-bits",
+   "url": "https://github.com/DavidHDev/react-bits",
+   "on": [
+    "GitHub 日榜",
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "unslothai/unsloth",
+   "url": "https://github.com/unslothai/unsloth",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 月榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "huggingface/speech-to-speech",
+   "url": "https://github.com/huggingface/speech-to-speech",
+   "on": [
+    "GitHub 日榜",
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "yushui2022/Moltskin-Browser",
+   "url": "https://github.com/yushui2022/Moltskin-Browser",
+   "on": [
+    "GitHub 日榜",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "t8y2/motty",
+   "url": "https://github.com/t8y2/motty",
+   "on": [
+    "GitHub 日榜",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "xiaojieonly/Ehviewer_CN_SXJ",
+   "url": "https://github.com/xiaojieonly/Ehviewer_CN_SXJ",
+   "on": [
+    "GitHub 日榜",
+    "中文日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "ScottSloan/Bili23-Downloader",
+   "url": "https://github.com/ScottSloan/Bili23-Downloader",
+   "on": [
+    "GitHub 日榜",
+    "中文日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "on": [
+    "GitHub 周榜",
+    "GitHub 月榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "anomalyco/blood",
+   "url": "https://github.com/anomalyco/blood",
+   "on": [
+    "Trendshift",
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "zhinea/tinydroid",
+   "url": "https://github.com/zhinea/tinydroid",
+   "on": [
+    "Trendshift",
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "DeadInternetStudios/wet-pixels",
+   "url": "https://github.com/DeadInternetStudios/wet-pixels",
+   "on": [
+    "Trendshift",
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "colombo-77/Trapman",
+   "url": "https://github.com/colombo-77/Trapman",
+   "on": [
+    "Trendshift",
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "code-yeongyu/oh-my-openagent",
+   "url": "https://github.com/code-yeongyu/oh-my-openagent",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "K-Dense-AI/scientific-agent-skills",
+   "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "zenstory-ai/oh-story",
+   "url": "https://github.com/zenstory-ai/oh-story",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "zenstory-ai/drama-skills",
+   "url": "https://github.com/zenstory-ai/drama-skills",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "michael-denyer/pstack-claude",
+   "url": "https://github.com/michael-denyer/pstack-claude",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "yasirnoori/unslop-dashboard",
+   "url": "https://github.com/yasirnoori/unslop-dashboard",
+   "on": [
+    "Trendshift",
+    "按方向找"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "KeygraphHQ/shannon",
+   "url": "https://github.com/KeygraphHQ/shannon",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "OpenBMB/MiniCPM-o",
+   "url": "https://github.com/OpenBMB/MiniCPM-o",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "iptv-org/iptv",
+   "url": "https://github.com/iptv-org/iptv",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "hatchet-dev/hatchet",
+   "url": "https://github.com/hatchet-dev/hatchet",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "LadybirdBrowser/ladybird",
+   "url": "https://github.com/LadybirdBrowser/ladybird",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "google/osv-scanner",
+   "url": "https://github.com/google/osv-scanner",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "NVIDIA/SkillEvaluator",
+   "url": "https://github.com/NVIDIA/SkillEvaluator",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Kaos599/Maglev",
+   "url": "https://github.com/Kaos599/Maglev",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "l0ng-ai/openidea",
+   "url": "https://github.com/l0ng-ai/openidea",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "motiondivision/motion",
+   "url": "https://github.com/motiondivision/motion",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "AlexsJones/llmfit",
+   "url": "https://github.com/AlexsJones/llmfit",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "stanfordnlp/dspy",
+   "url": "https://github.com/stanfordnlp/dspy",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "HarnessRouter/harnessrouter",
+   "url": "https://github.com/HarnessRouter/harnessrouter",
+   "on": [
+    "GitHub 日榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "hacksider/Deep-Live-Cam",
+   "url": "https://github.com/hacksider/Deep-Live-Cam",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "HKUDS/Vibe-Trading",
+   "url": "https://github.com/HKUDS/Vibe-Trading",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Gamer92000/echo-dot-assist",
+   "url": "https://github.com/Gamer92000/echo-dot-assist",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "NVIDIA/warp",
+   "url": "https://github.com/NVIDIA/warp",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "agegr/pi-web",
+   "url": "https://github.com/agegr/pi-web",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "goldmansachs/gs-quant",
+   "url": "https://github.com/goldmansachs/gs-quant",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "nab138/iloader",
+   "url": "https://github.com/nab138/iloader",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Yuan1z0825/nature-skills",
+   "url": "https://github.com/Yuan1z0825/nature-skills",
+   "on": [
+    "Skills 话题"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "janestreet/agent_skills",
+   "url": "https://github.com/janestreet/agent_skills",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "usemoss/moss",
+   "url": "https://github.com/usemoss/moss",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "VoltAgent/awesome-codex-subagents",
+   "url": "https://github.com/VoltAgent/awesome-codex-subagents",
+   "on": [
+    "Skills 话题"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "CCOSTAN/Home-AssistantConfig",
+   "url": "https://github.com/CCOSTAN/Home-AssistantConfig",
+   "on": [
+    "Skills 话题"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "cheng8214/LenoMusic",
+   "url": "https://github.com/cheng8214/LenoMusic",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "tourmind-com/Tourmind-Booking-Skills",
+   "url": "https://github.com/tourmind-com/Tourmind-Booking-Skills",
+   "on": [
+    "Skills 话题"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "mino-minomushi/NatuPy",
+   "url": "https://github.com/mino-minomushi/NatuPy",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "a5c-ai/babysitter",
+   "url": "https://github.com/a5c-ai/babysitter",
+   "on": [
+    "Skills 话题"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "hashgraph-online/awesome-codex-plugins",
+   "url": "https://github.com/hashgraph-online/awesome-codex-plugins",
+   "on": [
+    "Skills 话题"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "zzzgydi/verge",
+   "url": "https://github.com/zzzgydi/verge",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "starwalkercolumn/valorant-menu",
+   "url": "https://github.com/starwalkercolumn/valorant-menu",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Accio-org/SkyCUA",
+   "url": "https://github.com/Accio-org/SkyCUA",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "microsoft/TRELLIS.3",
+   "url": "https://github.com/microsoft/TRELLIS.3",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "microsoft/azure-skills",
+   "url": "https://github.com/microsoft/azure-skills",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "google/agents-cli",
+   "url": "https://github.com/google/agents-cli",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "supabase/agent-skills",
+   "url": "https://github.com/supabase/agent-skills",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "prisma/skills",
+   "url": "https://github.com/prisma/skills",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "neondatabase/agent-skills",
+   "url": "https://github.com/neondatabase/agent-skills",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "higgsfield-ai/skills",
+   "url": "https://github.com/higgsfield-ai/skills",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "wind-alice/alicemarket",
+   "url": "https://github.com/wind-alice/alicemarket",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "shadcn/ui",
+   "url": "https://github.com/shadcn/ui",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "sentry/dev",
+   "url": "https://github.com/sentry/dev",
+   "on": [
+    "skills.sh 总榜"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "fournarin/claymation",
+   "url": "https://github.com/fournarin/claymation",
+   "on": [
+    "按方向找",
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "fursonek/smooth",
+   "url": "https://github.com/fursonek/smooth",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "anomalyco/bloodshot",
+   "url": "https://github.com/anomalyco/bloodshot",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "everettjf/PocketNT",
+   "url": "https://github.com/everettjf/PocketNT",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "deepseek-ai/deepseek-harness",
+   "url": "https://github.com/deepseek-ai/deepseek-harness",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "future-agi/omega",
+   "url": "https://github.com/future-agi/omega",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "21ar/open-ui",
+   "url": "https://github.com/21ar/open-ui",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "rysana-os/ftlc",
+   "url": "https://github.com/rysana-os/ftlc",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "AliSharjeell/BUADive",
+   "url": "https://github.com/AliSharjeell/BUADive",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "azakhary/humanoit",
+   "url": "https://github.com/azakhary/humanoit",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Bndrwe/bob",
+   "url": "https://github.com/Bndrwe/bob",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "ACE-Music/ACE-Music-V1-Flash",
+   "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "WindySha/WinDroid",
+   "url": "https://github.com/WindySha/WinDroid",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "andrewtdiz/anime-pilot",
+   "url": "https://github.com/andrewtdiz/anime-pilot",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "kklemon/gpucc",
+   "url": "https://github.com/kklemon/gpucc",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "lymvista/DeskDive",
+   "url": "https://github.com/lymvista/DeskDive",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "facebookresearch/stem-fission",
+   "url": "https://github.com/facebookresearch/stem-fission",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "Rover1218/PixelPerch",
+   "url": "https://github.com/Rover1218/PixelPerch",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "devzeroo/PacketTriage",
+   "url": "https://github.com/devzeroo/PacketTriage",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "初筛没选"
+  },
+  {
+   "name": "sai2fast/zword",
+   "url": "https://github.com/sai2fast/zword",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "cloudspannerecosystem/spannercg",
+   "url": "https://github.com/cloudspannerecosystem/spannercg",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "jonathanmuller/NoModem",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "sherwinvishesh/bungee",
+   "url": "https://github.com/sherwinvishesh/bungee",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "openclaw/openclaw",
+   "url": "https://github.com/openclaw/openclaw",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "thumanggors/cancut",
+   "url": "https://github.com/thumanggors/cancut",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "s-kris/transfuse",
+   "url": "https://github.com/s-kris/transfuse",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "every-app/openhawk",
+   "url": "https://github.com/every-app/openhawk",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "lusor-ai/phone-cli",
+   "url": "https://github.com/lusor-ai/phone-cli",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "mxhm11cr/WSM",
+   "url": "https://github.com/mxhm11cr/WSM",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "Scrakk-Team/bamboui",
+   "url": "https://github.com/Scrakk-Team/bamboui",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "cayden970207/nb3-pixel-craft",
+   "url": "https://github.com/cayden970207/nb3-pixel-craft",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "petergpt/cpp-3d-styles",
+   "url": "https://github.com/petergpt/cpp-3d-styles",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "PycKamil/skyfall",
+   "url": "https://github.com/PycKamil/skyfall",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "ashhart/Orbit",
+   "url": "https://github.com/ashhart/Orbit",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "xikhar/pixelcore",
+   "url": "https://github.com/xikhar/pixelcore",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "kantiai/kanti-tts",
+   "url": "https://github.com/kantiai/kanti-tts",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "stencil-hq/tern",
+   "url": "https://github.com/stencil-hq/tern",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "rileycx/better-microcopy",
+   "url": "https://github.com/rileycx/better-microcopy",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "HHAKOBIAN/claudus",
+   "url": "https://github.com/HHAKOBIAN/claudus",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "sanskarprajapati/claude-2D-animation",
+   "url": "https://github.com/sanskarprajapati/claude-2D-animation",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "r00tw00t/AnviLLM",
+   "url": "https://github.com/r00tw00t/AnviLLM",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "Keven-Crick/hardwire",
+   "url": "https://github.com/Keven-Crick/hardwire",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "UrosNikolic/bloodql",
+   "url": "https://github.com/UrosNikolic/bloodql",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "JunnDung/pilune",
+   "url": "https://github.com/JunnDung/pilune",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "afterlight-engineering/open-maker",
+   "url": "https://github.com/afterlight-engineering/open-maker",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "f/face-3d-skill",
+   "url": "https://github.com/f/face-3d-skill",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "Vib0/lux-tty",
+   "url": "https://github.com/Vib0/lux-tty",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "context-dot-dev/tablextract",
+   "url": "https://github.com/context-dot-dev/tablextract",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "G-man3207/Hemoglobin",
+   "url": "https://github.com/G-man3207/Hemoglobin",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "omaribrahim6/agent-comms",
+   "url": "https://github.com/omaribrahim6/agent-comms",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "fxrnands/kisalora-animation",
+   "url": "https://github.com/fxrnands/kisalora-animation",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "aurora-silicon/clearstem",
+   "url": "https://github.com/aurora-silicon/clearstem",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "Porabuild/PoraUI",
+   "url": "https://github.com/Porabuild/PoraUI",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "flashonion/ThreadDelta",
+   "url": "https://github.com/flashonion/ThreadDelta",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "AlienTekOrigin/Pyroclast",
+   "url": "https://github.com/AlienTekOrigin/Pyroclast",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "openai/mcpfs",
+   "url": "https://github.com/openai/mcpfs",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "benvinegar/pi-roam-projects",
+   "url": "https://github.com/benvinegar/pi-roam-projects",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "zhengnanli/round-gauge",
+   "url": "https://github.com/zhengnanli/round-gauge",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "vincentkoc/blood-anything",
+   "url": "https://github.com/vincentkoc/blood-anything",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "anshpay/simbox",
+   "url": "https://github.com/anshpay/simbox",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "51bodila/quant-trading-math",
+   "url": "https://github.com/51bodila/quant-trading-math",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "rattle-foundation/rattle",
+   "url": "https://github.com/rattle-foundation/rattle",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "MiniMax-AI/MFlashKV",
+   "url": "https://github.com/MiniMax-AI/MFlashKV",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "PaperPlaneOS/paperplane",
+   "url": "https://github.com/PaperPlaneOS/paperplane",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "Covex-Code/covex-neuron",
+   "url": "https://github.com/Covex-Code/covex-neuron",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "multica-ai/andrej-karpathy-skills",
+   "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "karpathy/autoresearch",
+   "url": "https://github.com/karpathy/autoresearch",
+   "on": [
+    "Github Awesome"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "The-Mochy-Projects/Mochy-Music",
+   "url": "https://github.com/The-Mochy-Projects/Mochy-Music",
+   "on": [
+    "HelloGitHub"
+   ],
+   "why": "今天放不下"
+  },
+  {
+   "name": "microsoft/skill-recorder",
+   "url": "https://github.com/microsoft/skill-recorder",
+   "on": [
+    "按方向找"
+   ],
+   "why": "工作生活都用不上",
+   "note": "面向微软 Copilot，官方只测了 Windows"
+  },
+  {
+   "name": "xmanrui/dsh-im",
+   "url": "https://github.com/xmanrui/dsh-im",
+   "on": [
+    "按方向找"
+   ],
+   "why": "工作生活都用不上",
+   "note": "只给 DeepSeek Harness 接聊天机器人"
+  },
+  {
+   "name": "documenso/documenso",
+   "url": "https://github.com/documenso/documenso",
+   "on": [
+    "按方向找",
+    "开源替代品清单"
+   ],
+   "why": "有更好的同类",
+   "note": "同类里 docusealco/docuseal 部署更简单"
+  },
+  {
+   "name": "datalab-to/lift",
+   "url": "https://github.com/datalab-to/lift",
+   "on": [
+    "按方向找"
+   ],
+   "why": "纯底层库",
+   "note": "要 9B 模型和 GPU，面向开发者"
+  },
+  {
+   "name": "Kozea/WeasyPrint",
+   "url": "https://github.com/Kozea/WeasyPrint",
+   "on": [
+    "按方向找"
+   ],
+   "why": "纯底层库",
+   "note": "给 Python 程序员的 HTML 转 PDF 库"
+  },
+  {
+   "name": "krayin/laravel-crm",
+   "url": "https://github.com/krayin/laravel-crm",
+   "on": [
+    "按方向找"
+   ],
+   "why": "有更好的同类",
+   "note": "同类里 relaticle/relaticle 能让 Claude 直接读写"
+  },
+  {
+   "name": "ogentoai/bloodseo",
+   "url": "https://github.com/ogentoai/bloodseo",
+   "on": [
+    "按方向找"
+   ],
+   "why": "质量差",
+   "note": "建仓 2 天，数据靠第三方按次付费"
+  },
+  {
+   "name": "ln-dev7/landing-pages",
+   "url": "https://github.com/ln-dev7/landing-pages",
+   "on": [
+    "按方向找"
+   ],
+   "why": "有更好的同类",
+   "note": "同类里 liyupi/awesome-vibe-coding-websites "
+  },
+  {
+   "name": "anhao/ai-pose-gallery-zh",
+   "url": "https://github.com/anhao/ai-pose-gallery-zh",
+   "on": [
+    "GitHub 周榜",
+    "补漏"
+   ],
+   "why": "工作生活都用不上",
+   "note": "AI 绘图角色参考图库，且禁止商用"
+  },
+  {
+   "name": "mjmirza/app-store-compliance",
+   "url": "https://github.com/mjmirza/app-store-compliance",
+   "on": [
+    "按方向找",
+    "补漏"
+   ],
+   "why": "工作生活都用不上",
+   "note": "针对上架 App Store 的审核清单"
+  },
+  {
+   "name": "google/langextract",
+   "url": "https://github.com/google/langextract",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "纯底层库",
+   "note": "给程序员的 Python 抽取库"
+  },
+  {
+   "name": "cloudflare/computer",
+   "url": "https://github.com/cloudflare/computer",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "纯底层库",
+   "note": "给开发者的虚拟文件系统"
+  },
+  {
+   "name": "poteto/brainmaxxing",
+   "url": "https://github.com/poteto/brainmaxxing",
+   "on": [
+    "Trendshift"
+   ],
+   "why": "质量差",
+   "note": "308 天没有提交，记忆类可选 hindsight"
+  },
+  {
+   "name": "VoltAgent/claude-code-skills",
+   "url": "https://github.com/VoltAgent/claude-code-skills",
+   "on": [
+    "Skills 话题",
+    "按方向找"
+   ],
+   "why": "有更好的同类",
+   "note": "同类里 sickn33/agentic-awesome-skills 有目录和挑"
+  },
+  {
+   "name": "openai/whisper",
+   "url": "https://github.com/openai/whisper",
+   "on": [
+    "GitHub 周榜"
+   ],
+   "why": "纯底层库",
+   "note": "给开发者的语音识别模型，123 天没更新"
+  },
+  {
+   "name": "anthropics/rattle",
+   "url": "https://github.com/anthropics/rattle",
+   "on": [
+    "Github Awesome",
+    "IT咖啡馆"
+   ],
+   "why": "纯底层库",
+   "note": "研究预览的编程语言，不维护"
+  },
+  {
+   "name": "FormPine",
+   "url": "https://formpine.com/",
+   "on": [
+    "独立开发者名单"
+   ],
+   "why": "有更好的同类",
+   "note": "同类里 opnform/opnform 可自部署"
+  }
+ ],
+ "format": 4,
+ "stats": {
+  "dropped": 198,
+  "scanned": 1870,
+  "kept": 110,
+  "selected": 110,
+  "cards": 3,
+  "chars": 13933,
+  "read_minutes": 28
+ },
+ "nudge": {
+  "id": "2026-10-21-G02",
+  "name": "rmyndharis/OpenWA",
+  "url": "https://github.com/rmyndharis/OpenWA",
+  "what": "自托管的 WhatsApp API 网关",
+  "install": "部署难度 中，需要 VPS 和一个 WhatsApp 账号",
+  "saved_at": "2026-10-21",
+  "deepdive": "done",
+  "pending": 26
+ }
+}
